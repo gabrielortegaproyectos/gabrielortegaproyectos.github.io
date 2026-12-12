@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Ortega Hernández · Psicometría y modelamiento matemático en evaluación educacional</title>
+<meta name="description" content="Ingeniero civil matemático de la Universidad de Chile. Investigo la posición de las opciones en pruebas de selección múltiple, la predicción automática de dificultad de ítems y su uso como información previa en modelos bayesianos.">
+<link rel="canonical" href="https://gabrielortegaproyectos.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_CL">
+<meta property="og:title" content="Gabriel Ortega Hernández">
+<meta property="og:description" content="Psicometría, simulación e inferencia bayesiana para la evaluación educacional.">
+<meta property="og:url" content="https://gabrielortegaproyectos.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../comun/comun.css">
+<style>
+:root {
+  --bg: #ffffff; --ink: #1b1d21; --muted: #5d636e; --line: #e8e8e4; --accent: #0f766e; --accent-hover: #c2410c;
+  --destacado: #fdf6d8; --avatar: #e3f1ee; --hover: #f7f7f4;
+  --fig-bg: #eef3f2; --fig-soft: #b9d3ce; --fig-ink: #1b1d21; --fig-accent: #0f766e; --fig-paper: #ffffff; --ojo-blanco: #ffffff;
+  --serif: "Source Serif 4", Georgia, serif; --sans: "Source Sans 3", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171a; --ink: #e8e6e1; --muted: #a2a7b0; --line: #2a2d33; --accent: #5ec4b6; --accent-hover: #f59e63;
+    --destacado: #2a2614; --avatar: #1d2b29; --hover: #1b1e22;
+    --fig-bg: #1d2523; --fig-soft: #2f4a45; --fig-ink: #e8e6e1; --fig-accent: #5ec4b6; --fig-paper: #22282a; --ojo-blanco: #f1efe9;
+    --pupila: #15171a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171a; --ink: #e8e6e1; --muted: #a2a7b0; --line: #2a2d33; --accent: #5ec4b6; --accent-hover: #f59e63;
+  --destacado: #2a2614; --avatar: #1d2b29; --hover: #1b1e22;
+  --fig-bg: #1d2523; --fig-soft: #2f4a45; --fig-ink: #e8e6e1; --fig-accent: #5ec4b6; --fig-paper: #22282a; --ojo-blanco: #f1efe9;
+  --pupila: #15171a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 72px 24px 80px; }
+a { color: var(--accent); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--accent-hover); }
+
+/* Encabezado */
+header { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: center; margin-bottom: 64px; }
+h1 { font: 600 40px/1.1 var(--serif); margin: 0 0 16px; letter-spacing: -.01em; }
+header p { margin: 0 0 14px; }
+.enlaces { margin-top: 18px; font-size: 16px; color: var(--muted); }
+.enlaces a { margin: 0 2px; }
+.tema { background: none; border: 0; padding: 0; font: inherit; color: var(--muted); cursor: pointer; }
+.tema:hover { color: var(--accent-hover); }
+.avatar { width: 200px; height: 200px; border-radius: 50%; background: var(--avatar); display: grid; place-items: center; position: relative;
+  transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.avatar:hover { transform: rotate(-4deg); }
+.avatar .ojos { color: var(--ink); }
+.avatar .boca { position: absolute; left: 50%; top: 63%; width: 26px; height: 12px; margin-left: -13px;
+  border-bottom: 3px solid var(--ink); border-radius: 0 0 26px 26px; transition: width .3s, margin .3s; }
+.avatar:hover .boca { width: 36px; margin-left: -18px; }
+.foto-nota { display: block; text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Secciones */
+h2 { font: 600 26px/1.2 var(--serif); margin: 0 0 18px; }
+section { margin-bottom: 56px; }
+.intro { font-size: 18px; }
+.pubs { list-style: none; padding: 0; margin: 0; }
+.pub { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 24px; align-items: center; padding: 18px; margin: 0 -18px; border-radius: 6px; transition: background .25s; }
+.pub:hover { background: var(--hover); }
+.pub.destacada, .pub.destacada:hover { background: var(--destacado); }
+.pub .fig { border-radius: 4px; }
+.pub .titulo { font: 600 18px/1.35 var(--sans); display: block; }
+.pub p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; }
+.pub b { font-weight: 600; }
+.pub i { color: var(--muted); }
+.pub .mas a { font-size: 15px; }
+.nota { font-size: 16px; color: var(--muted); }
+
+.congresos { list-style: none; padding: 0; margin: 0; font-size: 16px; }
+.congresos li { padding: 8px 0; }
+.congresos .anio { display: inline-block; width: 56px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.congresos em { color: var(--muted); font-style: normal; }
+.aceptado { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px; margin-right: 6px; }
+
+/* Trayectoria con línea de tiempo */
+.linea { list-style: none; padding: 0; margin: 0; position: relative; }
+.linea::before { content: ""; position: absolute; left: 107px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
+.linea li { display: grid; grid-template-columns: 92px 30px minmax(0, 1fr); align-items: start; padding: 10px 0; }
+.linea .anio { font-size: 15px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.linea .punto { width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--muted); margin: 7px 0 0 10px;
+  position: relative; z-index: 1; transition: background .25s, border-color .25s, transform .25s; }
+.linea li:hover .punto { background: var(--accent); border-color: var(--accent); transform: scale(1.25); }
+.linea strong { font-weight: 600; }
+.linea p { margin: 2px 0 0; font-size: 16px; color: var(--muted); }
+
+footer { font-size: 14px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(8px); } }
+.entra { animation: aparecer .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+
+@media (max-width: 720px) {
+  .wrap { padding: 40px 16px 64px; }
+  header { grid-template-columns: 1fr; gap: 24px; }
+  header h1 { text-align: center; }
+  .avatar-col { order: -1; justify-self: center; }
+  .avatar { width: 150px; height: 150px; }
+  h1 { font-size: 32px; }
+  .pub { grid-template-columns: 1fr; gap: 12px; }
+  .pub .fig { max-width: 220px; }
+  .linea::before { left: 79px; }
+  .linea li { grid-template-columns: 64px 30px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .entra { animation: none; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 class="entra" style="--i:0">Gabriel Ortega Hernández</h1>
+      <p class="entra" style="--i:1">Soy ingeniero civil matemático y magíster en Matemáticas Aplicadas de la <a href="https://uchile.cl/">Universidad de Chile</a>. Trabajo en psicometría y evaluación educacional, principalmente en el <a href="https://www.ciae.uchile.cl/">CIAE</a>.</p>
+      <p class="entra" style="--i:2">Estudio cómo la posición de las opciones afecta las respuestas en pruebas de selección múltiple y cómo predecir la dificultad de un ítem para usarla como información previa en modelos bayesianos.</p>
+      <p class="enlaces entra" style="--i:3"><a href="#">Correo</a> / <a href="#">CV</a> / <a href="#">Google Scholar</a> / <a href="#">ORCID</a> / <a href="https://github.com/gabrielortegaproyectos">GitHub</a> / <button class="tema" data-tema type="button">Modo oscuro</button></p>
+    </div>
+    <div class="avatar-col entra" style="--i:1">
+      <div class="avatar">
+        <button class="ojos" data-ojos title="Estudio hacia dónde miramos al responder una prueba" aria-label="Ojos que siguen el cursor">
+          <svg viewBox="0 0 64 32" width="96" height="48" aria-hidden="true">
+            <g class="parpado">
+              <ellipse class="esclera" cx="18" cy="16" rx="12" ry="12"/>
+              <ellipse class="esclera" cx="46" cy="16" rx="12" ry="12"/>
+              <circle class="pupila" cx="18" cy="16" r="5"/>
+              <circle class="pupila" cx="46" cy="16" r="5"/>
+            </g>
+            <path class="feliz" d="M8 19 q10 -11 20 0 M36 19 q10 -11 20 0"/>
+          </svg>
+        </button>
+        <span class="boca" aria-hidden="true"></span>
+      </div>
+      <span class="foto-nota">(aquí puede ir tu foto)</span>
+    </div>
+  </header>
+
+  <section class="entra" style="--i:4">
+    <h2>Investigación</h2>
+    <p class="intro">Uso simulación, teoría de respuesta al ítem, inferencia bayesiana y aprendizaje automático. Hoy me interesan las decisiones bajo incertidumbre en sistemas psicométricos: información previa, eficiencia muestral y validez. El trabajo <span style="background:var(--destacado);padding:0 3px">destacado</span> es el más reciente.</p>
+  </section>
+
+  <section>
+    <h2>Publicaciones</h2>
+    <ul class="pubs">
+      <li class="pub destacada">
+        <svg class="fig fig-dif" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><path class="tinta" d="M16 86 H148 M16 86 V12" style="stroke-width:1.1;opacity:.55"/><path class="tinta pred" d="M34 80 C 88 80, 100 20, 150 20" style="stroke:var(--fig-accent);stroke-dasharray:4 4"/><path class="tinta curva" d="M18 80 C 72 80, 84 20, 134 20" style="stroke-width:2.2"/><circle class="acento" cx="42" cy="78" r="2.6"/><circle class="acento" cx="66" cy="73" r="2.6"/><circle class="acento" cx="93" cy="49" r="2.6"/><circle class="acento" cx="116" cy="31" r="2.6"/><circle class="acento" cx="136" cy="22" r="2.6"/></svg>
+        <div>
+          <a class="titulo" href="https://arxiv.org/abs/2606.08988">Structure-Aware Modeling of Multiple-Choice Questions Improves Automatic Difficulty Estimation</a>
+          <p><b>Gabriel Ortega</b>, Abelino Jiménez, Séverin Lions, Pablo Dartnell</p>
+          <p><i>arXiv</i>, 2026 · en revisión</p>
+          <p class="mas"><a href="https://arxiv.org/abs/2606.08988">arXiv</a> / <a href="https://doi.org/10.48550/arXiv.2606.08988">DOI</a></p>
+          <p class="nota">Considerar la estructura de las preguntas de selección múltiple mejora la estimación automática de su dificultad.</p>
+        </div>
+      </li>
+      <li class="pub">
+        <svg class="fig fig-clave" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><circle class="tinta" cx="24" cy="20" r="7"/><text class="letra" x="24" y="20">A</text><rect class="suave" x="40" y="17" width="88" height="6" rx="3"/><circle class="tinta" cx="24" cy="40" r="7"/><text class="letra" x="24" y="40">B</text><rect class="suave" x="40" y="37" width="70" height="6" rx="3"/><circle class="tinta" cx="24" cy="60" r="7"/><text class="letra" x="24" y="60">C</text><rect class="suave" x="40" y="57" width="100" height="6" rx="3"/><circle class="tinta" cx="24" cy="80" r="7"/><text class="letra" x="24" y="80">D</text><rect class="suave" x="40" y="77" width="58" height="6" rx="3"/><circle class="acento marca" cx="24" cy="20" r="7"/></svg>
+        <div>
+          <a class="titulo" href="https://doi.org/10.1080/08957347.2025.2608017">Toward Evidence-Based Guidelines on Answer Keys’ Placement in Multiple-Choice Tests: A Simulation Study</a>
+          <p><b>Gabriel Ortega</b>, Séverin Lions, Pablo Dartnell</p>
+          <p><i>Applied Measurement in Education</i>, 2025</p>
+          <p class="mas"><a href="https://doi.org/10.1080/08957347.2025.2608017">DOI</a></p>
+        </div>
+      </li>
+      <li class="pub">
+        <svg class="fig fig-revision" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><g class="hoja h1"><rect class="papel" x="55" y="16" width="50" height="68" rx="3"/></g><g class="hoja h2"><rect class="papel" x="55" y="16" width="50" height="68" rx="3"/></g><g class="hoja h3"><rect class="papel" x="55" y="16" width="50" height="68" rx="3"/><rect class="suave" x="62" y="26" width="36" height="4" rx="2"/><rect class="suave" x="62" y="35" width="30" height="4" rx="2"/><rect class="suave" x="62" y="44" width="36" height="4" rx="2"/><rect class="suave" x="62" y="53" width="22" height="4" rx="2"/><path class="tinta" d="M82 69 l5 5 l9 -11" style="stroke:var(--fig-accent);stroke-width:2.2"/></g></svg>
+        <div>
+          <a class="titulo" href="https://doi.org/10.1080/08957347.2024.2424551">Item-Writing Guidelines on Response Option Placement: A Systematic Review</a>
+          <p>Séverin Lions, María Paz Blanco, Pablo Dartnell, Carlos Monsalve, <b>Gabriel Ortega</b>, Julie Lemarié</p>
+          <p><i>Applied Measurement in Education</i>, 2024</p>
+          <p class="mas"><a href="https://doi.org/10.1080/08957347.2024.2424551">DOI</a></p>
+        </div>
+      </li>
+      <li class="pub">
+        <svg class="fig fig-disp" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><g class="op o0"><rect class="papel" x="20" y="44" width="28" height="12" rx="6"/><text class="letra" x="34" y="50">A</text></g><g class="op o1"><rect class="papel" x="55" y="44" width="28" height="12" rx="6"/><text class="letra" x="69" y="50">B</text></g><g class="op o2"><rect class="papel" x="90" y="44" width="28" height="12" rx="6"/><text class="letra" x="104" y="50">C</text></g><g class="op o3"><rect class="papel" x="125" y="44" width="28" height="12" rx="6"/><text class="letra" x="139" y="50">D</text></g></svg>
+        <div>
+          <a class="titulo" href="https://doi.org/10.3389/feduc.2024.1442047">The arrangement of response options in multiple-choice test items: verticality is not always better</a>
+          <p>Consuelo Soto, Séverin Lions, <b>Gabriel Ortega</b>, Melissa Arjona, María Paz Blanco, Pablo Dartnell</p>
+          <p><i>Frontiers in Education</i>, 2024</p>
+          <p class="mas"><a href="https://doi.org/10.3389/feduc.2024.1442047">DOI</a></p>
+        </div>
+      </li>
+      <li class="pub">
+        <svg class="fig fig-pistas" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><path class="tinta" d="M20 84 H144"/><rect class="suave barra b0" x="30" y="48" width="18" height="36" rx="2"/><rect class="suave barra b1" x="60" y="48" width="18" height="36" rx="2"/><rect class="acento barra b2" x="90" y="48" width="18" height="36" rx="2"/><rect class="suave barra b3" x="120" y="48" width="18" height="36" rx="2"/><text class="letra" x="39" y="92">A</text><text class="letra" x="69" y="92">B</text><text class="letra" x="99" y="92">C</text><text class="letra" x="129" y="92">D</text></svg>
+        <div>
+          <a class="titulo" href="https://doi.org/10.1080/08957347.2022.2067539">Does the Response Options Placement Provide Clues to the Correct Answers in Multiple-choice Tests? A Systematic Review</a>
+          <p>Séverin Lions, Carlos Monsalve, Pablo Dartnell, María Paz Blanco, <b>Gabriel Ortega</b>, Julie Lemarié</p>
+          <p><i>Applied Measurement in Education</i>, 2022</p>
+          <p class="mas"><a href="https://doi.org/10.1080/08957347.2022.2067539">DOI</a></p>
+        </div>
+      </li>
+      <li class="pub">
+        <svg class="fig fig-distr" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><path class="tinta" d="M20 84 H144"/><rect class="suave barra b0" x="30" y="54" width="18" height="30" rx="2"/><rect class="suave barra b1" x="60" y="24" width="18" height="60" rx="2"/><rect class="suave barra b2" x="90" y="64" width="18" height="20" rx="2"/><rect class="suave barra b3" x="120" y="39" width="18" height="45" rx="2"/><text class="letra" x="39" y="92">1</text><text class="letra" x="69" y="92">2</text><text class="letra" x="99" y="92">3</text><text class="letra" x="129" y="92">4</text></svg>
+        <div>
+          <a class="titulo" href="https://doi.org/10.3389/feduc.2021.731763">The Position of Distractors in Multiple-Choice Test Items: The Strongest Precede the Weakest</a>
+          <p>Séverin Lions, Carlos Monsalve, Pablo Dartnell, María Inés Godoy, Nora Córdova, Daniela Jiménez, María Paz Blanco, <b>Gabriel Ortega</b>, Julie Lemarié</p>
+          <p><i>Frontiers in Education</i>, 2021</p>
+          <p class="mas"><a href="https://doi.org/10.3389/feduc.2021.731763">DOI</a></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Congresos y presentaciones</h2>
+    <ul class="congresos">
+      <li><span class="anio">2026</span><span class="aceptado">Aceptado</span>Using External Item-Difficulty Predictions as Informative Priors for More Sample-Efficient Rasch Calibration. <em>AEA-Europe, Roma.</em></li>
+      <li><span class="anio">2025</span>Incorporating structural elements in Automated Question-Difficulty Estimation models can improve model accuracy and efficiency. <em>AEA-Europe.</em></li>
+      <li><span class="anio">2025</span>Predicción automática de dificultad en ítems y su integración como prior en modelos bayesianos de respuesta al ítem. <em>Seminario de Magíster DIM; III Simposio de Postgrado FCFM.</em></li>
+      <li><span class="anio">2024</span>Response Strategies in Multiple-choice Tests: An Option-position-based Strategies Inventory. <em>NCME.</em></li>
+      <li><span class="anio">2024</span>Uso estratégico de la posición de opciones y problemas de validez y equidad en pruebas. <em>CIIE 2024.</em></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Trayectoria</h2>
+    <ol class="linea">
+      <li><span class="anio">2026</span><span class="punto"></span><div><strong>Equipo de inteligencia del banco de ítems</strong> · IE, Universidad de Chile<p>Algoritmos para detectar imperfecciones en preguntas y predecir características de ítems con PLN.</p></div></li>
+      <li><span class="anio">2025–26</span><span class="punto"></span><div><strong>Personal técnico, FONDECYT 11251579</strong> · CIAE<p>Diseño experimental y seguimiento ocular sobre el orden de las opciones.</p></div></li>
+      <li><span class="anio">2024–25</span><span class="punto"></span><div><strong>Magíster en Matemáticas Aplicadas</strong> · Universidad de Chile<p>Tesis sobre predicción de dificultad como prior en modelos bayesianos de respuesta al ítem.</p></div></li>
+      <li><span class="anio">2024–25</span><span class="punto"></span><div><strong>Profesional de apoyo técnico</strong> · MIDE UC<p>Construcción y revisión de ítems y testlets.</p></div></li>
+      <li><span class="anio">2024</span><span class="punto"></span><div><strong>Científico de datos</strong> · CIAE<p>Predicción de características de ítems con modelos de lenguaje.</p></div></li>
+      <li><span class="anio">2023</span><span class="punto"></span><div><strong>Analista</strong> · DEMRE<p>Rechazo histórico de ítems en pilotos PAES.</p></div></li>
+      <li><span class="anio">2019–22</span><span class="punto"></span><div><strong>Ayudante de investigación, FONDECYT 3190273</strong> · CIAE<p>Plataforma de experimentos con seguimiento ocular por webcam.</p></div></li>
+      <li><span class="anio">2015–22</span><span class="punto"></span><div><strong>Ingeniería Civil Matemática</strong> · Universidad de Chile<p>Memoria: estrategias basadas en la posición de las opciones, un estudio de simulaciones. <a href="https://repositorio.uchile.cl/handle/2250/189441">Repositorio</a></p></div></li>
+    </ol>
+  </section>
+
+  <footer>Actualizado en noviembre de 2026.</footer>
+</div>
+<script src="../comun/efectos.js"></script>
+</body>
+</html>

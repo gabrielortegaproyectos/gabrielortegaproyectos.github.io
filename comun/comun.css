@@ -1,0 +1,62 @@
+/* Piezas compartidas: ojos y miniaturas animadas de publicaciones.
+   Cada propuesta define --fig-ink, --fig-soft, --fig-accent, --fig-bg, --fig-paper y --ojo-blanco. */
+
+/* Ojos */
+.ojos { display: inline-grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; color: inherit; }
+.ojos svg { display: block; overflow: visible; }
+.ojos .esclera { fill: var(--ojo-blanco, #fff); stroke: currentColor; stroke-width: 2; }
+.ojos .pupila { fill: var(--pupila, currentColor); transition: transform .12s ease-out; }
+.ojos .parpado { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .08s, opacity .15s; }
+.ojos.parpadeo .parpado { transform: scaleY(.08); }
+.ojos .feliz { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; opacity: 0; transition: opacity .15s; }
+.ojos:hover .parpado, .ojos:focus-visible .parpado { opacity: 0; }
+.ojos:hover .feliz, .ojos:focus-visible .feliz { opacity: 1; }
+.ojos:focus-visible { outline: 2px solid var(--fig-accent); outline-offset: 4px; border-radius: 8px; }
+
+/* Miniaturas */
+.fig { display: block; width: 100%; height: auto; }
+.fig .fondo { fill: var(--fig-bg); }
+.fig .tinta { fill: none; stroke: var(--fig-ink); stroke-width: 1.6; stroke-linecap: round; }
+.fig .suave { fill: var(--fig-soft); }
+.fig .acento { fill: var(--fig-accent); }
+.fig .papel { fill: var(--fig-paper); stroke: var(--fig-ink); stroke-width: 1.2; }
+.fig .letra { font: 600 9px/1 ui-monospace, "IBM Plex Mono", monospace; fill: var(--fig-ink); text-anchor: middle; dominant-baseline: central; }
+.fig .marca, .fig .hoja, .fig .op, .fig .barra, .fig .curva, .fig .pred {
+  transform-box: fill-box; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .4s;
+}
+
+/* 1. Posición de la clave: la burbuja marcada baja de A a C */
+.pub:hover .fig-clave .marca, .pub:focus-within .fig-clave .marca { transform: translateY(40px); }
+
+/* 2. Revisión sistemática: las hojas se abren en abanico */
+.fig-revision .hoja { transform-origin: 50% 100%; }
+.pub:hover .fig-revision .h1, .pub:focus-within .fig-revision .h1 { transform: rotate(-13deg) translateX(-4px); }
+.pub:hover .fig-revision .h2, .pub:focus-within .fig-revision .h2 { transform: rotate(11deg) translateX(4px); }
+
+/* 3. Disposición: de horizontal a vertical */
+.pub:hover .fig-disp .o0, .pub:focus-within .fig-disp .o0 { transform: translate(40px, -32px); }
+.pub:hover .fig-disp .o1, .pub:focus-within .fig-disp .o1 { transform: translate(5px, -12px); }
+.pub:hover .fig-disp .o2, .pub:focus-within .fig-disp .o2 { transform: translate(-30px, 8px); }
+.pub:hover .fig-disp .o3, .pub:focus-within .fig-disp .o3 { transform: translate(-65px, 28px); }
+
+/* 4. Pistas en la posición: aparece el sesgo hacia las opciones centrales */
+.fig-pistas .barra, .fig-distr .barra { transform-origin: 50% 100%; }
+.pub:hover .fig-pistas .b0, .pub:focus-within .fig-pistas .b0 { transform: scaleY(.7); }
+.pub:hover .fig-pistas .b1, .pub:focus-within .fig-pistas .b1 { transform: scaleY(1.3); }
+.pub:hover .fig-pistas .b2, .pub:focus-within .fig-pistas .b2 { transform: scaleY(1.45); }
+.pub:hover .fig-pistas .b3, .pub:focus-within .fig-pistas .b3 { transform: scaleY(.75); }
+
+/* 5. Distractores: se ordenan de más fuerte a más débil */
+.pub:hover .fig-distr .b0, .pub:focus-within .fig-distr .b0 { transform: scaleY(2); }
+.pub:hover .fig-distr .b1, .pub:focus-within .fig-distr .b1 { transform: scaleY(.75); }
+.pub:hover .fig-distr .b2, .pub:focus-within .fig-distr .b2 { transform: scaleY(1.5); }
+.pub:hover .fig-distr .b3, .pub:focus-within .fig-distr .b3 { transform: scaleY(.444); }
+
+/* 6. Dificultad: la curva calibrada se mueve hacia la predicción */
+.fig-dif .pred { opacity: 0; }
+.pub:hover .fig-dif .pred, .pub:focus-within .fig-dif .pred { opacity: 1; }
+.pub:hover .fig-dif .curva, .pub:focus-within .fig-dif .curva { transform: translateX(16px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fig *, .ojos * { transition: none !important; }
+}
