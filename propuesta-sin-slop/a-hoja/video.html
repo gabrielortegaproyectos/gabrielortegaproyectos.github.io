@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Cuadro de video, dirección A</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --exclusion: #e0566c; --grafito: #3a3a3f; --gris: #5d5d64; }
+  body { margin: 0; width: 1920px; height: 1080px; background: #fff; position: relative; overflow: hidden;
+         font-family: "Atkinson Hyperlegible Next", sans-serif; color: #000; }
+  .marcas { position: absolute; left: 56px; top: 120px; bottom: 120px; width: 26px;
+            background: repeating-linear-gradient(to bottom, #000 0 9px, transparent 9px 56px); }
+  .regla { position: absolute; left: 160px; right: 120px; top: 104px; border-top: 3px solid var(--exclusion); }
+  h1 { position: absolute; left: 160px; top: 150px; width: 1560px; margin: 0; font-size: 82px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; }
+  .filas { position: absolute; left: 160px; top: 520px; display: grid; grid-template-columns: 420px auto; row-gap: 56px; align-items: center; }
+  .filas span { font-size: 46px; font-weight: 700; }
+  .cita { position: absolute; left: 160px; bottom: 96px; font-size: 32px; color: var(--gris); }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="lapiz"><feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="4" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="7"/></filter></svg>
+<div class="marcas"></div><div class="regla"></div>
+<h1>La alternativa incorrecta que más gente eligió quedó más a menudo al medio, sobre todo en la C.</h1>
+<div class="filas">
+  <span>La más elegida</span><svg id="f1" width="900" height="120"></svg>
+  <span>La menos elegida</span><svg id="f2" width="900" height="120"></svg>
+</div>
+<p class="cita">Lions y otros (2021), en Frontiers in Education.</p>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
+  [["f1", "C"], ["f2", "E"]].forEach(([id, marcada]) => {
+    const svg = document.getElementById(id);
+    [..."ABCDE"].forEach((letra, i) => {
+      const cx = 70 + i * 170, cy = 60;
+      el("ellipse", { cx, cy, rx: 66, ry: 48, fill: "none", stroke: "var(--exclusion)", "stroke-width": 4 }, svg);
+      const t = el("text", { x: cx, y: cy + 16, "text-anchor": "middle", "font-size": 46, "font-weight": 700, fill: "var(--exclusion)" }, svg); t.textContent = letra;
+      if (letra === marcada) el("ellipse", { cx, cy, rx: 70, ry: 52, fill: "var(--grafito)", filter: "url(#lapiz)", opacity: .93 }, svg);
+    });
+  });
+</script>
+</body></html>

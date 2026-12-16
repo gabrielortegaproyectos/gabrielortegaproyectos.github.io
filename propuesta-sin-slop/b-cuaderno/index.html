@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Ortega Hernández (dirección B: cuaderno de matemáticas)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  /* Dirección B. Hoja cuadriculada de cuaderno, margen rojo, todo escrito con lápiz pasta azul;
+     el rojo de corrección aparece solo cuando la persona interactúa. */
+  :root {
+    --papel: #ffffff;
+    --cuadro: #cfdcee;
+    --margen: #e2453c;
+    --azul: #1d3d9a;
+    --grafito: #55575e;
+    --rojo: #d42a2a;
+    --paso: 28px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--azul); background-color: var(--papel);
+         background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+         background-size: var(--paso) var(--paso);
+         font: 400 19px/var(--paso) "STIX Two Text", Georgia, serif; }
+  a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
+
+  .hoja { position: relative; max-width: 1220px; margin: 0 auto; padding: 0 56px 112px 196px; }
+  .hoja::before { content: ""; position: absolute; left: 168px; top: 0; bottom: 0; width: 2px; background: var(--margen); }
+  .margen { position: absolute; left: 0; width: 150px; text-align: right; color: var(--grafito); font-style: italic; }
+
+  nav { display: flex; justify-content: space-between; height: calc(var(--paso) * 3); align-items: center; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+
+  .portada { display: grid; grid-template-columns: minmax(0, 1fr) 448px; gap: 56px; padding-top: var(--paso); }
+  h1 { font-size: 58px; line-height: calc(var(--paso) * 2); font-weight: 700; margin: 0 0 var(--paso); letter-spacing: -0.01em; }
+  .lema { font-size: 22px; line-height: var(--paso); margin: 0 0 var(--paso); max-width: 36ch; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 0 22px; list-style: none; margin: 0; padding: 0; }
+
+  .curva { color: var(--grafito); }
+  .curva svg { display: block; overflow: visible; }
+  .curva figcaption { font-size: 16px; margin-top: 4px; }
+
+  section { position: relative; margin-top: calc(var(--paso) * 3); }
+  h2 { font-size: 34px; line-height: calc(var(--paso) * 2); font-weight: 600; margin: 0; }
+  .entrada { position: relative; padding: 0 0 var(--paso); max-width: 760px; }
+  .entrada h3 { font-size: 21px; line-height: var(--paso); font-weight: 600; margin: 0; }
+  .entrada p { margin: 0; }
+  .entrada .meta { color: var(--grafito); font-size: 17px; }
+  .entrada .anio { top: 0; left: -196px; }
+  @media (max-width: 860px) { .entrada .anio { left: -76px; } }
+  .anio svg { position: absolute; right: -14px; top: -6px; overflow: visible; }
+  .anio ellipse { fill: none; stroke: var(--rojo); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s ease-out; }
+  .entrada:hover .anio ellipse, .entrada:focus-within .anio ellipse { stroke-dashoffset: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .anio ellipse { transition: none; } }
+  @media (max-width: 860px) {
+    .hoja { padding: 0 20px 64px 76px; } .hoja::before { left: 56px; } .margen { width: 48px; font-size: 15px; }
+    .portada { grid-template-columns: 1fr; } h1 { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <nav>
+    <span>Gabriel Ortega Hernández</span>
+    <ul><li><a href="#publicaciones">Publicaciones</a></li><li><a href="#trayectoria">Trayectoria</a></li><li><a href="#">Blog</a></li></ul>
+  </nav>
+
+  <div class="portada">
+    <div>
+      <h1>Gabriel Ortega Hernández</h1>
+      <p class="lema">Soy ingeniero civil matemático de la Universidad de Chile. Investigo cómo se responden las pruebas de selección múltiple y cómo estimar la dificultad de una pregunta antes de aplicarla.</p>
+      <ul class="enlaces"><li><a href="#">Correo</a></li><li><a href="#">CV en PDF</a></li><li><a href="#">Google Scholar</a></li><li><a href="#">ORCID</a></li><li><a href="#">GitHub</a></li></ul>
+    </div>
+    <figure class="curva" style="margin:0">
+      <svg id="curva" width="448" height="336" viewBox="0 0 448 336" role="img" aria-label="Curva característica de una pregunta"></svg>
+      <figcaption>Probabilidad de acertar una pregunta según la habilidad <i>θ</i>. Mueve el cursor sobre la curva.</figcaption>
+    </figure>
+  </div>
+
+  <section id="publicaciones">
+    <h2>Publicaciones</h2>
+    <p style="margin:0 0 var(--paso); color: var(--grafito)">Cada artículo tiene una explicación en español con un video corto.</p>
+    <div id="pubs"></div>
+  </section>
+
+  <section id="trayectoria">
+    <h2>Trayectoria</h2>
+    <div class="entrada"><span class="margen anio">2019-2026</span><h3>CIAE, Universidad de Chile</h3><p class="meta">De practicante a personal técnico de proyectos FONDECYT.</p></div>
+    <div class="entrada"><span class="margen anio">2026</span><h3>Instituto de Estudios Avanzados en Educación, Universidad de Chile</h3><p class="meta">Equipo de inteligencia del banco de ítems.</p></div>
+    <div class="entrada"><span class="margen anio">2024-2025</span><h3>MIDE UC</h3><p class="meta">Construcción y revisión de ítems de Ciencias Naturales, Lectura y Matemáticas.</p></div>
+    <div class="entrada"><span class="margen anio">2022-2023</span><h3>DEMRE, Universidad de Chile</h3><p class="meta">Memoria y análisis de estrategias de respuesta.</p></div>
+  </section>
+</div>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+
+  // Curva característica del ítem (modelo logístico de dos parámetros), dibujada sobre la cuadrícula.
+  const svg = document.getElementById("curva");
+  const X0 = 56, Y0 = 280, ANCHO = 364, ALTO = 252, a = 1.3, b = 0.2;
+  const P = (t) => 1 / (1 + Math.exp(-1.7 * a * (t - b)));
+  const px = (t) => X0 + (t + 3) / 6 * ANCHO, py = (p) => Y0 - p * ALTO;
+  const g = (c) => ({ stroke: c, "stroke-width": 1.6, fill: "none" });
+  el("line", { x1: X0, y1: Y0, x2: X0 + ANCHO, y2: Y0, ...g("var(--grafito)") }, svg);
+  el("line", { x1: X0, y1: Y0, x2: X0, y2: Y0 - ALTO - 8, ...g("var(--grafito)") }, svg);
+  [[0, "0"], [0.5, "0,5"], [1, "1"]].forEach(([p, s]) => {
+    const t = el("text", { x: X0 - 10, y: py(p) + 5, "text-anchor": "end", "font-size": 16, fill: "var(--grafito)" }, svg); t.textContent = s;
+  });
+  const tt = el("text", { x: X0 + ANCHO, y: Y0 + 24, "text-anchor": "end", "font-size": 18, "font-style": "italic", fill: "var(--grafito)" }, svg); tt.textContent = "θ";
+  let d = ""; for (let t = -3; t <= 3.001; t += 0.05) d += `${d ? "L" : "M"}${px(t).toFixed(1)} ${py(P(t)).toFixed(1)}`;
+  el("path", { d, stroke: "var(--azul)", "stroke-width": 2.6, fill: "none", "stroke-linecap": "round" }, svg);
+  const gh = el("line", { ...g("var(--rojo)"), "stroke-dasharray": "4 4" }, svg);
+  const gv = el("line", { ...g("var(--rojo)"), "stroke-dasharray": "4 4" }, svg);
+  const punto = el("circle", { r: 6, fill: "var(--rojo)" }, svg);
+  const lectura = el("text", { "font-size": 17, fill: "var(--rojo)" }, svg);
+  function mostrar(t) {
+    const x = px(t), y = py(P(t));
+    punto.setAttribute("cx", x); punto.setAttribute("cy", y);
+    gh.setAttribute("x1", X0); gh.setAttribute("y1", y); gh.setAttribute("x2", x); gh.setAttribute("y2", y);
+    gv.setAttribute("x1", x); gv.setAttribute("y1", y); gv.setAttribute("x2", x); gv.setAttribute("y2", Y0);
+    lectura.setAttribute("x", x + 12); lectura.setAttribute("y", y + 22);
+    lectura.textContent = `${Math.round(P(t) * 100)} % de acierto`;
+  }
+  mostrar(0.8);
+  svg.addEventListener("pointermove", (e) => {
+    const r = svg.getBoundingClientRect(); const t = ((e.clientX - r.left) * 448 / r.width - X0) / ANCHO * 6 - 3;
+    mostrar(Math.max(-3, Math.min(3, t)));
+  });
+
+  const PUBS = [
+    ["2026", "Structure-Aware Modeling of Multiple-Choice Questions Improves Automatic Difficulty Estimation", "Ortega, Jiménez, Lions y Dartnell. Preprint en arXiv.", "1 min 4 s"],
+    ["2025", "Toward Evidence-Based Guidelines on Answer Keys’ Placement in Multiple-Choice Tests: A Simulation Study", "Ortega, Lions y Dartnell. Applied Measurement in Education.", "54 s"],
+    ["2024", "Item-Writing Guidelines on Response Option Placement: A Systematic Review", "Lions, Blanco, Dartnell, Monsalve, Ortega y Lemarié. Applied Measurement in Education.", "55 s"],
+    ["2024", "The arrangement of response options in multiple-choice test items: verticality is not always better", "Soto, Lions, Ortega, Arjona, Blanco y Dartnell. Frontiers in Education.", "1 min 1 s"],
+    ["2022", "Does the Response Options Placement Provide Clues to the Correct Answers in Multiple-choice Tests? A Systematic Review", "Lions, Monsalve, Dartnell, Blanco, Ortega y Lemarié. Applied Measurement in Education.", "1 min 2 s"],
+    ["2021", "The Position of Distractors in Multiple-Choice Test Items: The Strongest Precede the Weakest", "Lions, Monsalve, Dartnell, Godoy, Córdova, Jiménez, Blanco, Ortega y Lemarié. Frontiers in Education.", "58 s"],
+  ];
+  const caja = document.getElementById("pubs");
+  const circulo = '<svg width="70" height="40" viewBox="0 0 70 40" aria-hidden="true"><ellipse pathLength="1" cx="35" cy="20" rx="33" ry="16" transform="rotate(-4 35 20)"/></svg>';
+  PUBS.forEach(([anio, titulo, meta, dur]) => {
+    const div = document.createElement("div"); div.className = "entrada";
+    div.innerHTML = `<span class="margen anio">${anio}${circulo}</span><h3>${titulo}</h3><p class="meta">${meta}</p><p><a href="#">Explicación en español y video de ${dur}</a></p>`;
+    caja.appendChild(div);
+  });
+  document.querySelectorAll(".anio").forEach((s) => { if (!s.querySelector("svg")) s.insertAdjacentHTML("beforeend", circulo); });
+</script>
+</body>
+</html>

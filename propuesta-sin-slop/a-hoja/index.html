@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Ortega Hernández (dirección A: hoja de respuestas)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  /* Dirección A. Papel blanco, tinta de exclusión para la estructura (como la que el lector óptico ignora),
+     grafito para lo que marca una persona y negro para el contenido. */
+  :root {
+    --papel: #ffffff;
+    --exclusion: #e0566c;
+    --exclusion-claro: #fbe5e9;
+    --grafito: #3a3a3f;
+    --tinta: #000000;
+    --gris: #5d5d64;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta);
+         font: 400 19px/1.55 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+  a { color: inherit; text-decoration-color: var(--exclusion); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  a:hover { text-decoration-color: var(--tinta); }
+  a:focus-visible { outline: 3px solid var(--exclusion); outline-offset: 3px; }
+
+  .hoja { position: relative; max-width: 1180px; margin: 0 auto; padding: 0 56px 96px 88px; }
+  /* Marcas de sincronización del borde de una hoja óptica. */
+  .hoja::before { content: ""; position: absolute; left: 24px; top: 150px; bottom: 96px; width: 18px;
+                  background: repeating-linear-gradient(to bottom, var(--tinta) 0 6px, transparent 6px 40px); }
+
+  nav { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0 0;
+        border-bottom: 2px solid var(--exclusion); padding-bottom: 14px; }
+  nav .firma { font-weight: 700; text-decoration: none; }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; font-size: 17px; }
+
+  .portada { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 72px; padding-top: 64px; align-items: start; }
+  h1 { font-size: 68px; line-height: 1.02; font-weight: 800; letter-spacing: -0.015em; margin: 0 0 28px; max-width: 11ch; }
+  .lema { font-size: 23px; line-height: 1.45; max-width: 34ch; margin: 0 0 28px; }
+  .enlaces { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 17px; margin: 0; padding: 0; list-style: none; }
+
+  .grilla-nombre { font-size: 15px; color: var(--exclusion); }
+  .grilla-nombre p { margin: 10px 0 0; color: var(--gris); font-size: 15px; }
+  .marca-nombre { opacity: 0; transform: scale(.6); transform-origin: center; transform-box: fill-box;
+                  animation: marcar .28s ease-out forwards; }
+  @keyframes marcar { to { opacity: .93; transform: scale(1); } }
+
+  section { margin-top: 96px; }
+  h2 { font-size: 30px; line-height: 1.2; font-weight: 700; margin: 0 0 8px; color: var(--exclusion); }
+  .entradilla { color: var(--gris); margin: 0 0 24px; max-width: 60ch; }
+
+  .filas { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--exclusion); }
+  .fila { display: grid; grid-template-columns: 34px 46px minmax(0, 1fr) 220px; gap: 0 16px; align-items: start;
+          padding: 20px 0 22px; border-bottom: 1px solid var(--exclusion); }
+  .fila:nth-child(even) { background: linear-gradient(to right, transparent 80px, var(--exclusion-claro) 80px); }
+  .fila .burbuja { margin-top: 5px; }
+  .fila .burbuja .relleno { opacity: 0; transition: opacity .18s; }
+  .fila:hover .burbuja .relleno, .fila:focus-within .burbuja .relleno { opacity: .93; }
+  .fila .num { color: var(--exclusion); font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .fila h3 { font-size: 21px; line-height: 1.3; font-weight: 700; margin: 0 0 6px; }
+  .fila .meta { color: var(--gris); font-size: 16px; margin: 0; }
+  .fila .video { font-size: 16px; margin: 2px 0 0; }
+
+  .tray { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 0 24px; list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--exclusion); }
+  .tray dt, .tray dd { padding: 16px 0; border-bottom: 1px solid var(--exclusion); margin: 0; }
+  .tray dt { font-variant-numeric: tabular-nums; color: var(--gris); }
+  .tray dd strong { display: block; }
+
+  @media (prefers-reduced-motion: reduce) { .marca-nombre { animation: none; opacity: .93; transform: none; } }
+  @media (max-width: 800px) {
+    .portada { grid-template-columns: 1fr; gap: 40px; } .hoja { padding: 0 20px 64px 48px; } .hoja::before { left: 14px; }
+    h1 { font-size: 46px; } .fila { grid-template-columns: 30px 34px minmax(0, 1fr); } .fila .video { grid-column: 3; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="lapiz"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="ruido"/>
+    <feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.4"/></filter>
+</svg>
+<div class="hoja">
+  <nav>
+    <a class="firma" href="#">Gabriel Ortega Hernández</a>
+    <ul><li><a href="#publicaciones">Publicaciones</a></li><li><a href="#trayectoria">Trayectoria</a></li><li><a href="#">Blog</a></li></ul>
+  </nav>
+
+  <div class="portada">
+    <div>
+      <h1>Gabriel Ortega Hernández</h1>
+      <p class="lema">Soy ingeniero civil matemático de la Universidad de Chile. Investigo cómo se responden las pruebas de selección múltiple y cómo estimar la dificultad de una pregunta antes de aplicarla.</p>
+      <ul class="enlaces"><li><a href="#">Correo</a></li><li><a href="#">CV en PDF</a></li><li><a href="#">Google Scholar</a></li><li><a href="#">ORCID</a></li><li><a href="#">GitHub</a></li></ul>
+    </div>
+    <figure class="grilla-nombre" aria-label="Mi nombre marcado en la grilla de una hoja de respuestas">
+      <svg id="grilla" role="img"></svg>
+      <p>El nombre, marcado como en una hoja de respuestas.</p>
+    </figure>
+  </div>
+
+  <section id="publicaciones">
+    <h2>Publicaciones</h2>
+    <p class="entradilla">Cada artículo tiene una explicación en español con un video corto.</p>
+    <ol class="filas" id="filas"></ol>
+  </section>
+
+  <section id="trayectoria">
+    <h2>Trayectoria</h2>
+    <dl class="tray">
+      <dt>2019-2026</dt><dd><strong>CIAE, Universidad de Chile</strong>De practicante a personal técnico de proyectos FONDECYT.</dd>
+      <dt>2026</dt><dd><strong>Instituto de Estudios Avanzados en Educación, Universidad de Chile</strong>Equipo de inteligencia del banco de ítems.</dd>
+      <dt>2024-2025</dt><dd><strong>MIDE UC</strong>Construcción y revisión de ítems de Ciencias Naturales, Lectura y Matemáticas.</dd>
+      <dt>2022-2023</dt><dd><strong>DEMRE, Universidad de Chile</strong>Memoria y análisis de estrategias de respuesta.</dd>
+    </dl>
+  </section>
+</div>
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
+
+  // Grilla del nombre: una columna por letra, con las burbujas de la A a la Z (incluida la Ñ).
+  const NOMBRE = "GABRIEL ORTEGA", ABC = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+  const COL = 23, FILA = 19.5, TOP = 34;
+  const svg = document.getElementById("grilla");
+  const W = NOMBRE.length * COL + 2, H = TOP + ABC.length * FILA + 6;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W * 1.06); svg.setAttribute("height", H * 1.06);
+  [...NOMBRE].forEach((letra, c) => {
+    const x = c * COL + COL / 2 + 1;
+    el("rect", { x: x - 10, y: 2, width: 20, height: 26, fill: "none", stroke: "var(--exclusion)", "stroke-width": 1.2 }, svg);
+    if (letra !== " ") {
+      const t = el("text", { x, y: 21, "text-anchor": "middle", "font-size": 16, "font-weight": 700, fill: "var(--grafito)" }, svg);
+      t.textContent = letra;
+    }
+    [...ABC].forEach((b, f) => {
+      const y = TOP + f * FILA + FILA / 2;
+      el("ellipse", { cx: x, cy: y, rx: 8, ry: 6.6, fill: "none", stroke: "var(--exclusion)", "stroke-width": 1 }, svg);
+      const t = el("text", { x, y: y + 3, "text-anchor": "middle", "font-size": 8.5, fill: "var(--exclusion)" }, svg);
+      t.textContent = b;
+      if (b === letra) {
+        const m = el("ellipse", { cx: x, cy: y, rx: 8.6, ry: 7.2, fill: "var(--grafito)", filter: "url(#lapiz)", class: "marca-nombre" }, svg);
+        m.style.animationDelay = `${300 + c * 90}ms`;
+      }
+    });
+  });
+
+  // Publicaciones: título original, autores y enlace a la explicación.
+  const PUBS = [
+    ["Structure-Aware Modeling of Multiple-Choice Questions Improves Automatic Difficulty Estimation", "Ortega, Jiménez, Lions y Dartnell. Preprint en arXiv, 2026.", "1 min 4 s"],
+    ["Toward Evidence-Based Guidelines on Answer Keys’ Placement in Multiple-Choice Tests: A Simulation Study", "Ortega, Lions y Dartnell. Applied Measurement in Education, 2025.", "54 s"],
+    ["Item-Writing Guidelines on Response Option Placement: A Systematic Review", "Lions, Blanco, Dartnell, Monsalve, Ortega y Lemarié. Applied Measurement in Education, 2024.", "55 s"],
+    ["The arrangement of response options in multiple-choice test items: verticality is not always better", "Soto, Lions, Ortega, Arjona, Blanco y Dartnell. Frontiers in Education, 2024.", "1 min 1 s"],
+    ["Does the Response Options Placement Provide Clues to the Correct Answers in Multiple-choice Tests? A Systematic Review", "Lions, Monsalve, Dartnell, Blanco, Ortega y Lemarié. Applied Measurement in Education, 2022.", "1 min 2 s"],
+    ["The Position of Distractors in Multiple-Choice Test Items: The Strongest Precede the Weakest", "Lions, Monsalve, Dartnell, Godoy, Córdova, Jiménez, Blanco, Ortega y Lemarié. Frontiers in Education, 2021.", "58 s"],
+  ];
+  const ol = document.getElementById("filas");
+  PUBS.forEach(([titulo, meta, dur], i) => {
+    const li = document.createElement("li"); li.className = "fila";
+    li.innerHTML = `<svg class="burbuja" width="26" height="22" viewBox="0 0 26 22" aria-hidden="true">
+        <ellipse cx="13" cy="11" rx="11" ry="8.6" fill="none" stroke="var(--exclusion)" stroke-width="1.4"/>
+        <ellipse class="relleno" cx="13" cy="11" rx="11.6" ry="9.2" fill="var(--grafito)" filter="url(#lapiz)"/></svg>
+      <span class="num">${i + 1}</span>
+      <div><h3>${titulo}</h3><p class="meta">${meta}</p></div>
+      <p class="video"><a href="#">Explicación en español y video de ${dur}</a></p>`;
+    ol.appendChild(li);
+  });
+</script>
+</body>
+</html>

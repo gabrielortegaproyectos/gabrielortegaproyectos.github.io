@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Cuadro de video, dirección B</title>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --cuadro: #cfdcee; --margen: #e2453c; --azul: #1d3d9a; --grafito: #55575e; --rojo: #d42a2a; }
+  body { margin: 0; width: 1920px; height: 1080px; position: relative; overflow: hidden; color: var(--azul);
+         font-family: "STIX Two Text", serif; background-color: #fff;
+         background-image: linear-gradient(var(--cuadro) 2px, transparent 2px), linear-gradient(90deg, var(--cuadro) 2px, transparent 2px);
+         background-size: 54px 54px; }
+  .margen { position: absolute; left: 270px; top: 0; bottom: 0; width: 4px; background: var(--margen); }
+  .fecha { position: absolute; left: 60px; width: 180px; top: 118px; text-align: right; font-style: italic; font-size: 40px; color: var(--grafito); }
+  h1 { position: absolute; left: 324px; top: 108px; width: 1460px; margin: 0; font-size: 76px; line-height: 108px; font-weight: 600; }
+  .opciones { position: absolute; left: 324px; top: 560px; }
+  .nota { font-style: italic; font-size: 42px; }
+  .cita { position: absolute; left: 324px; top: 918px; font-size: 36px; color: var(--grafito); margin: 0; }
+</style></head>
+<body>
+<div class="margen"></div><div class="fecha">2021</div>
+<h1>La alternativa incorrecta que más gente eligió quedó más a menudo al medio, sobre todo en la C.</h1>
+<svg class="opciones" width="1400" height="300" viewBox="0 0 1400 300">
+  <g font-family="STIX Two Text" font-size="104" fill="var(--azul)" text-anchor="middle">
+    <text x="80" y="150">A</text><text x="350" y="150">B</text><text x="620" y="150">C</text><text x="890" y="150">D</text><text x="1160" y="150">E</text>
+  </g>
+  <path d="M556 96 C 560 40, 690 34, 700 92 C 712 150, 640 190, 596 176 C 548 162, 540 118, 572 84" fill="none" stroke="var(--rojo)" stroke-width="6" stroke-linecap="round"/>
+  <text x="620" y="262" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="44" fill="var(--rojo)">la más elegida</text>
+  <path d="M1096 172 C 1130 186, 1200 184, 1226 168" fill="none" stroke="var(--grafito)" stroke-width="5" stroke-linecap="round"/>
+  <text x="1160" y="262" text-anchor="middle" font-family="STIX Two Text" font-style="italic" font-size="44" fill="var(--grafito)">la menos elegida</text>
+</svg>
+<p class="cita">Lions y otros (2021), en Frontiers in Education.</p>
+</body></html>
