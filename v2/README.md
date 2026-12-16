@@ -1,6 +1,6 @@
 # Propuesta v2: sitio personal con un blog por artículo
 
-Reemplaza a las propuestas A y B. Usa la identidad de la A (hoja de respuestas, ojos, tonos de papel) y agrega lo que pediste el 10 de diciembre de 2026: una trayectoria curada y, por cada artículo, una página de divulgación con video.
+Reemplaza a las propuestas A y B y agrega lo que pediste el 10 de diciembre de 2026: una trayectoria curada y, por cada artículo, una página de divulgación con video. El 16 de diciembre se rehízo con la dirección A de `../propuesta-sin-slop/`, la hoja de respuestas.
 
 Nada de esto está publicado.
 
@@ -10,7 +10,7 @@ Nada de esto está publicado.
 | --- | --- |
 | `contenido.json` | Todo el texto del sitio. Se edita aquí. |
 | `construir.py` | Genera el sitio. No necesita dependencias. |
-| `fuente/` | Hoja de estilos, script de efectos y videos. |
+| `fuente/` | Hoja de estilos, script del tema claro u oscuro y videos. |
 | `sitio/` | El sitio generado: portada, blog, seis artículos, 404, sitemap y robots. |
 | `imagenes/` | Capturas de la propuesta. |
 | `../videos/` | Proyecto Remotion con los seis videos. |
@@ -24,6 +24,27 @@ python construir.py --produccion
 ```
 
 El primero deja enlaces con `index.html`, para abrir `sitio/index.html` con doble clic. El segundo deja URLs limpias para GitHub Pages.
+
+## Diseño
+
+Una hoja de respuestas de lectura óptica. Las reglas están en `fuente/site.css`.
+
+| Uso | Color | Valor |
+| --- | --- | --- |
+| Papel | Blanco | `#ffffff` |
+| Estructura: líneas, contornos de burbujas, números, títulos de sección | Tinta de exclusión, la que el lector óptico ignora | `#e0566c` |
+| Fondo de filas alternas | Exclusión clara | `#fbe5e9` |
+| Lo que marca una persona: burbujas rellenas | Grafito, con un filtro de borde de lápiz | `#3a3a3f` |
+| Texto | Negro | `#000000` |
+| Texto secundario | Gris | `#5d5d64` |
+
+- Una sola familia tipográfica: Atkinson Hyperlegible Next (400, 700 y 800), diseñada por el Braille Institute para leerse bien con baja visión.
+- Marcas de sincronización en el borde izquierdo de cada página, como en una hoja óptica.
+- La portada muestra el nombre marcado en la grilla de letras de una hoja de respuestas, con la Ñ. Las marcas aparecen una vez al cargar, columna por columna.
+- En publicaciones y en el blog, la burbuja de cada fila se rellena al pasar el mouse o al llegar con el teclado. La burbuja de «Texto del video» queda rellena cuando el texto está abierto.
+- El modo oscuro sigue al sistema y se puede cambiar con «Claro u oscuro»: papel casi negro, exclusión más clara y grafito claro.
+- Con «reducir movimiento» activado, las marcas aparecen sin animación.
+- Sin rótulos en mayúsculas espaciadas, sin metadatos unidos con puntos medios y sin flechas en los enlaces.
 
 ## Cómo tratan los trabajos las 19 referencias
 
@@ -68,19 +89,19 @@ Tu CV tiene unos catorce cargos. Leídos en lista dan la impresión de picoteo. 
 
 | En la web | Qué fusiona |
 | --- | --- |
-| CIAE, 2019 — 2026 | Práctica FONDEF, ayudante FONDECYT Postdoctorado, ayudante, científico de datos y personal técnico FONDECYT Iniciación |
+| CIAE, 2019-2026 | Práctica FONDEF, ayudante FONDECYT Postdoctorado, ayudante, científico de datos y personal técnico FONDECYT Iniciación |
 | Instituto de Estudios Avanzados en Educación, 2026 | Banco de ítems |
-| MIDE UC, 2024 — 2025 | Profesional de apoyo técnico |
-| DEMRE, 2022 — 2023 | Tesista y analista |
+| MIDE UC, 2024-2025 | Profesional de apoyo técnico |
+| DEMRE, 2022-2023 | Tesista y analista |
 | Formación | Magíster e Ingeniería Civil Matemática. La licenciatura queda implícita |
 
 Queda solo en el CV en PDF: los tres cargos en la UBO, la práctica en Viña Concha y Toro, la práctica en el CMM, la ayudantía en la U. Santo Tomás, el trabajo de monitor ARPA, los certificados y la lista de habilidades. De las siete presentaciones se muestran cuatro.
 
-La sección que va antes de la trayectoria es «Investigación»: tres preguntas que ordenan los seis artículos. Esa es la respuesta al picoteo, más que la poda.
+Antes de la trayectoria va «Investigación»: tres líneas de trabajo que ordenan los seis artículos. Eso responde al picoteo mejor que la poda.
 
 ## Blog y video
 
-Cada artículo tiene su página en `blog/<nombre>/` con la misma estructura: video, «En una frase», la pregunta, qué hicimos, qué encontramos, por qué importa, la ficha del artículo con coautores y DOI, y el texto del video.
+Cada artículo tiene su página en `blog/<nombre>/` con la misma estructura: video, «En una frase», contexto, qué hicimos, resultados con un párrafo de conclusión, la ficha del artículo con coautores y DOI, y el texto del video.
 
 - Los textos se escribieron solo a partir del resumen de cada artículo. Hay que revisarlos como autor.
 - Las figuras son dibujos propios. No se reutiliza ninguna figura de las revistas.
@@ -94,7 +115,7 @@ Cada artículo tiene su página en `blog/<nombre>/` con la misma estructura: vid
 - Título y descripción propios por página, URL canónica y Open Graph.
 - Datos estructurados: `Person` y `WebSite` en la portada; `BlogPosting`, `ScholarlyArticle`, `VideoObject` y `BreadcrumbList` en cada artículo.
 - `sitemap.xml`, `robots.txt` y página 404.
-- Los títulos del blog están escritos como la pregunta que alguien buscaría en Google, en español.
+- Los títulos del blog dicen el hallazgo o el tema en una frase afirmativa, en español. Los títulos originales de los artículos, en inglés, quedan en la ficha y en los datos estructurados.
 
 Al publicar falta registrar el sitio en Google Search Console y enlazarlo desde GitHub, ORCID y Google Scholar.
 

@@ -5,6 +5,9 @@
     python construir.py --produccion   # URLs limpias, para GitHub Pages
 
 El resultado queda en sitio/. No necesita dependencias.
+
+Diseño: una hoja de respuestas. La estructura va en tinta de exclusión (rosada, como la que el lector
+óptico ignora), lo que marca una persona va en grafito y el contenido en negro.
 """
 import argparse
 import datetime
@@ -15,28 +18,59 @@ import shutil
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-FUENTES = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500"
-           "&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400"
-           "&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap")
+FUENTES = ("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;0,800;1,400"
+           "&display=swap")
 
 # Dibujos propios, uno por artículo. Se animan cuando se pasa el mouse por su contenedor .vivo.
 FIGURAS = {
-    "dif": '<svg class="fig fig-dif" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><path class="tinta" d="M16 86 H148 M16 86 V12" style="stroke-width:1.1;opacity:.55"/><path class="tinta pred" d="M34 80 C 88 80, 100 20, 150 20" style="stroke:var(--fig-accent);stroke-dasharray:4 4"/><path class="tinta curva" d="M18 80 C 72 80, 84 20, 134 20" style="stroke-width:2.2"/><circle class="acento" cx="42" cy="78" r="2.6"/><circle class="acento" cx="66" cy="73" r="2.6"/><circle class="acento" cx="93" cy="49" r="2.6"/><circle class="acento" cx="116" cy="31" r="2.6"/><circle class="acento" cx="136" cy="22" r="2.6"/></svg>',
-    "clave": '<svg class="fig fig-clave" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><circle class="tinta" cx="24" cy="20" r="7"/><text class="letra" x="24" y="20">A</text><rect class="suave" x="40" y="17" width="88" height="6" rx="3"/><circle class="tinta" cx="24" cy="40" r="7"/><text class="letra" x="24" y="40">B</text><rect class="suave" x="40" y="37" width="70" height="6" rx="3"/><circle class="tinta" cx="24" cy="60" r="7"/><text class="letra" x="24" y="60">C</text><rect class="suave" x="40" y="57" width="100" height="6" rx="3"/><circle class="tinta" cx="24" cy="80" r="7"/><text class="letra" x="24" y="80">D</text><rect class="suave" x="40" y="77" width="58" height="6" rx="3"/><circle class="acento marca" cx="24" cy="20" r="7"/></svg>',
-    "revision": '<svg class="fig fig-revision" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><g class="hoja h1"><rect class="papel" x="55" y="16" width="50" height="68" rx="3"/></g><g class="hoja h2"><rect class="papel" x="55" y="16" width="50" height="68" rx="3"/></g><g class="hoja h3"><rect class="papel" x="55" y="16" width="50" height="68" rx="3"/><rect class="suave" x="62" y="26" width="36" height="4" rx="2"/><rect class="suave" x="62" y="35" width="30" height="4" rx="2"/><rect class="suave" x="62" y="44" width="36" height="4" rx="2"/><rect class="suave" x="62" y="53" width="22" height="4" rx="2"/><path class="tinta" d="M82 69 l5 5 l9 -11" style="stroke:var(--fig-accent);stroke-width:2.2"/></g></svg>',
-    "disp": '<svg class="fig fig-disp" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><g class="op o0"><rect class="papel" x="20" y="44" width="28" height="12" rx="6"/><text class="letra" x="34" y="50">A</text></g><g class="op o1"><rect class="papel" x="55" y="44" width="28" height="12" rx="6"/><text class="letra" x="69" y="50">B</text></g><g class="op o2"><rect class="papel" x="90" y="44" width="28" height="12" rx="6"/><text class="letra" x="104" y="50">C</text></g><g class="op o3"><rect class="papel" x="125" y="44" width="28" height="12" rx="6"/><text class="letra" x="139" y="50">D</text></g></svg>',
-    "pistas": '<svg class="fig fig-pistas" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><path class="tinta" d="M20 84 H144"/><rect class="suave barra b0" x="30" y="48" width="18" height="36" rx="2"/><rect class="suave barra b1" x="60" y="48" width="18" height="36" rx="2"/><rect class="acento barra b2" x="90" y="48" width="18" height="36" rx="2"/><rect class="suave barra b3" x="120" y="48" width="18" height="36" rx="2"/><text class="letra" x="39" y="92">A</text><text class="letra" x="69" y="92">B</text><text class="letra" x="99" y="92">C</text><text class="letra" x="129" y="92">D</text></svg>',
-    "distr": '<svg class="fig fig-distr" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100" rx="6"/><path class="tinta" d="M20 84 H144"/><rect class="suave barra b0" x="30" y="54" width="18" height="30" rx="2"/><rect class="suave barra b1" x="60" y="24" width="18" height="60" rx="2"/><rect class="suave barra b2" x="90" y="64" width="18" height="20" rx="2"/><rect class="suave barra b3" x="120" y="39" width="18" height="45" rx="2"/><text class="letra" x="39" y="92">1</text><text class="letra" x="69" y="92">2</text><text class="letra" x="99" y="92">3</text><text class="letra" x="129" y="92">4</text></svg>',
+    "dif": '<svg class="fig fig-dif" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100"/><path class="tinta" d="M16 86 H148 M16 86 V12" style="stroke-width:1.1;opacity:.55"/><path class="tinta pred" d="M34 80 C 88 80, 100 20, 150 20" style="stroke:var(--exclusion);stroke-dasharray:4 4"/><path class="tinta curva" d="M18 80 C 72 80, 84 20, 134 20" style="stroke-width:2.2"/><circle class="marca-fig" cx="42" cy="78" r="2.8"/><circle class="marca-fig" cx="66" cy="73" r="2.8"/><circle class="marca-fig" cx="93" cy="49" r="2.8"/><circle class="marca-fig" cx="116" cy="31" r="2.8"/><circle class="marca-fig" cx="136" cy="22" r="2.8"/></svg>',
+    "clave": '<svg class="fig fig-clave" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100"/><ellipse class="ovalo" cx="24" cy="20" rx="8" ry="6.6"/><text class="letra" x="24" y="20">A</text><rect class="renglon" x="40" y="18" width="88" height="4"/><ellipse class="ovalo" cx="24" cy="40" rx="8" ry="6.6"/><text class="letra" x="24" y="40">B</text><rect class="renglon" x="40" y="38" width="70" height="4"/><ellipse class="ovalo" cx="24" cy="60" rx="8" ry="6.6"/><text class="letra" x="24" y="60">C</text><rect class="renglon" x="40" y="58" width="100" height="4"/><ellipse class="ovalo" cx="24" cy="80" rx="8" ry="6.6"/><text class="letra" x="24" y="80">D</text><rect class="renglon" x="40" y="78" width="58" height="4"/><ellipse class="marca-fig marca" cx="24" cy="20" rx="8.6" ry="7.2"/></svg>',
+    "revision": '<svg class="fig fig-revision" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100"/><g class="hoja-fig h1"><rect class="papel" x="55" y="16" width="50" height="68"/></g><g class="hoja-fig h2"><rect class="papel" x="55" y="16" width="50" height="68"/></g><g class="hoja-fig h3"><rect class="papel" x="55" y="16" width="50" height="68"/><rect class="renglon" x="62" y="26" width="36" height="3"/><rect class="renglon" x="62" y="35" width="30" height="3"/><rect class="renglon" x="62" y="44" width="36" height="3"/><rect class="renglon" x="62" y="53" width="22" height="3"/><path class="tinta" d="M82 69 l5 5 l9 -11" style="stroke:var(--grafito);stroke-width:2.4"/></g></svg>',
+    "disp": '<svg class="fig fig-disp" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100"/><g class="op o0"><rect class="papel" x="20" y="44" width="28" height="12"/><text class="letra" x="34" y="50">A</text></g><g class="op o1"><rect class="papel" x="55" y="44" width="28" height="12"/><text class="letra" x="69" y="50">B</text></g><g class="op o2"><rect class="papel" x="90" y="44" width="28" height="12"/><text class="letra" x="104" y="50">C</text></g><g class="op o3"><rect class="papel" x="125" y="44" width="28" height="12"/><text class="letra" x="139" y="50">D</text></g></svg>',
+    "pistas": '<svg class="fig fig-pistas" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100"/><path class="tinta" d="M20 84 H144"/><rect class="barra b0" x="30" y="48" width="18" height="36"/><rect class="barra b1" x="60" y="48" width="18" height="36"/><rect class="barra marca-fig b2" x="90" y="48" width="18" height="36"/><rect class="barra b3" x="120" y="48" width="18" height="36"/><text class="letra" x="39" y="93">A</text><text class="letra" x="69" y="93">B</text><text class="letra" x="99" y="93">C</text><text class="letra" x="129" y="93">D</text></svg>',
+    "distr": '<svg class="fig fig-distr" viewBox="0 0 160 100" aria-hidden="true"><rect class="fondo" width="160" height="100"/><path class="tinta" d="M20 84 H144"/><rect class="barra b0" x="30" y="54" width="18" height="30"/><rect class="barra b1" x="60" y="24" width="18" height="60"/><rect class="barra b2" x="90" y="64" width="18" height="20"/><rect class="barra b3" x="120" y="39" width="18" height="45"/><text class="letra" x="39" y="93">1</text><text class="letra" x="69" y="93">2</text><text class="letra" x="99" y="93">3</text><text class="letra" x="129" y="93">4</text></svg>',
 }
+
+# Filtro que da a los rellenos el borde irregular de un lápiz grafito.
+FILTRO_LAPIZ = ('<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="lapiz">'
+                '<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="ruido"/>'
+                '<feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.4"/></filter></svg>')
+
+BURBUJA = ('<svg class="burbuja" width="26" height="22" viewBox="0 0 26 22" aria-hidden="true">'
+           '<ellipse class="ovalo" cx="13" cy="11" rx="11" ry="8.6"/>'
+           '<ellipse class="relleno" cx="13" cy="11" rx="11.6" ry="9.2"/></svg>')
 
 e = html.escape
 
 
-def ojos(ancho):
-    return (f'<svg viewBox="0 0 64 32" width="{ancho}" height="{ancho // 2}" aria-hidden="true"><g class="parpado">'
-            '<ellipse class="esclera" cx="18" cy="16" rx="12" ry="12"/><ellipse class="esclera" cx="46" cy="16" rx="12" ry="12"/>'
-            '<circle class="pupila" cx="18" cy="16" r="5"/><circle class="pupila" cx="46" cy="16" r="5"/></g>'
-            '<path class="feliz" d="M8 19 q10 -11 20 0 M36 19 q10 -11 20 0"/></svg>')
+def grilla_nombre(nombre="GABRIEL ORTEGA"):
+    """El nombre marcado en la grilla de letras de una hoja de respuestas, con la Ñ incluida."""
+    abc = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"
+    col, fila, arriba = 23, 19.5, 34
+    ancho, alto = len(nombre) * col + 2, arriba + len(abc) * fila + 6
+    defs = "".join(f'<g id="g{i}"><ellipse class="g-ovalo" rx="8" ry="6.6"/><text class="g-letra" y="3">{b}</text></g>'
+                   for i, b in enumerate(abc))
+    casillas, burbujas, marcas = [], [], []
+    for c, letra in enumerate(nombre):
+        x = c * col + col / 2 + 1
+        casillas.append(f'<rect class="g-casilla" x="{x - 10:g}" y="2" width="20" height="26"/>')
+        if letra != " ":
+            casillas.append(f'<text class="g-escrita" x="{x:g}" y="21">{letra}</text>')
+        for f, b in enumerate(abc):
+            y = arriba + f * fila + fila / 2
+            burbujas.append(f'<use href="#g{f}" x="{x:g}" y="{y:g}"/>')
+            if b == letra:
+                marcas.append(f'<ellipse class="g-marca" cx="{x:g}" cy="{y:g}" rx="8.6" ry="7.2" style="--c:{c}"/>')
+    return (f'<svg class="grilla" viewBox="0 0 {ancho:g} {alto:g}" width="{ancho * 1.06:g}" height="{alto * 1.06:g}" role="img" '
+            f'aria-label="El nombre {nombre} marcado en la grilla de letras de una hoja de respuestas">'
+            f'<defs>{defs}</defs>{"".join(casillas)}{"".join(burbujas)}<g class="g-marcas">{"".join(marcas)}</g></svg>')
+
+
+def apellidos(autores):
+    """«Gabriel Ortega, Abelino Jiménez y Pablo Dartnell» → «Ortega, Jiménez y Dartnell»."""
+    nombres = [a.strip() for a in re.split(r", | y ", autores) if a.strip()]
+    solo = [n.split()[-1] for n in nombres]
+    return solo[0] if len(solo) == 1 else ", ".join(solo[:-1]) + " y " + solo[-1]
 
 
 class Sitio:
@@ -49,7 +83,7 @@ class Sitio:
         self.posts = {p["slug"]: p for p in datos["posts"]}
         self.persona_id = self.base + "#gabriel"
 
-    # ── Rutas ──
+    # Rutas
     def ir(self, raiz, ruta=""):
         """Enlace interno a una carpeta del sitio ("" es la portada)."""
         if self.produccion:
@@ -65,7 +99,7 @@ class Sitio:
             return href
         return self.ir(raiz, href)
 
-    # ── Piezas comunes ──
+    # Piezas comunes
     def cabeza(self, titulo, descripcion, ruta, raiz, tipo, jsonld, imagen=None):
         imagen = imagen or self.base + "og.png"
         return f"""<!doctype html>
@@ -77,6 +111,7 @@ class Sitio:
 <meta name="description" content="{e(descripcion)}">
 <link rel="canonical" href="{self.canonica(ruta)}">
 <meta name="author" content="{e(self.s['nombre'])}">
+<meta name="color-scheme" content="light dark">
 <meta property="og:type" content="{tipo}">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="{e(self.s['nombre'])}">
@@ -96,21 +131,33 @@ class Sitio:
 """
 
     def cabecera(self, raiz, actual=""):
+        portada = "" if actual == "portada" else self.ir(raiz)
         marca = ' aria-current="page"' if actual == "blog" else ""
-        return f"""<header class="cabecera">
-  <div class="cabecera-in">
-    <a class="sitio" href="{self.ir(raiz)}" aria-label="Ir a la portada"><span class="ojos" data-ojos>{ojos(40)}</span><span>{e(self.s['nombre'])}</span></a>
-    <nav aria-label="Sitio">
-      <a href="{self.ir(raiz)}">Inicio</a>
-      <a href="{self.ir(raiz, 'blog/')}"{marca}>Blog</a>
-      <button class="tema" data-tema type="button">Claro / oscuro</button>
-    </nav>
-  </div>
+        return f"""<a class="saltar" href="#contenido">Ir al contenido</a>
+{FILTRO_LAPIZ}
+<div class="hoja">
+<header class="cabecera">
+  <a class="firma" href="{self.ir(raiz)}">{e(self.s['nombre'])}</a>
+  <nav aria-label="Sitio">
+    <ul>
+      <li><a href="{portada}#publicaciones">Publicaciones</a></li>
+      <li><a href="{portada}#trayectoria">Trayectoria</a></li>
+      <li><a href="{self.ir(raiz, 'blog/')}"{marca}>Blog</a></li>
+      <li><button class="tema" data-tema type="button">Claro u oscuro</button></li>
+    </ul>
+  </nav>
 </header>
 """
 
-    def pie(self):
-        return f'<footer class="pie">Actualizado en {e(self.s["actualizado"])} · Sitio estático en GitHub Pages.</footer>'
+    def pie(self, raiz):
+        return f"""<footer class="pie">
+  <p>Actualizado en {e(self.s["actualizado"])}. Sitio estático publicado en GitHub Pages.</p>
+</footer>
+</div>
+<script src="{raiz}assets/site.js"></script>
+</body>
+</html>
+"""
 
     def persona(self):
         return {
@@ -131,171 +178,168 @@ class Sitio:
             "datePublished": paper["anio"], "inLanguage": "en", "sameAs": "https://doi.org/" + paper["doi"],
         }
 
-    # ── Portada ──
+    @staticmethod
+    def fuente(paper):
+        """Revista y volumen. En los preprints el detalle ya nombra el repositorio."""
+        if paper["detalle"].startswith(paper["revista"]):
+            texto = e(paper["detalle"])
+        else:
+            texto = f'<i>{e(paper["revista"])}</i>, {e(paper["detalle"])}'
+        if paper.get("estado"):
+            texto += f'. {e(paper["estado"])}'
+        if paper.get("abierto"):
+            texto += ". Acceso abierto"
+        return texto + "."
+
+    # Portada
     def portada(self):
         d, s, raiz = self.d, self.s, ""
-        letras = [("sobre", "A", "Sobre mí"), ("investigacion", "B", "Investigación"), ("publicaciones", "C", "Publicaciones"),
-                  ("trayectoria", "D", "Trayectoria"), ("charlas", "E", "Charlas")]
-        indice = "\n".join(f'        <li><a href="#{i}"><span class="burbuja">{l}</span><span class="raya"></span>{e(t)}</a></li>'
-                           for i, l, t in letras)
-        enlaces = "\n".join(f'      <li><a href="{self.externo(x["href"], raiz)}">{e(x["texto"])}</a></li>' for x in s["enlaces"])
-        sobre = "\n".join(f"      <p>{p}</p>" for p in d["sobre"])
+        enlaces = "\n".join(f'        <li><a href="{self.externo(x["href"], raiz)}">{e(x["texto"])}</a></li>'
+                            for x in s["enlaces"] if not x["href"].startswith("blog"))
+        sobre = "\n".join(f"        <p>{p}</p>" for p in d["sobre"])
 
         lineas = []
         for n, l in enumerate(d["lineas"], 1):
             items = "\n".join(
-                f'            <li><a href="{self.ir(raiz, "blog/" + slug + "/")}">{e(self.posts[slug]["titulo"])}</a></li>'
+                f'          <li><a href="{self.ir(raiz, "blog/" + slug + "/")}">{e(self.posts[slug]["titulo"])}</a></li>'
                 for slug in l["posts"])
-            lineas.append(f"""        <li class="linea">
-          <span class="num" aria-hidden="true">{n}</span>
+            lineas.append(f"""      <li class="linea">
+        <span class="num" aria-hidden="true">{n}</span>
+        <div>
           <h3>{e(l['titulo'])}</h3>
-          <span class="periodo">{e(l['periodo'])}</span>
+          <p class="periodo">{e(l['periodo'])}</p>
           <p>{e(l['texto'])}</p>
-          <ul>
+          <ul class="explicados">
 {items}
           </ul>
-        </li>""")
+        </div>
+      </li>""")
 
         pubs = []
-        for p in d["posts"]:
+        for n, p in enumerate(d["posts"], 1):
             paper, destino = p["paper"], self.ir(raiz, "blog/" + p["slug"] + "/")
-            etiqueta = f'<span class="etiqueta">{e(paper["estado"])}</span>\n            ' if paper.get("estado") else ""
-            if p.get("video"):
-                explica = f'<a class="explica" href="{destino}"><span class="play"></span>Explicación y video ({e(p["video"]["duracion_texto"])})</a>'
-            else:
-                explica = f'<a class="explica" href="{destino}">Explicación</a>'
-            otros = "".join(f'<a href="{x["href"]}">{e(x["texto"])}</a>' for x in paper.get("enlaces", []))
-            pubs.append(f"""        <li class="pub vivo">
-          <a class="mini" href="{destino}" tabindex="-1" aria-hidden="true">{FIGURAS[p['fig']]}</a>
-          <div>
-            {etiqueta}<h3><a href="{destino}">{e(paper['titulo'])}</a></h3>
-            <p class="autores">{paper['autores_corto']}</p>
-            <p class="revista"><i>{e(paper['revista'])}</i>, {e(paper['detalle'])}</p>
-            <p class="mas">{explica}{otros}<a href="https://doi.org/{paper['doi']}">DOI</a></p>
-          </div>
-        </li>""")
+            explica = (f'Explicación en español y video de {e(p["video"]["duracion_texto"])}' if p.get("video")
+                       else "Explicación en español")
+            otros = "".join(f' <a href="{x["href"]}">{e(x["texto"])}</a>' for x in paper.get("enlaces", []))
+            pubs.append(f"""      <li class="fila">
+        {BURBUJA}
+        <span class="num" aria-hidden="true">{n}</span>
+        <div class="cuerpo">
+          <h3>{e(paper['titulo'])}</h3>
+          <p class="meta">{e(apellidos(paper['autores']))}. {self.fuente(paper)}</p>
+          <p class="otros"><a href="https://doi.org/{paper['doi']}">DOI</a>{otros}</p>
+        </div>
+        <p class="explica"><a href="{destino}">{explica}</a></p>
+      </li>""")
 
-        tray = "\n".join(f"""        <li class="exp"><span class="periodo">{e(t['periodo'])}</span><div><h3>{e(t['lugar'])}</h3><p class="inst">{e(t['rol'])}</p><p>{e(t['texto'])}</p></div></li>"""
+        tray = "\n".join(f"""      <dt>{e(t['periodo'])}</dt>
+      <dd><strong>{e(t['lugar'])}</strong><span class="rol">{e(t['rol'])}</span><p>{e(t['texto'])}</p></dd>"""
                          for t in d["trayectoria"])
         form = []
         for f in d["formacion"]:
-            enlace = (f' <a class="subrayado" href="{f["enlace"]["href"]}">{e(f["enlace"]["texto"])}</a>' if f.get("enlace") else "")
-            form.append(f"""        <li class="exp"><span class="periodo">{e(f['periodo'])}</span><div><h3>{e(f['titulo'])}</h3><p class="inst">{e(f['lugar'])}</p><p>{e(f['texto'])}{enlace}</p></div></li>""")
-        charlas = "\n".join(
-            f'        <li><span class="anio">{e(c["anio"])}</span><span>{e(c["titulo"])}<span class="evento">{e(c["evento"])}</span></span></li>'
-            for c in d["charlas"])
+            enlace = (f' <a href="{f["enlace"]["href"]}">{e(f["enlace"]["texto"])}</a>' if f.get("enlace") else "")
+            form.append(f"""      <dt>{e(f['periodo'])}</dt>
+      <dd><strong>{e(f['titulo'])}</strong><span class="rol">{e(f['lugar'])}</span><p>{e(f['texto'])}{enlace}</p></dd>""")
+        charlas = "\n".join(f"""      <dt>{e(c["anio"])}</dt>
+      <dd><span class="charla">{e(c["titulo"])}</span><span class="rol">{e(c["evento"])}</span></dd>"""
+                            for c in d["charlas"])
 
         jsonld = [self.persona(),
                   {"@type": "WebSite", "@id": self.base + "#sitio", "url": self.base, "name": s["nombre"], "inLanguage": "es",
                    "author": {"@id": self.persona_id}}]
-        titulo = f"{s['nombre']} · Psicometría y evaluación educacional"
-        return self.cabeza(titulo, s["descripcion"], "", raiz, "profile", jsonld) + f"""<body data-halo>
-<div class="wrap">
-  <aside>
-    <button class="ojos entra" data-ojos style="--i:0" title="Estudio hacia dónde miramos al responder una prueba" aria-label="Ojos que siguen el cursor">{ojos(64)}</button>
-    <h1 class="entra" style="--i:1">{e(s['nombre'])}</h1>
-    <p class="rol entra" style="--i:2">{e(s['rol'])}</p>
-    <p class="lema entra" style="--i:3">{e(s['lema'])}</p>
-    <nav class="indice entra" data-indice style="--i:4" aria-label="Secciones">
-      <ol>
-{indice}
-      </ol>
-    </nav>
-    <ul class="enlaces entra" style="--i:5">
+        titulo = f"{s['nombre']} | Psicometría y evaluación educacional"
+        return self.cabeza(titulo, s["descripcion"], "", raiz, "profile", jsonld) + f"""<body>
+{self.cabecera(raiz, 'portada')}<main id="contenido">
+  <div class="portada">
+    <div>
+      <h1>{e(s['nombre'])}</h1>
+      <p class="lema">{e(s['lema'])}</p>
+      <ul class="enlaces">
 {enlaces}
-      <li><button class="tema" data-tema type="button">Claro / oscuro</button></li>
-    </ul>
-  </aside>
-
-  <main class="portada">
-    <section id="sobre" class="entra" style="--i:3">
-      <h2 class="sec" data-letra="A">Sobre mí</h2>
-{sobre}
-    </section>
-
-    <section id="investigacion">
-      <h2 class="sec" data-letra="B">Investigación</h2>
-      <p class="entrada">{e(d['investigacion_entrada'])}</p>
-      <ol class="lineas">
-{chr(10).join(lineas)}
-      </ol>
-    </section>
-
-    <section id="publicaciones">
-      <h2 class="sec" data-letra="C">Publicaciones <a href="{self.ir(raiz, 'blog/')}">Todas explicadas →</a></h2>
-      <ol class="lista">
-{chr(10).join(pubs)}
-      </ol>
-    </section>
-
-    <section id="trayectoria">
-      <h2 class="sec" data-letra="D">Trayectoria</h2>
-      <p class="entrada">{e(d['trayectoria_entrada'])}</p>
-      <ol class="lista">
-{tray}
-      </ol>
-      <h3 class="subsec">Formación</h3>
-      <ol class="lista">
-{chr(10).join(form)}
-      </ol>
-      <p class="nota">{d['trayectoria_nota']}</p>
-    </section>
-
-    <section id="charlas">
-      <h2 class="sec" data-letra="E">Charlas</h2>
-      <ul class="charlas">
-{charlas}
       </ul>
-    </section>
+      <section id="sobre" aria-labelledby="t-sobre">
+        <h2 id="t-sobre">Sobre mí</h2>
+{sobre}
+      </section>
+    </div>
+    <figure class="grilla-nombre">
+      {grilla_nombre()}
+      <figcaption>El nombre, marcado como en una hoja de respuestas.</figcaption>
+    </figure>
+  </div>
 
-    {self.pie()}
-  </main>
-</div>
-<script src="{raiz}assets/site.js"></script>
-</body>
-</html>
-"""
+  <section id="investigacion" aria-labelledby="t-investigacion">
+    <h2 id="t-investigacion">Investigación</h2>
+    <p class="entradilla">{e(d['investigacion_entrada'])}</p>
+    <ol class="lineas">
+{chr(10).join(lineas)}
+    </ol>
+  </section>
 
-    # ── Blog ──
-    def meta_post(self, p):
-        paper = p["paper"]
-        video = (f' · <span class="con-video"><span class="play"></span>video {e(p["video"]["duracion_texto"])}</span>'
-                 if p.get("video") else "")
-        return f'{e(paper["revista"])} · {e(paper["anio"])}{video}'
+  <section id="publicaciones" aria-labelledby="t-publicaciones">
+    <h2 id="t-publicaciones">Publicaciones</h2>
+    <p class="entradilla">Cada artículo tiene una explicación en español con un video corto. Están todas en el <a href="{self.ir(raiz, 'blog/')}">blog</a>.</p>
+    <ol class="filas">
+{chr(10).join(pubs)}
+    </ol>
+  </section>
 
+  <section id="trayectoria" aria-labelledby="t-trayectoria">
+    <h2 id="t-trayectoria">Trayectoria</h2>
+    <p class="entradilla">{e(d['trayectoria_entrada'])}</p>
+    <dl class="tray">
+{tray}
+    </dl>
+    <h3 class="subsec">Formación</h3>
+    <dl class="tray">
+{chr(10).join(form)}
+    </dl>
+    <p class="nota">{d['trayectoria_nota']}</p>
+  </section>
+
+  <section id="charlas" aria-labelledby="t-charlas">
+    <h2 id="t-charlas">Charlas</h2>
+    <dl class="tray">
+{charlas}
+    </dl>
+  </section>
+</main>
+{self.pie(raiz)}"""
+
+    # Blog
     def blog(self):
         raiz, ruta = "../", "blog/"
-        descripcion = ("Los artículos en los que he participado, explicados en pocas líneas y sin jerga, "
-                       "cada uno con un video breve.")
-        tarjetas = "\n".join(f"""    <li class="tarjeta vivo">
-      <a href="{self.ir('', p['slug'] + '/')}">
-        <div class="lam">{FIGURAS[p['fig']]}</div>
-        <div class="cuerpo">
-          <span class="meta">{self.meta_post(p)}</span>
-          <h2>{e(p['titulo'])}</h2>
-          <p>{e(p['bajada'])}</p>
-        </div>
-      </a>
-    </li>""" for p in self.d["posts"])
+        descripcion = "Los artículos en los que he participado, explicados en español y con un video corto cada uno."
+        filas = []
+        for n, p in enumerate(self.d["posts"], 1):
+            paper = p["paper"]
+            video = f' Video de {e(p["video"]["duracion_texto"])}.' if p.get("video") else ""
+            destino = self.ir("", p["slug"] + "/")
+            filas.append(f"""    <li class="fila vivo">
+      {BURBUJA}
+      <span class="num" aria-hidden="true">{n}</span>
+      <div class="cuerpo">
+        <h2><a href="{destino}">{e(p['titulo'])}</a></h2>
+        <p class="resumen">{e(p['bajada'])}</p>
+        <p class="meta"><i>{e(paper['revista'])}</i>, {e(paper['anio'])}.{video}</p>
+      </div>
+      <a class="mini" href="{destino}" tabindex="-1" aria-hidden="true">{FIGURAS[p['fig']]}</a>
+    </li>""")
         jsonld = [{
             "@type": "Blog", "@id": self.canonica(ruta) + "#blog", "url": self.canonica(ruta), "name": "Artículos explicados",
             "description": descripcion, "inLanguage": "es", "author": {"@id": self.persona_id},
             "blogPost": [{"@type": "BlogPosting", "headline": p["titulo"], "url": self.canonica("blog/" + p["slug"] + "/")}
                          for p in self.d["posts"]],
         }, self.persona()]
-        return self.cabeza(f"Artículos explicados · {self.s['nombre']}", descripcion, ruta, raiz, "website", jsonld) + f"""<body data-halo>
-{self.cabecera(raiz, 'blog')}<main class="columna ancha">
-  <p class="volanta entra">Blog</p>
-  <h1 class="titular entra" style="--i:1">Artículos explicados</h1>
-  <p class="bajada entra" style="--i:2">Cada artículo en el que he participado, contado en pocas líneas y sin jerga, con un video breve.</p>
-  <ul class="rejilla">
-{tarjetas}
-  </ul>
+        return self.cabeza(f"Artículos explicados | {self.s['nombre']}", descripcion, ruta, raiz, "website", jsonld) + f"""<body>
+{self.cabecera(raiz, 'blog')}<main id="contenido" class="blog">
+  <h1>Artículos explicados</h1>
+  <p class="bajada">Cada artículo en el que he participado, explicado en español en pocos párrafos y con un video corto.</p>
+  <ol class="filas">
+{chr(10).join(filas)}
+  </ol>
 </main>
-<script src="{raiz}assets/site.js"></script>
-</body>
-</html>
-"""
+{self.pie(raiz)}"""
 
     def post(self, i):
         p = self.d["posts"][i]
@@ -307,11 +351,11 @@ class Sitio:
     <video controls playsinline preload="metadata" poster="{raiz}assets/video/{video['poster']}">
       <source src="{raiz}assets/video/{video['archivo']}" type="video/mp4">
     </video>
-    <figcaption>Video · {e(video['duracion_texto'])} · sin sonido, con el texto en pantalla</figcaption>
+    <figcaption>Video de {e(video['duracion_texto'])}, sin sonido. El texto aparece en pantalla.</figcaption>
   </figure>"""
             lineas = "\n".join(f"      <li>{e(t)}</li>" for t in video["transcripcion"])
             transcripcion = f"""  <details class="transcripcion">
-    <summary>Texto del video</summary>
+    <summary>{BURBUJA}Texto del video</summary>
     <ol>
 {lineas}
     </ol>
@@ -323,17 +367,15 @@ class Sitio:
   </figure>"""
             transcripcion = ""
 
-        notas = [x for x in (paper.get("estado"), "Acceso abierto" if paper.get("abierto") else None) if x]
-        nota = f' · {e(" · ".join(notas))}' if notas else ""
         otros = "".join(f'<a href="{x["href"]}">{e(x["texto"])}</a>' for x in paper.get("enlaces", []))
 
         vecinos = []
         if i > 0:
             a = self.d["posts"][i - 1]
-            vecinos.append(f'<a class="ant" href="{self.ir("../", a["slug"] + "/")}"><span class="dir">← Anterior</span><span class="t">{e(a["titulo"])}</span></a>')
+            vecinos.append(f'<a class="ant" href="{self.ir("../", a["slug"] + "/")}"><span class="dir">Anterior</span><span class="t">{e(a["titulo"])}</span></a>')
         if i < len(self.d["posts"]) - 1:
             s = self.d["posts"][i + 1]
-            vecinos.append(f'<a class="sig" href="{self.ir("../", s["slug"] + "/")}"><span class="dir">Siguiente →</span><span class="t">{e(s["titulo"])}</span></a>')
+            vecinos.append(f'<a class="sig" href="{self.ir("../", s["slug"] + "/")}"><span class="dir">Siguiente</span><span class="t">{e(s["titulo"])}</span></a>')
 
         entrada = {
             "@type": "BlogPosting", "@id": url + "#post", "headline": p["titulo"], "description": p["frase"], "inLanguage": "es",
@@ -356,53 +398,45 @@ class Sitio:
                 "uploadDate": self.fecha, "duration": video["duracion"], "inLanguage": "es",
                 "transcript": " ".join(video["transcripcion"])})
 
-        return self.cabeza(f"{p['titulo']} · {self.s['nombre']}", p["frase"], ruta, raiz, "article", jsonld, imagen) + f"""<body data-halo>
-{self.cabecera(raiz)}<main class="columna post">
-  <p class="volanta entra"><a href="{self.ir('../')}">Artículos explicados</a> · {e(paper['revista'])}, {e(paper['anio'])}</p>
-  <h1 class="titular entra" style="--i:1">{e(p['titulo'])}</h1>
-  <p class="bajada entra" style="--i:2">{e(p['bajada'])}</p>
+        return self.cabeza(f"{p['titulo']} | {self.s['nombre']}", p["frase"], ruta, raiz, "article", jsonld, imagen) + f"""<body>
+{self.cabecera(raiz)}<main id="contenido" class="post">
+  <p class="volanta"><a href="{self.ir('../')}">Artículos explicados</a></p>
+  <h1>{e(p['titulo'])}</h1>
+  <p class="bajada">{e(p['bajada'])}</p>
 {bloque}
-  <div class="frase">
-    <p class="rotulo">En una frase</p>
+  <div class="recuadro frase">
+    <p class="leyenda">En una frase</p>
     <p>{e(p['frase'])}</p>
   </div>
-  <h2>La pregunta</h2>
+  <h2>Contexto</h2>
   <p>{e(p['pregunta'])}</p>
   <h2>Qué hicimos</h2>
   <p>{e(p['hicimos'])}</p>
-  <h2>Qué encontramos</h2>
+  <h2>Resultados</h2>
   <p>{e(p['encontramos'])}</p>
-  <h2>Por qué importa</h2>
   <p>{e(p['importa'])}</p>
-  <aside class="ficha">
-    <p class="rotulo">El artículo</p>
+  <aside class="recuadro ficha" aria-label="Datos del artículo">
+    <p class="leyenda">El artículo</p>
     <h2>{e(paper['titulo'])}</h2>
-    <p>{e(paper['autores'])}</p>
-    <p><i>{e(paper['revista'])}</i>, {e(paper['detalle'])}{nota}</p>
+    <p>{e(paper['autores'])}.</p>
+    <p>{self.fuente(paper)}</p>
     <div class="botones"><a class="principal" href="https://doi.org/{paper['doi']}">Leer el artículo</a>{otros}</div>
   </aside>
 {transcripcion}  <nav class="vecinos" aria-label="Otros artículos">{''.join(vecinos)}</nav>
 </main>
-<script src="{raiz}assets/site.js"></script>
-</body>
-</html>
-"""
+{self.pie(raiz)}"""
 
     def no_encontrada(self):
         raiz = "/" if self.produccion else ""
         jsonld = [{"@type": "WebPage", "name": "Página no encontrada"}]
-        cabeza = self.cabeza(f"Página no encontrada · {self.s['nombre']}", "Esta página no existe.", "404.html", raiz, "website", jsonld)
+        cabeza = self.cabeza(f"Página no encontrada | {self.s['nombre']}", "Esta página no existe.", "404.html", raiz, "website", jsonld)
         cabeza = cabeza.replace('<meta name="description"', '<meta name="robots" content="noindex">\n<meta name="description"', 1)
-        return cabeza + f"""<body data-halo>
-{self.cabecera(raiz)}<main class="columna">
-  <p class="volanta">Error 404</p>
-  <h1 class="titular">Esta página no está entre las alternativas.</h1>
-  <p class="bajada">Puede que el enlace haya cambiado. <a class="subrayado" href="{self.ir(raiz)}">Volver a la portada</a> o <a class="subrayado" href="{self.ir(raiz, 'blog/')}">ver los artículos explicados</a>.</p>
+        return cabeza + f"""<body>
+{self.cabecera(raiz)}<main id="contenido" class="post">
+  <h1>Esta página no existe</h1>
+  <p class="bajada">Puede que el enlace haya cambiado. Vuelve a la <a href="{self.ir(raiz)}">portada</a> o revisa los <a href="{self.ir(raiz, 'blog/')}">artículos explicados</a>.</p>
 </main>
-<script src="{raiz}assets/site.js"></script>
-</body>
-</html>
-"""
+{self.pie(raiz)}"""
 
     def sitemap(self):
         rutas = ["", "blog/"] + [f"blog/{p['slug']}/" for p in self.d["posts"]]

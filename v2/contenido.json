@@ -2,9 +2,9 @@
   "sitio": {
     "url": "https://gabrielortegaproyectos.github.io/",
     "nombre": "Gabriel Ortega Hernández",
-    "rol": "Ingeniero civil matemático · Psicometría y evaluación educacional",
-    "lema": "Investigo cómo se responden las pruebas de selección múltiple y cómo estimar la dificultad de una pregunta antes de aplicarla.",
-    "descripcion": "Ingeniero civil matemático de la Universidad de Chile. Investigo la posición de las alternativas en pruebas de selección múltiple y la estimación automática de la dificultad de las preguntas, con simulación, psicometría e inferencia bayesiana.",
+    "rol": "Ingeniero civil matemático, en psicometría y evaluación educacional",
+    "lema": "Soy ingeniero civil matemático de la Universidad de Chile. Investigo cómo se responden las pruebas de selección múltiple y cómo estimar la dificultad de una pregunta antes de aplicarla.",
+    "descripcion": "Soy ingeniero civil matemático de la Universidad de Chile. Investigo la posición de las alternativas en las pruebas de selección múltiple y la estimación automática de la dificultad de las preguntas.",
     "actualizado": "diciembre de 2026",
     "enlaces": [
       {
@@ -16,7 +16,7 @@
         "href": "#"
       },
       {
-        "texto": "CV (PDF)",
+        "texto": "CV en PDF",
         "href": "#"
       },
       {
@@ -34,14 +34,14 @@
     ]
   },
   "sobre": [
-    "Soy <strong>ingeniero civil matemático</strong> y <strong>magíster en Matemáticas Aplicadas</strong> de la Universidad de Chile. Desde 2019 investigo en el <a class=\"subrayado\" href=\"https://www.ciae.uchile.cl/\">Centro de Investigación Avanzada en Educación</a> (CIAE) cómo se construyen y cómo se responden las pruebas de selección múltiple.",
-    "Mi trabajo gira en torno a una pregunta: <strong>¿qué hace que el puntaje de una prueba refleje lo que una persona sabe?</strong> La abordo con simulación, teoría de respuesta al ítem, inferencia bayesiana y aprendizaje automático."
+    "También soy magíster en Matemáticas Aplicadas de la Universidad de Chile. Desde 2019 trabajo en el <a class=\"subrayado\" href=\"https://www.ciae.uchile.cl/\">Centro de Investigación Avanzada en Educación</a> (CIAE), en proyectos sobre cómo se construyen las pruebas de selección múltiple.",
+    "Quiero que el puntaje de una prueba refleje lo que una persona sabe. Por eso estudio dónde queda la respuesta correcta, cómo se disponen las alternativas en la página y cómo anticipar la dificultad de una pregunta. Trabajo con simulación, teoría de respuesta al ítem, inferencia bayesiana y aprendizaje automático."
   ],
   "lineas": [
     {
-      "titulo": "¿Dónde va la respuesta correcta?",
-      "periodo": "2019 — hoy",
-      "texto": "La posición de las alternativas puede dar pistas. Hemos revisado qué recomiendan los manuales, medido qué ocurre en pruebas reales y simulado las estrategias de quienes adivinan.",
+      "titulo": "La posición de la respuesta correcta",
+      "periodo": "Desde 2019",
+      "texto": "Si las respuestas correctas se cargan hacia ciertas letras, eso puede servir de pista a quien rinde la prueba. Revisamos lo que recomiendan los manuales y lo que pasa en pruebas reales, y simulamos a estudiantes que adivinan con estrategia.",
       "posts": [
         "ante-la-duda-marca-la-c",
         "distractor-mas-tentador-al-medio",
@@ -50,17 +50,17 @@
       ]
     },
     {
-      "titulo": "¿Cómo se mira una pregunta?",
-      "periodo": "2019 — hoy",
-      "texto": "Experimentos sobre la disposición visual de las alternativas, con tiempos de respuesta, entrevistas y seguimiento ocular.",
+      "titulo": "La disposición de las alternativas en la página",
+      "periodo": "Desde 2019",
+      "texto": "Hacemos experimentos con estudiantes que responden preguntas con las alternativas dispuestas de distintas maneras. Medimos sus tiempos de respuesta y hacia dónde miran, y después conversamos con ellos en entrevistas.",
       "posts": [
         "columna-o-cuadricula"
       ]
     },
     {
-      "titulo": "¿Se puede saber la dificultad antes de aplicar la prueba?",
-      "periodo": "2024 — hoy",
-      "texto": "Modelos de lenguaje que estiman la dificultad a partir del texto de la pregunta, y el uso de esa estimación como información previa al calibrar con modelos bayesianos. Fue el tema de mi tesis de magíster.",
+      "titulo": "La dificultad de una pregunta antes de aplicarla",
+      "periodo": "Desde 2024",
+      "texto": "Entreno modelos de lenguaje que estiman la dificultad a partir del texto de la pregunta. Esa estimación puede servir como información previa al calibrar las preguntas con modelos bayesianos, el tema de mi tesis de magíster.",
       "posts": [
         "dificultad-con-solo-leer-la-pregunta"
       ]
@@ -68,10 +68,10 @@
   ],
   "trayectoria": [
     {
-      "periodo": "2019 — 2026",
+      "periodo": "2019-2026",
       "lugar": "CIAE, Universidad de Chile",
       "rol": "De practicante a personal técnico de proyectos",
-      "texto": "Proyectos FONDECYT de Postdoctorado 3190273 y de Iniciación 11251579, y FONDEF ID18I10002. Diseño de experimentos, seguimiento ocular, modelos matemáticos y análisis de datos para la línea de selección múltiple."
+      "texto": "Proyectos FONDECYT de Postdoctorado 3190273 y de Iniciación 11251579, y FONDEF ID18I10002. Diseño de experimentos con seguimiento ocular, modelos matemáticos y análisis de datos sobre pruebas de selección múltiple."
     },
     {
       "periodo": "2026",
@@ -80,13 +80,13 @@
       "texto": "Algoritmos para detectar imperfecciones en preguntas y predecir características de ítems con procesamiento de lenguaje natural."
     },
     {
-      "periodo": "2024 — 2025",
+      "periodo": "2024-2025",
       "lugar": "MIDE UC",
       "rol": "Profesional de apoyo técnico",
       "texto": "Construcción y revisión de ítems y testlets de Ciencias Naturales, Lectura y Matemáticas."
     },
     {
-      "periodo": "2022 — 2023",
+      "periodo": "2022-2023",
       "lugar": "DEMRE, Universidad de Chile",
       "rol": "Memorista y analista",
       "texto": "Simulación de estrategias de respuesta basadas en la posición de las alternativas y análisis histórico del rechazo de ítems en pruebas piloto PAES."
@@ -94,13 +94,13 @@
   ],
   "formacion": [
     {
-      "periodo": "2024 — 2025",
+      "periodo": "2024-2025",
       "titulo": "Magíster en Ciencias de la Ingeniería, mención Matemáticas Aplicadas",
       "lugar": "Universidad de Chile",
       "texto": "Tesis: Predicción automática de dificultad en ítems y su integración como prior en modelos bayesianos de respuesta al ítem."
     },
     {
-      "periodo": "2015 — 2022",
+      "periodo": "2015-2022",
       "titulo": "Ingeniería Civil Matemática",
       "lugar": "Universidad de Chile",
       "texto": "Memoria sobre estrategias de resolución basadas en la posición de las opciones: un estudio de simulaciones.",
@@ -137,13 +137,13 @@
     {
       "slug": "dificultad-con-solo-leer-la-pregunta",
       "fig": "dif",
-      "titulo": "¿Puede un modelo estimar la dificultad de una pregunta con solo leerla?",
-      "bajada": "Depende de cómo se le presenten las alternativas incorrectas.",
+      "titulo": "Un modelo estima mejor la dificultad si lee cada distractor por separado",
+      "bajada": "Probamos varias formas de entregarle a un modelo las alternativas incorrectas de una pregunta para que estime su dificultad.",
       "frase": "Representar cada distractor como una pieza separada de la pregunta mejoró la estimación automática de su dificultad.",
-      "pregunta": "Para saber qué tan difícil es una pregunta, normalmente hay que aplicarla antes en un piloto, y eso cuesta tiempo y dinero. La estimación automática de dificultad busca predecirla a partir del texto. Los estudios anteriores dan resultados mixtos sobre si sirve agregar los distractores como texto adicional. Nuestra hipótesis fue que depende de cómo se representen.",
-      "hicimos": "Diseñamos arquitecturas que tratan las partes de la pregunta (enunciado, respuesta correcta y distractores) como entradas distintas. Cada distractor se codifica por separado y luego se combinan de dos maneras: conservando su orden o sin considerarlo. Las evaluamos con dos conjuntos de datos chilenos, de Ciencias Naturales y de Ciencias Sociales (2016–2020; 4.114 preguntas).",
+      "pregunta": "Para saber qué tan difícil es una pregunta, normalmente hay que aplicarla antes en un piloto, y eso cuesta tiempo y dinero. La estimación automática de dificultad intenta predecirla a partir del texto. Los estudios anteriores no coinciden en si ayuda agregar los distractores (las alternativas incorrectas) como texto adicional. Pensamos que el resultado depende de cómo se le presentan al modelo.",
+      "hicimos": "Diseñamos arquitecturas que reciben las partes de la pregunta como entradas distintas: el enunciado, la respuesta correcta y cada distractor. El modelo codifica cada distractor por separado y después los combina de dos maneras: una conserva su orden y la otra lo ignora. Las evaluamos con dos conjuntos de datos chilenos, de Ciencias Naturales y de Ciencias Sociales, con 4.114 preguntas aplicadas entre 2016 y 2020.",
       "encontramos": "Frente a un modelo que solo usa el enunciado y la respuesta correcta, la mejor arquitectura con distractores predijo mejor: R² = 0,83 en Ciencias Naturales y 0,71 en Ciencias Sociales. La variante que ignora el orden logró casi la misma precisión con cerca de la mitad de los parámetros.",
-      "importa": "La información estructural, sobre todo el contenido de los distractores, es lo que impulsa la mejora. Eso apoya el desarrollo de modelos eficientes, viables para evaluaciones a gran escala.",
+      "importa": "La mejora viene de la información estructural, sobre todo del contenido de los distractores. Eso apoya el uso de modelos más livianos en evaluaciones a gran escala.",
       "paper": {
         "titulo": "Structure-Aware Modeling of Multiple-Choice Questions Improves Automatic Difficulty Estimation",
         "autores": "Gabriel Ortega, Abelino Jiménez, Séverin Lions y Pablo Dartnell",
@@ -151,7 +151,7 @@
         "revista": "arXiv",
         "detalle": "arXiv:2606.08988, 2026",
         "anio": "2026",
-        "estado": "Preprint · en revisión",
+        "estado": "Preprint en revisión",
         "doi": "10.48550/arXiv.2606.08988",
         "enlaces": [
           {
@@ -166,32 +166,32 @@
         "duracion": "PT1M4S",
         "duracion_texto": "1 min 4 s",
         "transcripcion": [
-          "¿Qué tan difícil es esta pregunta?",
-          "Para saberlo, se prueba antes con estudiantes en un piloto. Eso toma tiempo y dinero. ¿Y si un modelo pudiera estimarla con solo leer el texto? Los estudios previos tenían resultados mixtos sobre si sirve agregarle los distractores, es decir, las alternativas incorrectas.",
-          "Qué hicimos. Separamos la pregunta en piezas: enunciado, respuesta correcta y cada distractor. Cada distractor se lee por separado. Luego se combinan de dos maneras. Conservando su orden: se unen en fila; cada uno lleva su posición. Sin considerar el orden: se suman; cambiar el orden no cambia el resultado.",
-          "Los datos: 4.114 preguntas de pruebas chilenas de Ciencias Naturales y Ciencias Sociales, 2016 a 2020.",
-          "Resultado. Con los distractores como piezas separadas, el modelo predijo mejor que uno que solo lee el enunciado y la respuesta correcta: R² = 0,83 en Ciencias Naturales y 0,71 en Ciencias Sociales. R² indica qué parte de las diferencias de dificultad entre preguntas explica el modelo; 1 sería explicarlas todas. Sin tener en cuenta el orden, casi la misma precisión con cerca de la mitad de los parámetros.",
-          "¿Por qué importa? Lo que más aporta es el contenido de los distractores. Eso abre paso a modelos eficientes, viables para evaluaciones a gran escala.",
-          "El artículo: Structure-Aware Modeling of Multiple-Choice Questions Improves Automatic Difficulty Estimation. Ortega, Jiménez, Lions y Dartnell (2026), arXiv, preprint."
+          "Para saber qué tan difícil es una pregunta, hay que probarla antes con estudiantes.",
+          "Esa prueba piloto toma tiempo y cuesta dinero. Por eso se estudian modelos que estiman la dificultad leyendo el texto de la pregunta. Los estudios anteriores no coinciden en si les sirve leer también los distractores, que son las alternativas incorrectas.",
+          "Separamos la pregunta en piezas: el enunciado, la respuesta correcta y cada distractor por separado. Probamos dos formas de combinar los distractores: una conserva su orden y la otra lo ignora.",
+          "Usamos 4.114 preguntas de pruebas chilenas de Ciencias Naturales y Ciencias Sociales, aplicadas entre 2016 y 2020.",
+          "Con los distractores como piezas separadas, el modelo estimó la dificultad mejor que uno que lee solo el enunciado y la respuesta correcta: R² = 0,83 en Ciencias Naturales y 0,71 en Ciencias Sociales. R² mide qué parte de las diferencias de dificultad entre preguntas explica el modelo; 1 sería explicarlas todas. La versión que ignora el orden logró casi la misma precisión con cerca de la mitad de los parámetros.",
+          "La mejora viene sobre todo del contenido de los distractores. Eso apoya el uso de modelos más livianos en evaluaciones a gran escala.",
+          "Ortega, Jiménez, Lions y Dartnell (2026). Structure-Aware Modeling of Multiple-Choice Questions Improves Automatic Difficulty Estimation. Preprint en arXiv."
         ]
       }
     },
     {
       "slug": "ante-la-duda-marca-la-c",
       "fig": "clave",
-      "titulo": "«Ante la duda, marca la C»: ¿funciona?",
+      "titulo": "«Ante la duda, marca la C» y dos reglas para ubicar la respuesta correcta",
       "bajada": "Simulamos pruebas de selección múltiple para ver qué regla de construcción impide ganar puntos adivinando con estrategia.",
       "frase": "De las reglas más usadas para ubicar la respuesta correcta, sortear su posición fue la única que no se asoció a posibles problemas de validez o de equidad.",
-      "pregunta": "La selección múltiple es el formato más usado en evaluación educacional. Tiene una debilidad conocida: se pueden ganar puntos adivinando con estrategia. Por eso los manuales de construcción de preguntas dan reglas sobre dónde ubicar la respuesta correcta, para que su distribución no sirva de pista. Pero conviven varias reglas y no se habían puesto a prueba con métodos matemáticos.",
-      "hicimos": "Modelamos cómo quedan distribuidas las respuestas correctas cuando una prueba se construye con las dos reglas más comunes: balancear, para que cada letra sea la correcta un número parecido de veces, y aleatorizar, es decir, sortear la posición. Después simulamos estudiantes que, cuando no saben, recurren a estrategias conocidas: «ante la duda, marca la C» y el adivinar balanceado. Comparamos cuánto ganaban en pruebas de distinto largo y con distintos niveles de logro.",
-      "encontramos": "La aleatorización fue la única regla que no se asoció a posibles problemas de validez o de equidad en los resultados de la prueba.",
-      "importa": "Un puntaje debería reflejar lo que una persona sabe, no su habilidad para adivinar con estrategia. El artículo cierra con recomendaciones concretas para quienes construyen pruebas.",
+      "pregunta": "La selección múltiple es el formato más usado en evaluación educacional, y quien la rinde puede ganar puntos adivinando con estrategia. Para evitarlo, los manuales de construcción de preguntas dan reglas sobre dónde ubicar la respuesta correcta, de modo que su distribución no sirva de pista. Conviven varias reglas y nadie las había puesto a prueba con métodos matemáticos.",
+      "hicimos": "Modelamos cómo quedan distribuidas las respuestas correctas cuando una prueba se construye con las dos reglas más comunes: balancear, para que cada letra sea la correcta un número parecido de veces, y aleatorizar, es decir, sortear la posición. Después simulamos estudiantes que, cuando no saben, recurren a estrategias conocidas: «ante la duda, marca la C» y adivinar de forma balanceada. Comparamos cuánto ganaban en pruebas de distinto largo y con distintos niveles de logro.",
+      "encontramos": "Balancear se asoció a posibles problemas de validez o de equidad en los resultados de la prueba. La aleatorización fue la única regla sin esos problemas.",
+      "importa": "Un puntaje debería reflejar lo que una persona sabe. El artículo cierra con recomendaciones concretas para quienes construyen pruebas.",
       "paper": {
         "titulo": "Toward Evidence-Based Guidelines on Answer Keys’ Placement in Multiple-Choice Tests: A Simulation Study",
         "autores": "Gabriel Ortega, Séverin Lions y Pablo Dartnell",
         "autores_corto": "<b>G. Ortega</b>, S. Lions, P. Dartnell",
         "revista": "Applied Measurement in Education",
-        "detalle": "38(3–4), 284–303, 2025",
+        "detalle": "38(3-4), 284-303, 2025",
         "anio": "2025",
         "doi": "10.1080/08957347.2025.2608017",
         "enlaces": []
@@ -199,26 +199,26 @@
       "video": {
         "archivo": "ante-la-duda-marca-la-c.mp4",
         "poster": "ante-la-duda-marca-la-c.jpg",
-        "duracion": "PT54S",
-        "duracion_texto": "54 s",
+        "duracion": "PT1M16S",
+        "duracion_texto": "1 min 16 s",
         "transcripcion": [
-          "«Ante la duda, marca la C». ¿De verdad sirve?",
-          "Quien construye una prueba decide dónde va la respuesta correcta. Hay dos reglas habituales. Balancear: cada letra es correcta casi las mismas veces. Aleatorizar: la posición de la respuesta correcta se sortea.",
-          "Simulamos pruebas con cada regla, de distinto largo, y estudiantes de distinto nivel que, cuando no saben, usan una estrategia: marcar siempre la C o adivinar balanceado.",
-          "Resultado. Balancear: posibles problemas de validez o de equidad. Aleatorizar: sin esos problemas asociados. La aleatorización fue la única regla que no se asoció a posibles problemas de validez o de equidad.",
-          "¿Por qué importa? El puntaje debe reflejar lo que sabes, no tu astucia para adivinar.",
-          "El artículo: Toward Evidence-Based Guidelines on Answer Keys’ Placement in Multiple-Choice Tests: A Simulation Study. Ortega, Lions y Dartnell (2025), Applied Measurement in Education."
+          "«Ante la duda, marca la C» es un consejo conocido para las pruebas de selección múltiple.",
+          "Quien construye una prueba decide en qué letra queda cada respuesta correcta. Hay dos reglas habituales. Balancear: cada letra es la correcta un número parecido de veces. Aleatorizar: la posición se sortea.",
+          "Simulamos pruebas hechas con cada regla, de distinto largo, y estudiantes de distinto nivel. Cuando no saben una respuesta, los estudiantes simulados marcan siempre la C o adivinan de forma balanceada.",
+          "Balancear se asoció a posibles problemas de validez o de equidad en los resultados. Aleatorizar fue la única regla sin esos problemas.",
+          "Un puntaje debería reflejar lo que una persona sabe. El artículo cierra con recomendaciones concretas para quienes construyen pruebas.",
+          "Ortega, Lions y Dartnell (2025). Toward Evidence-Based Guidelines on Answer Keys’ Placement in Multiple-Choice Tests: A Simulation Study. Applied Measurement in Education."
         ]
       }
     },
     {
       "slug": "que-recomiendan-los-manuales",
       "fig": "revision",
-      "titulo": "¿Qué recomiendan los manuales sobre el orden de las alternativas?",
+      "titulo": "Lo que recomiendan los manuales sobre el orden de las alternativas",
       "bajada": "Una revisión sistemática de las directrices sobre dónde ubicar cada alternativa.",
       "frase": "Reunimos las recomendaciones de consenso y las contrastamos con la evidencia para proponer reglas consistentes y fáciles de seguir.",
-      "pregunta": "Las preguntas de selección múltiple deberían medir aprendizaje, no astucia para rendir pruebas ni suerte al adivinar. Cientos de guías de construcción de preguntas dan directrices sobre cómo distribuir y ordenar las respuestas correctas para no entregar pistas sin querer. Quisimos saber qué recomiendan y con qué respaldo.",
-      "hicimos": "Revisamos sistemáticamente esas directrices. Identificamos las recomendaciones de consenso y las de las guías con mejor fundamento teórico. Después las contrastamos con estudios empíricos sobre el efecto de la posición de las alternativas en las respuestas y con reportes de dónde se ubican las respuestas correctas en las pruebas.",
+      "pregunta": "Una pregunta de selección múltiple debería medir lo que se aprendió. Cientos de guías de construcción de preguntas dan indicaciones sobre cómo distribuir y ordenar las respuestas correctas para no entregar pistas sin querer. Quisimos saber qué recomiendan y con qué respaldo.",
+      "hicimos": "Revisamos sistemáticamente esas indicaciones. Identificamos las recomendaciones en que coinciden muchas guías y las de las guías con mejor fundamento teórico. Después las contrastamos con estudios empíricos sobre el efecto de la posición de las alternativas en las respuestas y con reportes de dónde quedan las respuestas correctas en las pruebas.",
       "encontramos": "El artículo entrega un conjunto de recomendaciones consistentes y fáciles de seguir sobre dónde y cómo ubicar las alternativas, tanto dentro de cada pregunta como a lo largo de la prueba.",
       "importa": "Con ellas, quienes construyen pruebas pueden evaluar si su manera de ubicar las alternativas es adecuada.",
       "paper": {
@@ -226,7 +226,7 @@
         "autores": "Séverin Lions, María Paz Blanco, Pablo Dartnell, Carlos Monsalve, Gabriel Ortega y Julie Lemarié",
         "autores_corto": "S. Lions, M. P. Blanco, P. Dartnell, C. Monsalve, <b>G. Ortega</b>, J. Lemarié",
         "revista": "Applied Measurement in Education",
-        "detalle": "37(4), 289–304, 2024",
+        "detalle": "37(4), 289-304, 2024",
         "anio": "2024",
         "doi": "10.1080/08957347.2024.2424551",
         "enlaces": []
@@ -234,22 +234,22 @@
       "video": {
         "archivo": "que-recomiendan-los-manuales.mp4",
         "poster": "que-recomiendan-los-manuales.jpg",
-        "duracion": "PT55S",
-        "duracion_texto": "55 s",
+        "duracion": "PT1M3S",
+        "duracion_texto": "1 min 3 s",
         "transcripcion": [
-          "¿En qué orden van las alternativas?",
-          "Cientos de manuales enseñan a escribir preguntas. Muchos dicen dónde poner la respuesta correcta y cómo ordenar las alternativas, para no dar pistas sin querer.",
-          "Qué hicimos. 1. Revisamos sistemáticamente sus directrices. 2. Identificamos las de consenso y las de las guías con mejor fundamento teórico. 3. Las contrastamos con la evidencia sobre cómo influye la posición en las respuestas y dónde quedan las respuestas correctas en pruebas reales.",
-          "Resultado. Un conjunto de recomendaciones consistentes y fáciles de seguir sobre dónde y cómo ubicar las alternativas: dentro de cada pregunta y a lo largo de la prueba.",
-          "¿Por qué importa? Una pregunta debe medir lo aprendido, no la astucia ni la suerte. Con estas recomendaciones, quienes construyen pruebas pueden revisar cómo ubican las alternativas.",
-          "El artículo: Item-Writing Guidelines on Response Option Placement: A Systematic Review. Lions, Blanco, Dartnell, Monsalve, Ortega y Lemarié (2024), Applied Measurement in Education."
+          "Cientos de manuales enseñan a escribir preguntas de selección múltiple.",
+          "Muchos indican en qué letra poner la respuesta correcta y en qué orden van las alternativas, para no dar pistas sin querer.",
+          "Revisamos sistemáticamente esas indicaciones. Buscamos las que comparten muchos manuales y las de las guías con mejor fundamento teórico. Después las comparamos con los estudios sobre cómo influye la posición en las respuestas y con datos de dónde quedan las respuestas correctas en pruebas reales.",
+          "El resultado es un conjunto de recomendaciones consistentes y fáciles de seguir, para ubicar las alternativas dentro de cada pregunta y a lo largo de la prueba.",
+          "Quienes construyen pruebas pueden usar esas recomendaciones para revisar cómo ubican las alternativas.",
+          "Lions, Blanco, Dartnell, Monsalve, Ortega y Lemarié (2024). Item-Writing Guidelines on Response Option Placement: A Systematic Review. Applied Measurement in Education."
         ]
       }
     },
     {
       "slug": "columna-o-cuadricula",
       "fig": "disp",
-      "titulo": "¿Alternativas en columna o en cuadrícula?",
+      "titulo": "Alternativas en columna o en cuadrícula, con gráficos e imágenes",
       "bajada": "Un experimento con estudiantes de enseñanza media y preguntas cuyas alternativas son gráficos o imágenes.",
       "frase": "Cuando las alternativas son grandes, ordenarlas en vertical no mostró ventajas claras frente a ordenarlas en cuadrícula.",
       "pregunta": "Una directriz frecuente al construir preguntas es ordenar las alternativas verticalmente. La evidencia que la respalda es escasa y solo se ha obtenido con alternativas de texto. Quisimos saber qué pasa cuando las alternativas son grandes, como gráficos o imágenes.",
@@ -273,19 +273,19 @@
         "duracion": "PT1M1S",
         "duracion_texto": "1 min 1 s",
         "transcripcion": [
-          "¿Alternativas en columna o en cuadrícula?",
-          "Una regla frecuente: poner las alternativas en vertical. Pero la evidencia que la respalda es escasa, y solo se ha obtenido con alternativas de texto. ¿Qué pasa cuando las alternativas son gráficos o imágenes?",
-          "Qué hicimos. 57 estudiantes de enseñanza media; 24 preguntas de ciencias y matemática; 4 alternativas por pregunta, con gráficos o imágenes. Cuatro disposiciones: vertical, vertical con salto de página, en Z y en N invertida. Medimos aciertos, tiempo de respuesta y dificultad percibida. Después, cada estudiante contó su experiencia en una entrevista.",
-          "Resultados. Aciertos: casi iguales en las cuatro disposiciones. Tiempo: solo la vertical con salto de página fue más lenta. Lo que dijeron: la mayoría prefirió la vertical, que les parece más habitual; el salto de página no les gustó; la cuadrícula les ayuda a explorar y comparar las alternativas.",
-          "¿Por qué importa? Con alternativas grandes, como gráficos o imágenes, la vertical no ofrece ventajas claras frente a la cuadrícula.",
-          "El artículo: The arrangement of response options in multiple-choice test items: verticality is not always better. Soto, Lions, Ortega, Arjona, Blanco y Dartnell (2024), Frontiers in Education, acceso abierto."
+          "Las alternativas de una pregunta se pueden poner en columna o en cuadrícula.",
+          "Muchos manuales piden ponerlas en columna. La evidencia que respalda esa regla es escasa y viene solo de preguntas con alternativas de texto.",
+          "Probamos qué pasa cuando las alternativas son gráficos o imágenes. 57 estudiantes de enseñanza media respondieron 24 preguntas de ciencias y matemática, cada una en una de cuatro disposiciones: vertical, vertical con salto de página, en Z y en N invertida. Medimos aciertos, tiempo de respuesta y dificultad percibida, y después entrevistamos a cada estudiante.",
+          "Los aciertos fueron casi iguales en las cuatro disposiciones. Solo la vertical con salto de página alargó los tiempos de respuesta. La mayoría prefirió la vertical porque es la más habitual, no le gustó el salto de página y dijo que la cuadrícula ayuda a comparar las alternativas.",
+          "Con alternativas grandes, como gráficos o imágenes, ponerlas en columna no mostró ventajas claras frente a la cuadrícula.",
+          "Soto, Lions, Ortega, Arjona, Blanco y Dartnell (2024). The arrangement of response options in multiple-choice test items: verticality is not always better. Frontiers in Education, acceso abierto."
         ]
       }
     },
     {
       "slug": "la-posicion-da-pistas",
       "fig": "pistas",
-      "titulo": "¿La posición de las alternativas da pistas sobre la respuesta?",
+      "titulo": "Dónde quedan las respuestas correctas en las pruebas reales",
       "bajada": "Una revisión sistemática de los estudios que miraron dónde quedan las respuestas correctas en las pruebas.",
       "frase": "La distribución de las respuestas correctas en las pruebas suele estar sesgada, y eso puede dar pistas a quien las rinde.",
       "pregunta": "Las pruebas de selección múltiple se usan a menudo para decisiones de altas consecuencias, así que deberían construirse con los estándares más altos. Un riesgo es que la posición de las alternativas influya en los resultados. Hay directrices para evitarlo, pero la literatura no deja claro cómo se ordenan las alternativas en la práctica.",
@@ -297,7 +297,7 @@
         "autores": "Séverin Lions, Carlos Monsalve, Pablo Dartnell, María Paz Blanco, Gabriel Ortega y Julie Lemarié",
         "autores_corto": "S. Lions, C. Monsalve, P. Dartnell, M. P. Blanco, <b>G. Ortega</b>, J. Lemarié",
         "revista": "Applied Measurement in Education",
-        "detalle": "35(2), 133–152, 2022",
+        "detalle": "35(2), 133-152, 2022",
         "anio": "2022",
         "doi": "10.1080/08957347.2022.2067539",
         "enlaces": []
@@ -305,29 +305,29 @@
       "video": {
         "archivo": "la-posicion-da-pistas.mp4",
         "poster": "la-posicion-da-pistas.jpg",
-        "duracion": "PT1M2S",
-        "duracion_texto": "1 min 2 s",
+        "duracion": "PT1M7S",
+        "duracion_texto": "1 min 7 s",
         "transcripcion": [
-          "¿La posición de una alternativa puede delatar la respuesta?",
-          "Las pruebas de selección múltiple se usan para tomar decisiones importantes. Hay reglas para que la posición de las alternativas no influya en los resultados. Pero ¿cómo se ordenan en la práctica?",
-          "Qué hicimos. Revisamos sistemáticamente los estudios que analizaron si las pruebas siguen esas reglas. Consideramos, entre otras cosas, su origen (pruebas estandarizadas o hechas por docentes) y su número de alternativas.",
-          "Hallazgo 1. Las respuestas correctas suelen quedar repartidas de forma sesgada. Eso puede dar pistas para acertar.",
-          "Hallazgo 2. Las alternativas no siempre siguen un orden lógico, aunque se presten para ello, como cuando son números.",
-          "¿Por qué importa? Un sesgo en la posición puede dar pistas para acertar. El artículo sugiere cómo ordenar mejor las alternativas.",
-          "El artículo: Does the Response Options Placement Provide Clues to the Correct Answers in Multiple-choice Tests? A Systematic Review. Lions, Monsalve, Dartnell, Blanco, Ortega y Lemarié (2022), Applied Measurement in Education."
+          "Las pruebas de selección múltiple se usan para tomar decisiones de altas consecuencias.",
+          "Hay reglas para que la posición de las alternativas no influya en los resultados. No estaba claro si esas reglas se siguen en la práctica.",
+          "Revisamos sistemáticamente los estudios que analizaron cómo se ubican las alternativas en pruebas reales. Distinguimos las pruebas estandarizadas de las hechas por docentes, y consideramos el número de alternativas.",
+          "Las respuestas correctas suelen quedar repartidas de forma desigual entre las letras. Eso puede dar pistas para acertar.",
+          "Las alternativas no siempre siguen un orden lógico, aunque se presten para ello, como cuando son números.",
+          "El artículo discute por qué no se siguen las reglas y sugiere cómo ordenar mejor las alternativas.",
+          "Lions, Monsalve, Dartnell, Blanco, Ortega y Lemarié (2022). Does the Response Options Placement Provide Clues to the Correct Answers in Multiple-choice Tests? A Systematic Review. Applied Measurement in Education."
         ]
       }
     },
     {
       "slug": "distractor-mas-tentador-al-medio",
       "fig": "distr",
-      "titulo": "El distractor más tentador suele estar al medio",
+      "titulo": "La alternativa incorrecta más elegida suele estar al medio",
       "bajada": "Analizamos 110 pruebas de un examen nacional chileno y encontramos un patrón en la posición de las alternativas incorrectas.",
-      "frase": "Los distractores más fuertes aparecen con más frecuencia en las posiciones centrales, sobre todo en la C, y los más débiles en la última alternativa.",
-      "pregunta": "En las respuestas a pruebas de selección múltiple se ha reportado un «sesgo al medio». La explicación habitual es que quienes construyen las pruebas tienden a poner la respuesta correcta en las alternativas centrales. Propusimos otra posibilidad: que los distractores más fuertes también estén con más frecuencia al medio.",
+      "frase": "Las alternativas incorrectas que más gente elige aparecen con más frecuencia al medio, sobre todo en la C, y las que menos gente elige, en la última.",
+      "pregunta": "Varios estudios reportan un «sesgo al medio»: en las pruebas de selección múltiple, las respuestas se cargan hacia las alternativas centrales. La explicación más citada es que quienes construyen las pruebas tienden a poner ahí la respuesta correcta. Propusimos otra posibilidad: que también estén al medio los distractores más fuertes, es decir, las alternativas incorrectas que más gente elige.",
       "hicimos": "Usamos la frecuencia de respuestas de un examen nacional chileno, con el que se ordena a quienes postulan a la educación superior, para clasificar cada distractor según su atractivo. Analizamos 110 pruebas de 80 preguntas con cinco alternativas, de varias disciplinas y de cinco años consecutivos.",
       "encontramos": "Los distractores más fuertes estaban más a menudo en las alternativas centrales, con mayor frecuencia en la C. Los más débiles, en la última (E). El patrón casi no cambió entre disciplinas ni entre años, y análisis complementarios mostraron un sesgo similar en pruebas de otros países.",
-      "importa": "La ubicación de los distractores ofrece una explicación alternativa para el sesgo al medio que reporta la literatura, con consecuencias para quienes construyen pruebas, quienes las rinden y quienes las investigan.",
+      "importa": "La ubicación de los distractores podría explicar también el sesgo al medio que reporta la literatura. El artículo discute qué implica esto para quienes construyen pruebas y para quienes las rinden.",
       "paper": {
         "titulo": "The Position of Distractors in Multiple-Choice Test Items: The Strongest Precede the Weakest",
         "autores": "Séverin Lions, Carlos Monsalve, Pablo Dartnell, María Inés Godoy, Nora Córdova, Daniela Jiménez, María Paz Blanco, Gabriel Ortega y Julie Lemarié",
@@ -342,19 +342,19 @@
       "video": {
         "archivo": "distractor-mas-tentador-al-medio.mp4",
         "poster": "distractor-mas-tentador-al-medio.jpg",
-        "duracion": "PT58S",
-        "duracion_texto": "58 s",
+        "duracion": "PT1M0S",
+        "duracion_texto": "1 min",
         "transcripcion": [
-          "Sesgo al medio. Se ha observado que las respuestas tienden a caer en las alternativas del medio. ¿Por qué?",
-          "La explicación habitual: quienes construyen las pruebas pondrían la respuesta correcta en las alternativas del medio. Nuestra hipótesis: también podría deberse a que los distractores más tentadores están al medio. Distractor: una alternativa incorrecta. Tentador: muchas personas lo eligen.",
-          "Qué hicimos. Usamos un examen nacional chileno de admisión a la educación superior: 110 pruebas, 80 preguntas en cada una, 5 alternativas por pregunta, 5 años seguidos. Clasificamos cada distractor según cuántas personas lo eligieron.",
-          "Resultado. El más tentador: más a menudo al medio, sobre todo en la C. El menos tentador: más a menudo en la última, la E. El patrón casi no cambió entre disciplinas ni entre años. Y en pruebas de otros países apareció un sesgo parecido.",
-          "¿Por qué importa? La ubicación de los distractores es otra posible explicación del sesgo al medio. Importa a quienes construyen, rinden e investigan pruebas.",
-          "El artículo: The Position of Distractors in Multiple-Choice Test Items: The Strongest Precede the Weakest. Lions, Monsalve, Dartnell, Godoy, Córdova, Jiménez, Blanco, Ortega y Lemarié (2021), Frontiers in Education, acceso abierto."
+          "En las pruebas de selección múltiple, las respuestas se cargan hacia las alternativas del medio.",
+          "La explicación más citada es que quienes construyen las pruebas ponen ahí la respuesta correcta. Revisamos otra posibilidad: que al medio estén las alternativas incorrectas que más gente elige.",
+          "Usamos 110 pruebas de un examen nacional chileno de admisión a la educación superior, de varias disciplinas y cinco años seguidos. Cada una tenía 80 preguntas de cinco alternativas. En cada pregunta ordenamos las alternativas incorrectas según cuántas personas las marcaron.",
+          "La más elegida quedó con más frecuencia al medio, sobre todo en la C. La menos elegida, en la última, la E. El patrón casi no cambió entre disciplinas ni entre años, y en pruebas de otros países apareció un sesgo parecido.",
+          "Así, la ubicación de las alternativas incorrectas también podría explicar el sesgo al medio.",
+          "Lions, Monsalve, Dartnell, Godoy, Córdova, Jiménez, Blanco, Ortega y Lemarié (2021). The Position of Distractors in Multiple-Choice Test Items: The Strongest Precede the Weakest. Frontiers in Education, acceso abierto."
         ]
       }
     }
   ],
-  "investigacion_entrada": "Tres preguntas ordenan lo que he hecho desde 2019. Cada artículo tiene su explicación breve, sin jerga.",
-  "trayectoria_entrada": "Siempre en evaluación educacional: investigación en el CIAE y trabajo aplicado en instituciones que construyen pruebas."
+  "investigacion_entrada": "Desde 2019 trabajo en tres líneas. Cada artículo tiene una explicación en español con un video corto.",
+  "trayectoria_entrada": "He trabajado en investigación en el CIAE y en instituciones que construyen pruebas."
 }

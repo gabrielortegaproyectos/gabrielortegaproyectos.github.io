@@ -11,3 +11,4 @@ videos/.git-plantilla-remotion/
 
 .DS_Store
 .env
+__pycache__/
