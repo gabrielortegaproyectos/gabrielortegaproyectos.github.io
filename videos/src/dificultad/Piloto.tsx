@@ -1,26 +1,20 @@
 import type React from "react";
 import { Escena, Parte, Texto, Titular } from "../comun/piezas";
-import { color } from "../theme";
 
-// Escena 2: por qué conviene estimar la dificultad sin aplicar la pregunta.
+// Escena 2: el costo del piloto y la duda sobre los distractores.
 export const Piloto: React.FC = () => (
   <Escena>
-    <Parte nombre="Piloto" duracion={135}>
-      <Titular tamano={116}>
-        Para saberlo, se prueba antes con estudiantes en un piloto.
-      </Titular>
-      <Texto inicio={45} tamano={76} tinta={color.acento}>
-        Eso toma tiempo y dinero.
+    <Parte nombre="Costo" duracion={295}>
+      <Titular tamano={112}>Esa prueba piloto toma tiempo y cuesta dinero.</Titular>
+      <Texto inicio={24} tamano={64}>
+        Por eso se estudian modelos que estiman la dificultad leyendo el texto de la pregunta.
       </Texto>
     </Parte>
-    <Parte nombre="La idea" desde={135} duracion={150} ultima>
-      <Titular tamano={116}>
-        ¿Y si un modelo pudiera estimarla con solo leer el texto?
+    <Parte nombre="Distractores" desde={295} duracion={225} ultima>
+      <Titular tamano={92}>
+        Los estudios anteriores no coinciden en si les sirve leer también los
+        distractores, que son las alternativas incorrectas.
       </Titular>
-      <Texto inicio={55} tamano={58}>
-        Los estudios previos tenían resultados mixtos sobre si sirve agregarle
-        los distractores, es decir, las alternativas incorrectas.
-      </Texto>
     </Parte>
   </Escena>
 );

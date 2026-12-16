@@ -1,8 +1,11 @@
 import type React from "react";
 import { useCurrentFrame } from "remotion";
-import { suave, tramo } from "../comun/animar";
-import { Cifra, Encabezado, Escena, Fila, Parte, Rotulo, Tarjeta, Texto } from "../comun/piezas";
+import { DURACION, entrada, suave, tramo } from "../comun/animar";
+import { Encabezado, Escena, Fila, Parte, Tarjeta, Texto, Titular } from "../comun/piezas";
+import { color } from "../theme";
+import { AlternativaGrafico } from "./AlternativaGrafico";
 import { Disposicion, type TipoDisposicion } from "./Disposicion";
+import { LETRAS } from "./graficos";
 
 export const DISPOSICIONES: readonly { tipo: TipoDisposicion; nombre: string }[] = [
   { tipo: "vertical", nombre: "Vertical" },
@@ -11,39 +14,72 @@ export const DISPOSICIONES: readonly { tipo: TipoDisposicion; nombre: string }[]
   { tipo: "n", nombre: "En N invertida" },
 ];
 
-const ConRecorrido: React.FC<{ readonly tipo: TipoDisposicion; readonly inicio: number }> = ({ tipo, inicio }) => {
+/** Cifra destacada dentro de una frase: fondo rosado claro. */
+const Dato: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => (
+  <span style={{ backgroundColor: color.exclusionClara, padding: "0 0.12em" }}>{children}</span>
+);
+
+const Graficos: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
   const frame = useCurrentFrame();
-  return <Disposicion tipo={tipo} alto={250} recorrido={tramo(frame, inicio, inicio + 40, 0, 1, suave)} />;
+  return (
+    <Fila gap={32} style={{ marginTop: 64 }}>
+      {LETRAS.map((letra, i) => (
+        <AlternativaGrafico
+          key={letra}
+          indice={i}
+          style={{ width: 340, height: 200, ...entrada(frame, inicio + i * 3) }}
+        />
+      ))}
+    </Fila>
+  );
+};
+
+// Cada recorrido de lectura se dibuja cuando terminó el anterior.
+const Recorrido: React.FC<{ readonly tipo: TipoDisposicion; readonly inicio: number }> = ({
+  tipo,
+  inicio,
+}) => {
+  const frame = useCurrentFrame();
+  return (
+    <Disposicion
+      tipo={tipo}
+      alto={220}
+      recorrido={tramo(frame, inicio, inicio + DURACION.lenta, 0, 1, suave)}
+    />
+  );
 };
 
 // Escena 3: el experimento.
 export const Experimento: React.FC = () => (
   <Escena>
-    <Parte nombre="Participantes" duracion={170}>
-      <Rotulo>Qué hicimos</Rotulo>
-      <Fila gap={40}>
-        <Cifra numero="57" etiqueta="estudiantes de enseñanza media" inicio={10} />
-        <Cifra numero="24" etiqueta="preguntas de ciencias y matemática" inicio={40} />
-        <Cifra numero="4" etiqueta="alternativas por pregunta: gráficos o imágenes" inicio={70} />
-      </Fila>
+    <Parte nombre="Gráficos" duracion={160}>
+      <Titular tamano={96}>
+        Probamos qué pasa cuando las alternativas son gráficos o imágenes.
+      </Titular>
+      <Graficos inicio={22} />
     </Parte>
-    <Parte nombre="Disposiciones" desde={170} duracion={250} ultima>
-      <Rotulo>Cuatro disposiciones</Rotulo>
-      <Fila gap={36}>
+    <Parte nombre="Disposiciones" desde={160} duracion={360}>
+      <Titular tamano={70}>
+        <Dato>57</Dato> estudiantes de enseñanza media respondieron <Dato>24</Dato>{" "}
+        preguntas de ciencias y matemática, cada una en una de cuatro disposiciones:
+      </Titular>
+      <Fila gap={24} style={{ marginTop: 48 }}>
         {DISPOSICIONES.map(({ tipo, nombre }, i) => (
-          <Tarjeta key={tipo} inicio={10 + i * 22} style={{ padding: 36 }}>
-            <div style={{ display: "flex", justifyContent: "center" }}>
-              <ConRecorrido tipo={tipo} inicio={30 + i * 22} />
-            </div>
-            <Encabezado tamano={46} style={{ marginTop: 26 }}>
+          <Tarjeta key={tipo} inicio={22 + i * 3} style={{ padding: "28px 20px 30px" }}>
+            <Recorrido tipo={tipo} inicio={46 + i * DURACION.lenta} />
+            <Encabezado tamano={42} style={{ marginTop: 22 }}>
               {nombre}
             </Encabezado>
           </Tarjeta>
         ))}
       </Fila>
-      <Texto inicio={140} tamano={50}>
-        Medimos aciertos, tiempo de respuesta y dificultad percibida. Después,
-        cada estudiante contó su experiencia en una entrevista.
+    </Parte>
+    <Parte nombre="Mediciones" desde={520} duracion={220} ultima>
+      <Titular tamano={100}>
+        Medimos aciertos, tiempo de respuesta y dificultad percibida,
+      </Titular>
+      <Texto inicio={24} tamano={72}>
+        y después entrevistamos a cada estudiante.
       </Texto>
     </Parte>
   </Escena>

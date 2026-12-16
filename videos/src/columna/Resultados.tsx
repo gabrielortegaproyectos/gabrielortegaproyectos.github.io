@@ -1,42 +1,23 @@
 import type React from "react";
 import { useCurrentFrame } from "remotion";
-import { entrada, tramo } from "../comun/animar";
-import { Escena, Fila, Parte, Rotulo, Tarjeta, Titular } from "../comun/piezas";
-import { color, mono, sans, serif } from "../theme";
-import { Disposicion } from "./Disposicion";
+import { DURACION, entrada, tramo } from "../comun/animar";
+import { Escena, Fila, Parte, Tarjeta, Titular } from "../comun/piezas";
+import { color } from "../theme";
+import { Disposicion, type TipoDisposicion } from "./Disposicion";
 import { DISPOSICIONES } from "./Experimento";
-
-const Reloj: React.FC = () => {
-  const frame = useCurrentFrame();
-  return (
-    <svg viewBox="0 0 100 100" width={96} height={96}>
-      <circle cx={50} cy={50} r={42} fill={color.hoja} stroke={color.acento} strokeWidth={7} />
-      <line x1={50} y1={50} x2={50} y2={26} stroke={color.tinta} strokeWidth={6} strokeLinecap="round" />
-      <line
-        x1={50}
-        y1={50}
-        x2={50}
-        y2={16}
-        stroke={color.acento}
-        strokeWidth={5}
-        strokeLinecap="round"
-        style={{ transformOrigin: "50px 50px", rotate: `${frame * 9}deg` }}
-      />
-    </svg>
-  );
-};
 
 const Aciertos: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <>
-      <Rotulo>Resultados</Rotulo>
-      <Titular tamano={108}>Aciertos: casi iguales en las cuatro disposiciones.</Titular>
+      <Titular tamano={100}>
+        Los aciertos fueron casi iguales en las cuatro disposiciones.
+      </Titular>
       <Fila gap={34} alinear="center" style={{ marginTop: 64 }}>
         {DISPOSICIONES.map(({ tipo }, i) => (
-          <Fila key={tipo} gap={34} alinear="center" style={entrada(frame, 30 + i * 12)}>
+          <Fila key={tipo} gap={34} alinear="center" style={entrada(frame, 22 + i * 3)}>
             {i > 0 ? (
-              <span style={{ fontFamily: serif, fontSize: 110, color: color.gris }}>≈</span>
+              <span style={{ fontWeight: 700, fontSize: 96, color: color.gris }}>≈</span>
             ) : null}
             <Disposicion tipo={tipo} alto={260} />
           </Fila>
@@ -46,33 +27,27 @@ const Aciertos: React.FC = () => {
   );
 };
 
+// Solo la vertical con salto de página se destaca; las demás se atenúan.
 const Tiempo: React.FC = () => {
   const frame = useCurrentFrame();
+  const foco = tramo(frame, 40, 40 + DURACION.estandar);
   return (
     <>
-      <Titular tamano={104}>Tiempo: solo la vertical con salto de página fue más lenta.</Titular>
-      <Fila gap={110} alinear="flex-start" style={{ marginTop: 56 }}>
+      <Titular tamano={100}>
+        Solo la vertical con salto de página alargó los tiempos de respuesta.
+      </Titular>
+      <Fila gap={110} alinear="center" style={{ marginTop: 56 }}>
         {DISPOSICIONES.map(({ tipo }, i) => {
           const lenta = tipo === "salto";
           return (
             <div
               key={tipo}
               style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 24,
-                ...entrada(frame, 20 + i * 8),
-                opacity: tramo(frame, 20 + i * 8, 38 + i * 8) * (lenta ? 1 : tramo(frame, 60, 80, 1, 0.35)),
+                ...entrada(frame, 22 + i * 3),
+                opacity: lenta ? 1 : 1 - 0.65 * foco,
               }}
             >
-              <Disposicion tipo={tipo} alto={260} resaltada={lenta} />
-              {lenta ? (
-                <Fila gap={20} alinear="center" style={{ opacity: tramo(frame, 70, 85) }}>
-                  <Reloj />
-                  <span style={{ fontFamily: mono, fontWeight: 500, fontSize: 44, color: color.acento }}>más lenta</span>
-                </Fila>
-              ) : null}
+              <Disposicion tipo={tipo} alto={260} tinte={lenta ? foco : 0} />
             </div>
           );
         })}
@@ -81,40 +56,52 @@ const Tiempo: React.FC = () => {
   );
 };
 
-const OPINIONES = [
-  "La mayoría prefirió la vertical, que les parece más habitual.",
-  "El salto de página no les gustó.",
-  "La cuadrícula les ayuda a explorar y comparar las alternativas.",
-] as const;
+const OPINIONES: readonly { tipo: TipoDisposicion; texto: string }[] = [
+  {
+    tipo: "vertical",
+    texto: "La mayoría prefirió la vertical porque es la más habitual,",
+  },
+  { tipo: "salto", texto: "no le gustó el salto de página" },
+  {
+    tipo: "z",
+    texto: "y dijo que la cuadrícula ayuda a comparar las alternativas.",
+  },
+];
 
 const Opiniones: React.FC = () => (
-  <>
-    <Rotulo>Lo que dijeron</Rotulo>
-    <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
-      {OPINIONES.map((texto, i) => (
-        <Tarjeta
-          key={texto}
-          inicio={10 + i * 40}
-          estado={i === 2 ? "resaltada" : "normal"}
-          style={{ flex: "none", padding: "30px 44px", fontFamily: sans, fontSize: 60, lineHeight: 1.2, color: color.tinta }}
-        >
+  <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+    {OPINIONES.map(({ tipo, texto }, i) => (
+      <Tarjeta
+        key={tipo}
+        inicio={i * 4}
+        estado={i === 2 ? "resaltada" : "normal"}
+        style={{
+          flex: "none",
+          display: "flex",
+          alignItems: "center",
+          gap: 48,
+          padding: "22px 36px",
+        }}
+      >
+        <Disposicion tipo={tipo} alto={170} />
+        <div style={{ fontSize: 58, lineHeight: 1.2, color: color.tinta, textWrap: "balance" }}>
           {texto}
-        </Tarjeta>
-      ))}
-    </div>
-  </>
+        </div>
+      </Tarjeta>
+    ))}
+  </div>
 );
 
-// Escena 4: qué cambió y qué no.
+// Escena 4: aciertos, tiempos y opiniones.
 export const Resultados: React.FC = () => (
   <Escena>
     <Parte nombre="Aciertos" duracion={150}>
       <Aciertos />
     </Parte>
-    <Parte nombre="Tiempo" desde={150} duracion={150}>
+    <Parte nombre="Tiempo" desde={150} duracion={175}>
       <Tiempo />
     </Parte>
-    <Parte nombre="Opiniones" desde={300} duracion={180} ultima>
+    <Parte nombre="Opiniones" desde={325} duracion={310} ultima>
       <Opiniones />
     </Parte>
   </Escena>

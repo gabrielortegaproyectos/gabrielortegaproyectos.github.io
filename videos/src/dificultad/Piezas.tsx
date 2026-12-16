@@ -1,158 +1,189 @@
 import type React from "react";
 import { useCurrentFrame } from "remotion";
-import { entrada, suave, tramo } from "../comun/animar";
+import { Burbuja } from "../Burbuja";
+import { DURACION, entrada, suave, tramo } from "../comun/animar";
 import { Flecha } from "../comun/Flecha";
 import {
   Aparecer,
-  Detalle,
   Encabezado,
   Escena,
   Fila,
   Parte,
-  Rotulo,
   Tarjeta,
   Titular,
 } from "../comun/piezas";
 import { Pregunta } from "../comun/Pregunta";
-import { color, mono, sans } from "../theme";
+import { color, fuente } from "../theme";
 
-type Tipo = "enunciado" | "clave" | "distractor";
+const LETRAS = ["A", "B", "C", "D"] as const;
+/** Largos de las alternativas, los mismos que dibuja `Pregunta`. */
+const LARGOS = [0.8, 0.55, 0.95, 0.65] as const;
+const CLAVE = 1;
+const DISTRACTORES = [0, 2, 3] as const;
 
-const PIEZAS: readonly { texto: string; tipo: Tipo }[] = [
-  { texto: "Enunciado", tipo: "enunciado" },
-  { texto: "Respuesta correcta", tipo: "clave" },
-  { texto: "Distractor 1", tipo: "distractor" },
-  { texto: "Distractor 2", tipo: "distractor" },
-  { texto: "Distractor 3", tipo: "distractor" },
-];
+const borde = `3px solid ${color.exclusion}`;
 
-const ESTILO: Record<Tipo, React.CSSProperties> = {
-  enunciado: { backgroundColor: color.hoja, border: `3px solid ${color.tinta}`, color: color.tinta },
-  clave: { backgroundColor: color.acento, border: `3px solid ${color.acento}`, color: color.hoja },
-  distractor: { backgroundColor: color.hoja, border: `3px solid ${color.suave}`, color: color.tinta },
+const etiqueta: React.CSSProperties = {
+  fontFamily: fuente,
+  fontWeight: 700,
+  fontSize: 46,
+  lineHeight: 1.15,
+  color: color.tinta,
 };
 
-const Pieza: React.FC<{ readonly texto: string; readonly tipo: Tipo; readonly inicio: number }> = ({
-  texto,
-  tipo,
-  inicio,
-}) => {
-  const frame = useCurrentFrame();
+/** Una alternativa suelta: su óvalo y su texto. */
+const Alternativa: React.FC<{
+  readonly indice: number;
+  readonly largo?: number;
+  readonly burbuja?: number;
+  readonly style?: React.CSSProperties;
+}> = ({ indice, largo = 240, burbuja = 44, style }) => {
+  const clave = indice === CLAVE;
   return (
     <div
       style={{
-        width: 560,
+        display: "flex",
+        alignItems: "center",
+        gap: 20,
         boxSizing: "border-box",
-        padding: "12px 30px",
-        borderRadius: 18,
-        fontFamily: sans,
-        fontWeight: 500,
-        fontSize: 46,
-        ...ESTILO[tipo],
-        ...entrada(frame, inicio, 14),
+        border: borde,
+        backgroundColor: color.papel,
+        padding: "12px 20px",
+        ...style,
       }}
     >
-      {texto}
+      <Burbuja letra={LETRAS[indice]} tamano={burbuja} marcada={clave ? 1 : 0} />
+      <div
+        style={{
+          width: largo * LARGOS[indice],
+          height: 16,
+          backgroundColor: clave ? color.grafito : color.suave,
+        }}
+      />
+    </div>
+  );
+};
+
+const Enunciado: React.FC = () => (
+  <div
+    style={{
+      display: "flex",
+      flexDirection: "column",
+      gap: 10,
+      boxSizing: "border-box",
+      border: borde,
+      padding: "18px 20px",
+    }}
+  >
+    {[1, 0.92, 0.6].map((w) => (
+      <div key={w} style={{ width: `${w * 100}%`, height: 14, backgroundColor: color.tinta }} />
+    ))}
+  </div>
+);
+
+// La pregunta deshecha en piezas: una fila por pieza, con su nombre al lado.
+const Despiece: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
+  const frame = useCurrentFrame();
+  const fila = (i: number) => entrada(frame, inicio + i * 3);
+  return (
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "380px 420px",
+        columnGap: 36,
+        rowGap: 12,
+        alignItems: "center",
+      }}
+    >
+      <div style={fila(0)}>
+        <Enunciado />
+      </div>
+      <div style={{ ...etiqueta, ...fila(0) }}>Enunciado</div>
+      <Alternativa indice={CLAVE} style={fila(1)} />
+      <div style={{ ...etiqueta, ...fila(1) }}>Respuesta correcta</div>
+      {DISTRACTORES.map((indice, i) => (
+        <Alternativa
+          key={indice}
+          indice={indice}
+          style={{ gridColumn: 1, gridRow: 3 + i, ...fila(2 + i) }}
+        />
+      ))}
+      <div
+        style={{
+          ...etiqueta,
+          gridColumn: 2,
+          gridRow: "3 / span 3",
+          alignSelf: "stretch",
+          display: "flex",
+          alignItems: "center",
+          borderLeft: borde,
+          paddingLeft: 30,
+          ...fila(2),
+        }}
+      >
+        Cada distractor por separado
+      </div>
     </div>
   );
 };
 
 const Separar: React.FC = () => (
   <>
-    <Rotulo>Qué hicimos</Rotulo>
-    <Titular tamano={104}>Separamos la pregunta en piezas</Titular>
-    <Fila gap={70} alinear="center" style={{ marginTop: 50 }}>
-      <Aparecer inicio={14}>
-        <Pregunta ancho={520} marcada={1} />
+    <Titular tamano={96}>Separamos la pregunta en piezas:</Titular>
+    <Fila gap={56} alinear="center" style={{ marginTop: 56 }}>
+      <Aparecer inicio={20}>
+        <Pregunta ancho={400} marcada={CLAVE} destacada={CLAVE} />
       </Aparecer>
-      <Flecha inicio={30} />
-      <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-        {PIEZAS.map((pieza, i) => (
-          <Pieza key={pieza.texto} texto={pieza.texto} tipo={pieza.tipo} inicio={40 + i * 12} />
-        ))}
-      </div>
+      <Flecha inicio={30} largo={110} />
+      <Despiece inicio={40} />
     </Fila>
   </>
 );
 
-const Ficha: React.FC<{ readonly texto: string; readonly style?: React.CSSProperties }> = ({
-  texto,
-  style,
-}) => (
-  <div
-    style={{
-      width: 140,
-      height: 84,
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      backgroundColor: color.hoja,
-      border: `3px solid ${color.suave}`,
-      fontFamily: mono,
-      fontWeight: 500,
-      fontSize: 42,
-      color: color.tinta,
-      boxSizing: "border-box",
-      ...style,
-    }}
-  >
-    {texto}
-  </div>
-);
-
-// Los tres distractores se juntan en una sola fila, en orden.
-const EnFila: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
+// Los tres distractores se unen en una tira: cada uno conserva su lugar.
+const EnOrden: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
   const frame = useCurrentFrame();
-  const separacion = tramo(frame, inicio, inicio + 30, 36, 0, suave);
+  const separacion = tramo(frame, inicio, inicio + DURACION.lenta, 32, -3, suave);
   return (
-    <div style={{ display: "flex", gap: separacion, marginTop: 40, ...entrada(frame, inicio - 20) }}>
-      {["D1", "D2", "D3"].map((texto, i) => (
-        <Ficha
-          key={texto}
-          texto={texto}
-          style={{
-            borderRadius:
-              separacion < 2 ? (i === 0 ? "18px 0 0 18px" : i === 2 ? "0 18px 18px 0" : 0) : 18,
-            borderLeftWidth: separacion < 2 && i > 0 ? 0 : 3,
-          }}
+    <div style={{ display: "flex", marginTop: 40 }}>
+      {DISTRACTORES.map((indice, i) => (
+        <Alternativa
+          key={indice}
+          indice={indice}
+          largo={96}
+          burbuja={54}
+          style={{ marginLeft: i > 0 ? separacion : 0, padding: "14px 16px" }}
         />
       ))}
     </div>
   );
 };
 
-// Los tres distractores se suman: el orden no importa.
-const Sumados: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
-  const frame = useCurrentFrame();
-  return (
-    <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 40 }}>
-      {["D1", "D2", "D3"].map((texto, i) => (
-        <div key={texto} style={{ display: "flex", alignItems: "center", gap: 20, ...entrada(frame, inicio + i * 10) }}>
-          {i > 0 ? (
-            <span style={{ fontFamily: mono, fontWeight: 500, fontSize: 56, color: color.acento }}>+</span>
-          ) : null}
-          <Ficha texto={texto} style={{ borderRadius: 18 }} />
-        </div>
-      ))}
-    </div>
-  );
-};
+// Los tres distractores se suman: el orden no cuenta.
+const Sumados: React.FC = () => (
+  <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 40 }}>
+    {DISTRACTORES.map((indice, i) => (
+      <Fila key={indice} gap={14} alinear="center">
+        {i > 0 ? (
+          <span style={{ fontWeight: 700, fontSize: 56, color: color.tinta }}>+</span>
+        ) : null}
+        <Alternativa indice={indice} largo={96} burbuja={54} style={{ padding: "14px 16px" }} />
+      </Fila>
+    ))}
+  </div>
+);
 
 const Combinar: React.FC = () => (
   <>
-    <Titular tamano={96}>
-      Cada distractor se lee por separado. Luego se combinan de dos maneras:
-    </Titular>
-    <Fila gap={60} style={{ marginTop: 56 }}>
-      <Tarjeta inicio={40}>
-        <Encabezado>Conservando su orden</Encabezado>
-        <EnFila inicio={70} />
-        <Detalle>Se unen en fila; cada uno lleva su posición.</Detalle>
+    <Titular tamano={100}>Probamos dos formas de combinar los distractores:</Titular>
+    <Fila gap={48} style={{ marginTop: 64 }}>
+      <Tarjeta inicio={22}>
+        <Encabezado tamano={56}>Una conserva su orden</Encabezado>
+        <EnOrden inicio={46} />
       </Tarjeta>
-      <Tarjeta inicio={90}>
-        <Encabezado>Sin considerar el orden</Encabezado>
-        <Sumados inicio={110} />
-        <Detalle>Se suman: cambiar el orden no cambia el resultado.</Detalle>
+      <Tarjeta inicio={28}>
+        <Encabezado tamano={56}>La otra lo ignora</Encabezado>
+        <Sumados />
       </Tarjeta>
     </Fila>
   </>
@@ -161,10 +192,10 @@ const Combinar: React.FC = () => (
 // Escena 3: cómo se le presenta la pregunta al modelo.
 export const Piezas: React.FC = () => (
   <Escena>
-    <Parte nombre="Separar" duracion={180}>
+    <Parte nombre="Separar" duracion={220}>
       <Separar />
     </Parte>
-    <Parte nombre="Combinar" desde={180} duracion={200} ultima>
+    <Parte nombre="Combinar" desde={220} duracion={220} ultima>
       <Combinar />
     </Parte>
   </Escena>
