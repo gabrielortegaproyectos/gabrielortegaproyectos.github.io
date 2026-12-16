@@ -2,7 +2,7 @@
 
 Reemplaza a las propuestas A y B y agrega lo que pediste el 10 de diciembre de 2026: una trayectoria curada y, por cada artículo, una página de divulgación con video. El 16 de diciembre se rehízo con la dirección A de `../propuesta-sin-slop/`, la hoja de respuestas.
 
-Nada de esto está publicado.
+Publicado en <https://gabrielortegaproyectos.github.io/> desde el 2026-12-16. Las reglas para seguir trabajando están en `../AGENTS.md`.
 
 ## Qué hay en esta carpeta
 
@@ -10,8 +10,9 @@ Nada de esto está publicado.
 | --- | --- |
 | `contenido.json` | Todo el texto del sitio. Se edita aquí. |
 | `construir.py` | Genera el sitio. No necesita dependencias. |
-| `fuente/` | Hoja de estilos, script del tema claro u oscuro y videos. |
-| `sitio/` | El sitio generado: portada, blog, seis artículos, 404, sitemap y robots. |
+| `verificar.py` | Revisa el sitio generado: enlaces, JSON-LD, datos privados y rasgos genéricos. |
+| `fuente/` | Hoja de estilos, script del tema claro u oscuro, imagen para redes (`og.png`) y videos. |
+| `sitio/` | El sitio generado (no se versiona): portada, blog, seis artículos, 404, sitemap y robots. |
 | `imagenes/` | Capturas de la propuesta. |
 | `../videos/` | Proyecto Remotion con los seis videos. |
 
@@ -105,10 +106,10 @@ Cada artículo tiene su página en `blog/<nombre>/` con la misma estructura: vid
 
 - Los textos se escribieron solo a partir del resumen de cada artículo. Hay que revisarlos como autor.
 - Las figuras son dibujos propios. No se reutiliza ninguna figura de las revistas.
-- Los seis artículos tienen video: entre 54 s y 1 min 4 s, 1920×1080, sin sonido y con todo el texto en pantalla. La página de cada artículo incluye la transcripción.
+- Los seis artículos tienen video: entre 1 min y 1 min 38 s, 1920×1080, sin sonido y con todo el texto en pantalla. La página de cada artículo incluye la transcripción.
 - Los esquemas que no vienen de los datos del artículo llevan la marca «Esquema ilustrativo». Las cifras que aparecen (4.114 preguntas, R² de 0,83 y 0,71, 57 estudiantes, 24 preguntas, 110 pruebas de 80 preguntas) salen de los resúmenes.
 - Los videos se editan en `../videos/` con `npm run dev`. Cada video tiene su carpeta en `src/` con una escena por archivo; las piezas compartidas están en `src/comun/`.
-- Para renderizar uno: `npx remotion render <Id> out/<nombre>.mp4`. Luego se copia a `fuente/video/` junto con su portada.
+- Para renderizar uno: `bash scripts/renderizar.sh <Id>` desde `../videos/`. Luego, desde la raíz, `python videos/scripts/sincronizar.py <nombre>` lo copia a `fuente/video/` con su portada y actualiza duración, título y transcripción.
 
 ## SEO incluido
 
@@ -119,14 +120,12 @@ Cada artículo tiene su página en `blog/<nombre>/` con la misma estructura: vid
 
 Al publicar falta registrar el sitio en Google Search Console y enlazarlo desde GitHub, ORCID y Google Scholar.
 
-## Antes de publicar
+## Pendientes
 
-1. AEA-Europe 2026 (26 al 28 de noviembre) figura como charla. En el CV estaba aceptada y pendiente: confirmar que se presentó.
-2. El preprint figura como «en revisión»: confirmar el estado.
-3. El banco de ítems no nombra al mandante. Decidir si se nombra.
-4. La página no menciona Diagnostika Labs ni una afiliación actual. Decidir si corresponde.
-5. Revisar los seis videos como autor. En particular: «adivinar balanceado» y la frase sobre validez y equidad (ante la duda), la explicación de R² (dificultad) y la lectura de «más tentador» (distractores).
-6. Avisar a los coautores de las explicaciones.
-7. Faltan: correo público, ORCID, Google Scholar y un CV en PDF sin RUT, teléfono ni fecha de nacimiento.
-8. Falta la imagen `og.png` para compartir en redes. Las tipografías se cargan desde Google Fonts; conviene alojarlas en el sitio.
-9. Decidir si el portafolio de Vercel se elimina o se redirige.
+Están en los issues del repositorio. Lo que se resolvió al publicar el 2026-12-16:
+
+- Los enlaces de correo, CV en PDF, Google Scholar y ORCID se ocultaron hasta tener los datos.
+- La charla de AEA-Europe 2026 en Roma se quitó hasta confirmar su estado.
+- El preprint figura con su número de arXiv.
+- El sitio no nombra al mandante del banco de ítems ni a Diagnostika Labs.
+- Se agregó `og.png`, la imagen para compartir en redes.

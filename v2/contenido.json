@@ -12,22 +12,6 @@
         "href": "blog/"
       },
       {
-        "texto": "Correo",
-        "href": "#"
-      },
-      {
-        "texto": "CV en PDF",
-        "href": "#"
-      },
-      {
-        "texto": "Google Scholar",
-        "href": "#"
-      },
-      {
-        "texto": "ORCID",
-        "href": "#"
-      },
-      {
         "texto": "GitHub",
         "href": "https://github.com/gabrielortegaproyectos"
       }
@@ -112,11 +96,6 @@
   ],
   "trayectoria_nota": "Revisor para <i>Frontiers in Psychology</i> y <i>Frontiers in Education</i> (2026). El CV completo, con docencia y otros cargos, está en PDF.",
   "charlas": [
-    {
-      "anio": "2026",
-      "titulo": "Using External Item-Difficulty Predictions as Informative Priors for More Sample-Efficient Rasch Calibration",
-      "evento": "AEA-Europe, Roma"
-    },
     {
       "anio": "2025",
       "titulo": "Incorporating structural elements in Automated Question-Difficulty Estimation models can improve model accuracy and efficiency",

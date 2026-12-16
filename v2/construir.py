@@ -473,6 +473,7 @@ def main():
     (salida / "assets").mkdir(parents=True, exist_ok=True)
     for nombre in ("site.css", "site.js"):
         shutil.copy2(AQUI / "fuente" / nombre, salida / "assets" / nombre)
+    shutil.copy2(AQUI / "fuente" / "og.png", salida / "og.png")  # vista previa al compartir
     if (AQUI / "fuente" / "video").is_dir():
         shutil.copytree(AQUI / "fuente" / "video", salida / "assets" / "video")
 
