@@ -164,44 +164,89 @@
     return j;
   };
 
-  // Bolitas: se apunta arriba y se suelta; la bolita rebota entre las burbujas, se apila donde cae
-  // y marca esa burbuja. Con 10 bolitas, cuatro marcas en línea ganan.
-  const BOLITAS = 10;
+  // Bolitas, a la manera de la Arrange Ball japonesa: el cartón de 4×4 está al medio de la hoja y 16 burbujas
+  // numeradas alrededor son hoyos. Se apunta arriba y se suelta; la bolita baja rebotando, rodea el cartón y,
+  // si cae en un hoyo, enciende ese número en el cartón. Con 16 bolitas, cuatro números en línea ganan.
+  // Dos bolitas pueden caer en el mismo hoyo. Los hoyos se ubicaron simulando partidas, para que a ninguno
+  // le lleguen muy pocas bolitas.
+  const BOLITAS = 16;
+  const CARTON = { c0: 3, c1: 10, f0: 9, f1: 16 };
+  const HOYOS = [[3, 1], [3, 12], [5, 6], [5, 7], [6, 4], [6, 9], [8, 1], [8, 12],
+    [11, 1], [11, 12], [13, 0], [13, 13], [20, 0], [20, 2], [20, 11], [20, 13]].map(([f, c], i) => ({ c, f, n: i + 1 }));
+  const LINEAS = [0, 1, 2, 3].flatMap(k => [[0, 1, 2, 3].map(x => k * 4 + x), [0, 1, 2, 3].map(x => x * 4 + k)])
+    .concat([[0, 5, 10, 15], [3, 6, 9, 12]]);
+  const enCarton = (c, f) => c >= CARTON.c0 && c <= CARTON.c1 && f >= CARTON.f0 && f <= CARTON.f1;
+  const nodo = (tipo, attrs, clase) => {
+    const el = document.createElementNS(NS, tipo);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    if (clase) el.setAttribute('class', clase);
+    return el;
+  };
+  const hoyo = (x, y, n, rx, ry) => {
+    const g = nodo('g', {}, 'g-hoyo'), t = nodo('text', { x, y: y + ry * .42 });
+    t.textContent = n;
+    g.append(nodo('ellipse', { cx: x, cy: y, rx, ry }), t);
+    return g;
+  };
   const bolitas = () => {
     limpiar();
-    const j = { quedan: BOLITAS, apunta: Math.floor(C / 2), cayendo: false, fin: null };
+    const j = { quedan: BOLITAS, apunta: Math.floor(C / 2), cayendo: false, fin: null, encendidos: new Set() };
+    const enTablero = new Map(HOYOS.map(h => {
+      const g = hoyo(cx(h.c), cy(h.f), h.n, 8.6, 7.2);
+      capaJuego.append(g);
+      return [clave(h.c, h.f), { ...h, g }];
+    }));
+    // Cartón al medio de la hoja, con los números del 1 al 16 en un orden al azar.
+    const orden = HOYOS.map(h => h.n);
+    for (let k = orden.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [orden[k], orden[r]] = [orden[r], orden[k]]; }
+    const x0 = CARTON.c0 * COL + 1, y0 = ARRIBA + CARTON.f0 * FILA;
+    const ancho = (CARTON.c1 - CARTON.c0 + 1) * COL, alto = (CARTON.f1 - CARTON.f0 + 1) * FILA;
+    const xC = k => x0 + ancho / 8 + (k % 4) * ancho / 4, yC = k => y0 + alto / 8 + Math.floor(k / 4) * alto / 4;
+    const carton = nodo('g', { 'aria-hidden': 'true' }, 'g-carton');
+    carton.append(nodo('rect', { x: x0, y: y0, width: ancho, height: alto }));
+    const celdas = orden.map((n, k) => { const g = hoyo(xC(k), yC(k), n, 14, 12); carton.append(g); return g; });
+    capaJuego.append(carton);
     const mira = ovalo(j.apunta, 0, 'g-mira');
     capaJuego.append(mira);
+
     const contar = () => { marcador.textContent = j.quedan === 1 ? 'Queda 1 bolita' : `Quedan ${j.quedan} bolitas`; };
-    const apuntar = c => {
-      j.apunta = Math.max(0, Math.min(C - 1, c));
-      mira.setAttribute('cx', cx(j.apunta));
-      mira.classList.toggle('llena', marcas.has(clave(j.apunta, 0)));
+    const apuntar = c => { j.apunta = Math.max(0, Math.min(C - 1, c)); mira.setAttribute('cx', cx(j.apunta)); };
+    const cerrar = texto => { marcador.textContent = texto; j.fin = setTimeout(terminar, 2600); };
+    const encender = h => {
+      h.g.classList.add('lleno');
+      if (j.encendidos.has(h.n)) return;
+      j.encendidos.add(h.n);
+      celdas[orden.indexOf(h.n)].classList.add('lleno');
+      const l = LINEAS.find(l => l.every(k => j.encendidos.has(orden[k])));
+      if (!l) return;
+      carton.append(nodo('line', { x1: xC(l[0]), y1: yC(l[0]), x2: xC(l[3]), y2: yC(l[3]) }, 'g-raya'));
+      cerrar('Cuatro en línea');
     };
-    const cuatro = () => {
-      for (const k of marcas.keys()) {
-        const [c, f] = k.split(',').map(Number);
-        for (const [dc, df] of [[1, 0], [0, 1], [1, 1], [1, -1]]) {
-          const l = [0, 1, 2, 3].map(i => [c + i * dc, f + i * df]);
-          if (l.every(p => marcas.has(clave(...p)))) return l;
-        }
-      }
-      return null;
-    };
-    const cerrar = texto => { marcador.textContent = texto; j.fin = setTimeout(terminar, 2200); };
     const soltar = () => {
-      if (j.cayendo || j.fin || !j.quedan || marcas.has(clave(j.apunta, 0))) return;
+      if (j.cayendo || j.fin || !j.quedan) return;
       j.cayendo = true; j.quedan -= 1; contar();
       const camino = [[j.apunta, 0]];
-      let c = j.apunta, f = 0;
-      while (f < F - 1) {
-        const m = Math.random(), nc = Math.max(0, Math.min(C - 1, c + (m < 1 / 6 ? -1 : m > 5 / 6 ? 1 : 0)));
-        if (marcas.has(clave(nc, f + 1))) break;
+      let c = j.apunta, f = 0, atrapa = null;
+      while (f < F - 1 && !atrapa) {
+        const m = Math.random();
+        let nc = Math.max(0, Math.min(C - 1, c + (m < 1 / 6 ? -1 : m > 5 / 6 ? 1 : 0)));
+        if (enCarton(nc, f + 1)) {
+          if (enCarton(c, f + 1)) {
+            // Sobre el cartón la bolita rueda hacia el borde más cercano.
+            const izquierda = c === 6 || c === 7 ? Math.random() < .5 : c < 6.5;
+            const lado = izquierda ? CARTON.c0 - 1 : CARTON.c1 + 1;
+            while (c !== lado) { c += Math.sign(lado - c); camino.push([c, f]); }
+            continue;
+          }
+          nc = c;
+        }
         c = nc; f += 1; camino.push([c, f]);
+        atrapa = enTablero.get(clave(c, f)) || null;
       }
+      if (!atrapa) camino.push([c, F + .6]);
       const bola = ovalo(...camino[0], 'g-bolita');
       capaJuego.append(bola);
-      const ms = quieto.matches ? 0 : 32, t0 = performance.now();
+      const ms = quieto.matches ? 0 : 30, t0 = performance.now();
       const cuadro = t => {
         if (juego !== j) return bola.remove();
         const k = ms ? Math.max(0, (t - t0) / ms) : camino.length, i = Math.min(Math.floor(k), camino.length - 1);
@@ -209,16 +254,9 @@
         bola.setAttribute('cx', cx(a[0]) + (cx(b[0]) - cx(a[0])) * u);
         bola.setAttribute('cy', cy(a[1]) + (cy(b[1]) - cy(a[1])) * u);
         if (k < camino.length - 1) return requestAnimationFrame(cuadro);
-        bola.remove(); marcar(c, f); j.cayendo = false; apuntar(j.apunta);
-        const l = cuatro();
-        if (l) {
-          const raya = document.createElementNS(NS, 'line');
-          raya.setAttribute('class', 'g-raya');
-          raya.setAttribute('x1', cx(l[0][0])); raya.setAttribute('y1', cy(l[0][1]));
-          raya.setAttribute('x2', cx(l[3][0])); raya.setAttribute('y2', cy(l[3][1]));
-          capaJuego.append(raya);
-          cerrar('Cuatro en línea');
-        } else if (!j.quedan) cerrar('Sin cuatro en línea');
+        bola.remove(); j.cayendo = false;
+        if (atrapa) encender(atrapa);
+        if (!j.fin && !j.quedan) cerrar('Sin cuatro en línea');
       };
       requestAnimationFrame(cuadro);
     };
