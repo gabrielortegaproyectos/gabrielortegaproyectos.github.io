@@ -159,6 +159,12 @@ main.post { max-width: 760px; }
 main.blog h1, main.post h1 { font-size: 46px; line-height: 1.1; letter-spacing: -.01em; margin: 0 0 18px; max-width: 24ch; }
 .bajada { font-size: 22px; line-height: 1.45; color: var(--gris); margin: 0 0 40px; max-width: 46ch; }
 .volanta { font-size: 17px; margin: 0 0 16px; }
+.encabezado { display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 0 40px; align-items: start; }
+.primera-pagina { display: block; margin-top: 6px; color: var(--gris); font-size: 15px; line-height: 1.35; text-decoration: none; }
+.primera-pagina img { display: block; width: 100%; height: auto; border: 1.5px solid var(--exclusion); transition: border-color .2s var(--curva); }
+.primera-pagina span { display: block; margin-top: 8px; text-decoration: underline 2px var(--exclusion); text-underline-offset: 4px; }
+.primera-pagina:hover img { border-color: var(--grafito); }
+.primera-pagina:hover span { color: var(--tinta); }
 .post h2 { font-size: 24px; margin: 40px 0 8px; }
 .post p { max-width: 66ch; margin: 0 0 14px; }
 
@@ -215,6 +221,9 @@ main.blog h1, main.post h1 { font-size: 46px; line-height: 1.1; letter-spacing: 
   .hoja::before { left: 12px; width: 14px; }
   h1 { font-size: 44px; }
   main.blog h1, main.post h1 { font-size: 34px; }
+  .encabezado { grid-template-columns: 1fr; }
+  .primera-pagina { margin: -16px 0 36px; }
+  .primera-pagina img { width: 132px; }
   .lema, .bajada, .frase p:not(.leyenda) { font-size: 20px; }
   section { margin-top: 72px; }
   .fila:nth-child(even) { background: linear-gradient(to right, transparent 64px, var(--exclusion-claro) 64px); }

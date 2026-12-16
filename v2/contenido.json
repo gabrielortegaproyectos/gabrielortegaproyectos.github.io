@@ -174,7 +174,12 @@
         "detalle": "38(3-4), 284-303, 2025",
         "anio": "2025",
         "doi": "10.1080/08957347.2025.2608017",
-        "enlaces": []
+        "enlaces": [],
+        "primera_pagina": {
+          "archivo": "ante-la-duda-marca-la-c.jpg",
+          "ancho": 360,
+          "alto": 473
+        }
       },
       "video": {
         "archivo": "ante-la-duda-marca-la-c.mp4",

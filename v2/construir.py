@@ -372,6 +372,21 @@ class Sitio:
 
         otros = "".join(f'<a href="{x["href"]}">{e(x["texto"])}</a>' for x in paper.get("enlaces", []))
 
+        h1, bajada = f"<h1>{e(p['titulo'])}</h1>", f"<p class=\"bajada\">{e(p['bajada'])}</p>"
+        titulo = f"  {h1}\n  {bajada}"
+        pagina = paper.get("primera_pagina")
+        if pagina:  # primera página del artículo publicado, enlazada al original
+            titulo = f"""  <div class="encabezado">
+    <div>
+      {h1}
+      {bajada}
+    </div>
+    <a class="primera-pagina" href="https://doi.org/{paper['doi']}">
+      <img src="{raiz}assets/publicaciones/{pagina['archivo']}" width="{pagina['ancho']}" height="{pagina['alto']}" alt="">
+      <span>Primera página en {e(paper['revista'])}</span>
+    </a>
+  </div>"""
+
         vecinos = []
         if i > 0:
             a = self.d["posts"][i - 1]
@@ -404,8 +419,7 @@ class Sitio:
         return self.cabeza(f"{p['titulo']} | {self.s['nombre']}", p["frase"], ruta, raiz, "article", jsonld, imagen) + f"""<body>
 {self.cabecera(raiz)}<main id="contenido" class="post">
   <p class="volanta"><a href="{self.ir('../')}">Artículos explicados</a></p>
-  <h1>{e(p['titulo'])}</h1>
-  <p class="bajada">{e(p['bajada'])}</p>
+{titulo}
 {bloque}
   <div class="recuadro frase">
     <p class="leyenda">En una frase</p>
@@ -477,8 +491,9 @@ def main():
     for nombre in ("site.css", "site.js"):
         shutil.copy2(AQUI / "fuente" / nombre, salida / "assets" / nombre)
     shutil.copy2(AQUI / "fuente" / "og.png", salida / "og.png")  # vista previa al compartir
-    if (AQUI / "fuente" / "video").is_dir():
-        shutil.copytree(AQUI / "fuente" / "video", salida / "assets" / "video")
+    for carpeta in ("video", "publicaciones"):
+        if (AQUI / "fuente" / carpeta).is_dir():
+            shutil.copytree(AQUI / "fuente" / carpeta, salida / "assets" / carpeta)
 
     paginas = sorted(str(x.relative_to(salida)).replace("\\", "/") for x in salida.rglob("*.html"))
     print(f"{len(paginas)} páginas en {salida}:")
