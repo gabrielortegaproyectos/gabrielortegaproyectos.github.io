@@ -382,8 +382,7 @@ class Sitio:
       {bajada}
     </div>
     <a class="primera-pagina" href="https://doi.org/{paper['doi']}">
-      <img src="{raiz}assets/publicaciones/{pagina['archivo']}" width="{pagina['ancho']}" height="{pagina['alto']}" alt="">
-      <span>Primera página en {e(paper['revista'])}</span>
+      <img src="{raiz}assets/publicaciones/{pagina['archivo']}" width="{pagina['ancho']}" height="{pagina['alto']}" alt="Leer el artículo en {e(paper['revista'])}">
     </a>
   </div>"""
 
