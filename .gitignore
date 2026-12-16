@@ -12,3 +12,6 @@ videos/.git-plantilla-remotion/
 .DS_Store
 .env
 __pycache__/
+
+# Configuración local de vista previa de Claude
+.claude/launch.json
