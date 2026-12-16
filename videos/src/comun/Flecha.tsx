@@ -9,7 +9,7 @@ export const Flecha: React.FC<{ readonly inicio?: number; readonly largo?: numbe
   largo = 140,
 }) => {
   const frame = useCurrentFrame();
-  const progreso = tramo(frame, inicio, inicio + 20, 0, 1, suave);
+  const progreso = tramo(frame, inicio, inicio + 14, 0, 1, suave);
   return (
     <svg
       width={largo}
@@ -22,8 +22,8 @@ export const Flecha: React.FC<{ readonly inicio?: number; readonly largo?: numbe
         fill="none"
         stroke={color.tinta}
         strokeWidth={6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
         pathLength={1}
         strokeDasharray={1}
         strokeDashoffset={1 - progreso}

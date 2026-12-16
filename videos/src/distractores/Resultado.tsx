@@ -2,7 +2,7 @@ import type React from "react";
 import { useCurrentFrame } from "remotion";
 import { entrada } from "../comun/animar";
 import { FilaBurbujas } from "../comun/FilaBurbujas";
-import { Detalle, Encabezado, Escena, Fila, Parte, Rotulo, Texto, Titular } from "../comun/piezas";
+import { Detalle, Encabezado, Escena, Fila, Parte, Texto, Titular } from "../comun/piezas";
 
 const Posicion: React.FC<{
   readonly titulo: string;
@@ -35,31 +35,30 @@ const Posicion: React.FC<{
   );
 };
 
-// Escena 4: dónde quedan los distractores más y menos tentadores.
+// Escena 4: dónde quedan la alternativa incorrecta más elegida y la menos elegida.
 export const Resultado: React.FC = () => (
   <Escena>
     <Parte nombre="Posiciones" duracion={260}>
-      <Rotulo>Resultado</Rotulo>
       <div style={{ display: "flex", flexDirection: "column", gap: 70 }}>
         <Posicion
-          titulo="El más tentador"
-          detalle="Más a menudo al medio, sobre todo en la C."
+          titulo="La más elegida"
+          detalle="Quedó con más frecuencia al medio, sobre todo en la C."
           marcada={2}
           suaves={[1, 3]}
           inicio={10}
         />
         <Posicion
-          titulo="El menos tentador"
-          detalle="Más a menudo en la última, la E."
+          titulo="La menos elegida"
+          detalle="Quedó con más frecuencia en la última, la E."
           marcada={4}
           inicio={120}
         />
       </div>
     </Parte>
     <Parte nombre="Estabilidad" desde={260} duracion={160} ultima>
-      <Titular tamano={104}>El patrón casi no cambió entre disciplinas ni entre años.</Titular>
+      <Titular tamano={96}>El patrón casi no cambió entre disciplinas ni entre años.</Titular>
       <Texto inicio={60} tamano={62}>
-        Y en pruebas de otros países apareció un sesgo parecido.
+        En pruebas de otros países apareció un sesgo parecido.
       </Texto>
     </Parte>
   </Escena>

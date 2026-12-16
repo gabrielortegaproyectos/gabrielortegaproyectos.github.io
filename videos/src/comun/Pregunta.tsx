@@ -13,7 +13,7 @@ type PreguntaProps = {
   /** Fila cuya burbuja aparece marcada. */
   readonly marcada?: number;
   readonly progresoMarca?: number;
-  /** Alternativa cuyo texto va en color de acento. */
+  /** Alternativa cuyo texto se destaca en grafito. */
   readonly destacada?: number;
   readonly style?: React.CSSProperties;
 };
@@ -31,7 +31,7 @@ export const Pregunta: React.FC<PreguntaProps> = ({
   const burbuja = Math.round(ancho * 0.1);
   const fila = burbuja + 26;
   const relleno = Math.round(ancho * 0.07);
-  const util = ancho - 2 * relleno - burbuja - 28;
+  const util = ancho - burbuja - 28;
   const filas = posiciones ?? largos.map((_, i) => i);
 
   return (
@@ -39,10 +39,8 @@ export const Pregunta: React.FC<PreguntaProps> = ({
       style={{
         width: ancho,
         boxSizing: "border-box",
-        backgroundColor: color.hoja,
-        border: `3px solid ${color.linea}`,
-        borderRadius: 28,
-        padding: relleno,
+        borderTop: `3px solid ${color.exclusion}`,
+        padding: `${relleno}px 0 0`,
         ...style,
       }}
     >
@@ -60,9 +58,7 @@ export const Pregunta: React.FC<PreguntaProps> = ({
             style={{
               width: `${w * 100}%`,
               height: 18,
-              borderRadius: 9,
               backgroundColor: color.tinta,
-              opacity: 0.78,
             }}
           />
         ))}
@@ -86,8 +82,7 @@ export const Pregunta: React.FC<PreguntaProps> = ({
               top: filas[i] * fila + burbuja / 2 - 10,
               width: util * largo,
               height: 20,
-              borderRadius: 10,
-              backgroundColor: i === destacada ? color.acento : color.suave,
+              backgroundColor: i === destacada ? color.grafito : color.suave,
             }}
           />
         ))}

@@ -1,25 +1,20 @@
 import type React from "react";
 import { FilaBurbujas } from "../comun/FilaBurbujas";
-import { Escena, Parte, Rotulo, Texto, Titular } from "../comun/piezas";
+import { Escena, Parte, Titular } from "../comun/piezas";
 
-// Escena 2: la explicación habitual y la hipótesis del artículo.
+// Escena 2: la explicación más citada y la que revisa el artículo.
 export const Explicaciones: React.FC = () => (
   <Escena>
-    <Parte nombre="Explicación habitual" duracion={160}>
-      <Rotulo>La explicación habitual</Rotulo>
-      <Titular tamano={100}>
-        Quienes construyen las pruebas pondrían la respuesta correcta en las alternativas del medio.
+    <Parte nombre="Explicación más citada" duracion={160}>
+      <Titular tamano={92}>
+        La explicación más citada es que quienes construyen las pruebas ponen ahí la respuesta correcta.
       </Titular>
-      <FilaBurbujas tamano={120} gap={34} inicio={30} marcada={2} inicioMarca={60} style={{ marginTop: 60 }} />
+      <FilaBurbujas tamano={120} gap={34} inicio={30} marcada={2} inicioMarca={60} style={{ marginTop: 64 }} />
     </Parte>
-    <Parte nombre="Hipótesis" desde={160} duracion={170} ultima>
-      <Rotulo>Nuestra hipótesis</Rotulo>
-      <Titular tamano={100}>
-        También podría deberse a que los distractores más tentadores están al medio.
+    <Parte nombre="Otra posibilidad" desde={160} duracion={170} ultima>
+      <Titular tamano={92}>
+        Revisamos otra posibilidad: que al medio estén las alternativas incorrectas que más gente elige.
       </Titular>
-      <Texto inicio={60} tamano={54}>
-        Distractor: una alternativa incorrecta. Tentador: muchas personas lo eligen.
-      </Texto>
     </Parte>
   </Escena>
 );

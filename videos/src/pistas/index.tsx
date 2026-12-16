@@ -1,5 +1,5 @@
 import type React from "react";
-import { PorQueImporta } from "../comun/PorQueImporta";
+import { Conclusion } from "../comun/Conclusion";
 import { Referencia } from "../comun/Referencia";
 import { definirVideo } from "../comun/Video";
 import { Contexto } from "./Contexto";
@@ -8,28 +8,27 @@ import { Orden, Sesgo } from "./Hallazgos";
 import { Hicimos } from "./Hicimos";
 
 const Importa: React.FC = () => (
-  <PorQueImporta
-    tamano={112}
-    primera="Un sesgo en la posición puede dar pistas para acertar."
-    segunda="El artículo sugiere cómo ordenar mejor las alternativas."
+  <Conclusion
+    frase="El artículo discute por qué no se siguen las reglas y sugiere cómo ordenar mejor las alternativas."
   />
 );
 
 const Cierre: React.FC = () => (
   <Referencia
+    autores="Lions, Monsalve, Dartnell, Blanco, Ortega y Lemarié (2022)"
     titulo="Does the Response Options Placement Provide Clues to the Correct Answers in Multiple-choice Tests? A Systematic Review"
-    cita="Lions, Monsalve, Dartnell, Blanco, Ortega y Lemarié (2022) · Applied Measurement in Education"
+    fuente="Applied Measurement in Education"
     enlace="doi.org/10.1080/08957347.2022.2067539"
   />
 );
 
-// ¿La posición de las alternativas da pistas sobre la respuesta?
+// Dónde quedan las respuestas correctas en las pruebas reales.
 export const pistas = definirVideo("LaPosicionDaPistas", "Pistas", [
-  { id: "Gancho", nombre: "Gancho", duracion: 200, Componente: Gancho },
-  { id: "Contexto", nombre: "Contexto", duracion: 300, Componente: Contexto },
-  { id: "Hicimos", nombre: "Qué hicimos", duracion: 330, Componente: Hicimos },
-  { id: "Sesgo", nombre: "Hallazgo 1", duracion: 300, Componente: Sesgo },
-  { id: "Orden", nombre: "Hallazgo 2", duracion: 330, Componente: Orden },
-  { id: "Importa", nombre: "Por qué importa", duracion: 270, Componente: Importa },
-  { id: "Cierre", nombre: "Cierre", duracion: 240, Componente: Cierre },
+  { id: "Gancho", nombre: "Gancho", duracion: 210, Componente: Gancho },
+  { id: "Contexto", nombre: "Contexto", duracion: 310, Componente: Contexto },
+  { id: "Hicimos", nombre: "Revisión", duracion: 380, Componente: Hicimos },
+  { id: "Sesgo", nombre: "Reparto desigual", duracion: 300, Componente: Sesgo },
+  { id: "Orden", nombre: "Orden", duracion: 330, Componente: Orden },
+  { id: "Importa", nombre: "Conclusión", duracion: 270, Componente: Importa },
+  { id: "Cierre", nombre: "Cierre", duracion: 300, Componente: Cierre },
 ]);

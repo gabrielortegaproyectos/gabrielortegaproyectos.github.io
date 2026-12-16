@@ -1,33 +1,35 @@
-import { loadFont as loadSerif } from "@remotion/google-fonts/Newsreader";
-import { loadFont as loadSans } from "@remotion/google-fonts/IBMPlexSans";
-import { loadFont as loadMono } from "@remotion/google-fonts/IBMPlexMono";
+import { loadFont } from "@remotion/google-fonts/AtkinsonHyperlegibleNext";
 
-// Misma identidad que el sitio: papel cálido, tinta azul oscura y un acento naranja.
+// Dirección «hoja de respuestas», la misma del sitio.
+// Rosado de exclusión para lo impreso (reglas, contornos, ejes), grafito para lo que marca una persona,
+// negro para el texto y gris claro para los datos que no se destacan.
 export const color = {
-  papel: "#f5f2ea",
-  hoja: "#fffdf8",
-  tinta: "#1e2433",
-  gris: "#5f6472",
-  linea: "#d9d2c1",
-  suave: "#cdc3ac",
-  acento: "#c2410c",
-  acentoSuave: "#f6e3d6",
+  papel: "#ffffff",
+  hoja: "#ffffff",
+  tinta: "#000000",
+  gris: "#5d5d64",
+  exclusion: "#e0566c",
+  exclusionClara: "#fbe5e9",
+  grafito: "#3a3a3f",
+  /** Bordes y reglas: tinta de exclusión. */
+  linea: "#e0566c",
+  /** Datos o texto de relleno que no se destacan. */
+  suave: "#d4d4d9",
+  /** Lo destacado se marca con grafito, como en la hoja. */
+  acento: "#3a3a3f",
+  acentoSuave: "#fbe5e9",
 } as const;
 
-export const serif = loadSerif("normal", {
-  weights: ["400", "500"],
-  subsets: ["latin"],
+const atkinson = loadFont("normal", {
+  weights: ["400", "700", "800"],
+  subsets: ["latin", "latin-ext"],
 }).fontFamily;
 
-export const sans = loadSans("normal", {
-  weights: ["400", "500"],
-  subsets: ["latin"],
-}).fontFamily;
+// Una sola familia en todo el video.
+export const fuente = atkinson;
+export const serif = atkinson;
+export const sans = atkinson;
+export const mono = atkinson;
 
-export const mono = loadMono("normal", {
-  weights: ["500"],
-  subsets: ["latin"],
-}).fontFamily;
-
-// Zona segura para 1920×1080.
-export const margen = { x: 150, y: 130 } as const;
+// Zona segura para 1920×1080. El margen izquierdo deja espacio a las marcas de sincronismo.
+export const margen = { x: 170, y: 140 } as const;

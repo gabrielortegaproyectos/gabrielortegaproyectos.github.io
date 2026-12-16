@@ -1,22 +1,18 @@
 import type React from "react";
-import { Escena, Parte, Texto, Titular } from "../comun/piezas";
-import { color } from "../theme";
+import { Escena, Parte, Titular } from "../comun/piezas";
 
-// Escena 2: por qué importa cómo se ordenan las alternativas.
+// Escena 2: hay reglas, pero no se sabía si se siguen.
 export const Contexto: React.FC = () => (
   <Escena>
-    <Parte nombre="Decisiones" duracion={135}>
-      <Titular tamano={118}>
-        Las pruebas de selección múltiple se usan para tomar decisiones importantes.
-      </Titular>
-    </Parte>
-    <Parte nombre="Reglas" desde={135} duracion={165} ultima>
-      <Titular tamano={108}>
+    <Parte nombre="Reglas" duracion={160}>
+      <Titular tamano={96}>
         Hay reglas para que la posición de las alternativas no influya en los resultados.
       </Titular>
-      <Texto inicio={60} tamano={76} tinta={color.acento}>
-        Pero ¿cómo se ordenan en la práctica?
-      </Texto>
+    </Parte>
+    <Parte nombre="Práctica" desde={160} duracion={150} ultima>
+      <Titular tamano={96}>
+        No estaba claro si esas reglas se siguen en la práctica.
+      </Titular>
     </Parte>
   </Escena>
 );

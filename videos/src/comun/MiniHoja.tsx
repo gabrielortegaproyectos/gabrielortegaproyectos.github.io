@@ -1,5 +1,6 @@
 import type React from "react";
 import { random, useCurrentFrame } from "remotion";
+import { Burbuja } from "../Burbuja";
 import { color } from "../theme";
 import { entrada } from "./animar";
 
@@ -10,7 +11,7 @@ type MiniHojaProps = {
   readonly style?: React.CSSProperties;
 };
 
-/** Hoja de respuestas en miniatura: cada fila es una pregunta, con su respuesta correcta en color. */
+/** Hoja de respuestas en miniatura: cada fila es una pregunta, con su respuesta correcta marcada. */
 export const MiniHoja: React.FC<MiniHojaProps> = ({ filas, semilla, inicio = 0, style }) => {
   const frame = useCurrentFrame();
   return (
@@ -18,11 +19,10 @@ export const MiniHoja: React.FC<MiniHojaProps> = ({ filas, semilla, inicio = 0, 
       style={{
         display: "inline-flex",
         flexDirection: "column",
-        gap: 24,
-        padding: "30px 36px",
-        backgroundColor: color.hoja,
-        border: `3px solid ${color.tinta}`,
-        borderRadius: 16,
+        gap: 10,
+        padding: "26px 30px",
+        borderTop: `3px solid ${color.exclusion}`,
+        borderBottom: `3px solid ${color.exclusion}`,
         ...style,
       }}
     >
@@ -31,18 +31,10 @@ export const MiniHoja: React.FC<MiniHojaProps> = ({ filas, semilla, inicio = 0, 
         return (
           <div
             key={fila}
-            style={{ display: "flex", gap: 22, ...entrada(frame, inicio + fila * 6, 12) }}
+            style={{ display: "flex", gap: 14, ...entrada(frame, inicio + fila * 3, 10) }}
           >
-            {[0, 1, 2, 3].map((opcion) => (
-              <div
-                key={opcion}
-                style={{
-                  width: 54,
-                  height: 26,
-                  borderRadius: 13,
-                  backgroundColor: opcion === clave ? color.acento : color.suave,
-                }}
-              />
+            {["A", "B", "C", "D"].map((letra, opcion) => (
+              <Burbuja key={letra} letra={letra} tamano={58} marcada={opcion === clave ? 1 : 0} />
             ))}
           </div>
         );

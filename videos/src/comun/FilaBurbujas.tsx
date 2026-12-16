@@ -1,24 +1,23 @@
 import type React from "react";
-import { interpolateColors, useCurrentFrame } from "remotion";
+import { useCurrentFrame } from "remotion";
 import { Burbuja } from "../Burbuja";
-import { color } from "../theme";
-import { entrada, rebote, tramo } from "./animar";
+import { DURACION, entrada, suave, tramo } from "./animar";
 
 type FilaBurbujasProps = {
   readonly letras?: string;
   readonly tamano?: number;
   readonly gap?: number;
   readonly inicio?: number;
-  /** Posición de la burbuja que se marca, y cuándo. */
+  /** Posición de la burbuja que se rellena con lápiz, y cuándo. */
   readonly marcada?: number;
   readonly inicioMarca?: number;
-  /** Posiciones que se tiñen suavemente, y cuándo. */
+  /** Posiciones que se tiñen de rosado claro, y cuándo. */
   readonly suaves?: readonly number[];
   readonly inicioSuave?: number;
   readonly style?: React.CSSProperties;
 };
 
-/** Una fila de burbujas de hoja de respuestas. */
+/** Una fila de óvalos de hoja de respuestas. */
 export const FilaBurbujas: React.FC<FilaBurbujasProps> = ({
   letras = "ABCDE",
   tamano = 120,
@@ -40,19 +39,15 @@ export const FilaBurbujas: React.FC<FilaBurbujasProps> = ({
           tamano={tamano}
           marcada={
             i === marcada
-              ? tramo(frame, inicioMarca, inicioMarca + 16, 0, 1, rebote)
+              ? tramo(frame, inicioMarca, inicioMarca + DURACION.lenta, 0, 1, suave)
               : 0
           }
-          style={{
-            ...entrada(frame, inicio + i * 5, 14),
-            backgroundColor: suaves.includes(i)
-              ? interpolateColors(
-                  frame,
-                  [inicioSuave, inicioSuave + 20],
-                  [color.papel, color.acentoSuave],
-                )
-              : undefined,
-          }}
+          tinte={
+            suaves.includes(i)
+              ? tramo(frame, inicioSuave, inicioSuave + DURACION.estandar)
+              : 0
+          }
+          style={entrada(frame, inicio + i * 3, DURACION.estandar)}
         />
       ))}
     </div>

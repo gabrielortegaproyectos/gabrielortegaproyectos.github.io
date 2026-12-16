@@ -3,11 +3,11 @@ import { useCurrentFrame } from "remotion";
 import { Burbuja } from "../Burbuja";
 import { entrada, suave, tramo } from "../comun/animar";
 import { Escena, Fila, Nota, Rotulo, Texto, Titular } from "../comun/piezas";
-import { color, mono, serif } from "../theme";
+import { color, fuente } from "../theme";
 
 const ALTURAS = [0.55, 1, 0.42, 0.78] as const;
 
-// Distribución desigual de las respuestas correctas; no corresponde a datos.
+// Distribución desigual de las respuestas correctas entre las letras; no son datos.
 const Histograma: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
   const frame = useCurrentFrame();
   return (
@@ -18,7 +18,7 @@ const Histograma: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
           alignItems: "flex-end",
           gap: 40,
           height: 380,
-          borderBottom: `5px solid ${color.tinta}`,
+          borderBottom: `4px solid ${color.exclusion}`,
           paddingInline: 20,
         }}
       >
@@ -28,8 +28,7 @@ const Histograma: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
             style={{
               width: 100,
               height: 360 * altura,
-              borderRadius: "12px 12px 0 0",
-              backgroundColor: color.suave,
+              backgroundColor: altura === 1 ? color.grafito : color.suave,
               transformOrigin: "50% 100%",
               scale: `1 ${tramo(frame, inicio + i * 6, inicio + 30 + i * 6, 0, 1, suave)}`,
             }}
@@ -40,7 +39,7 @@ const Histograma: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
         {["A", "B", "C", "D"].map((letra) => (
           <div
             key={letra}
-            style={{ width: 100, textAlign: "center", fontFamily: mono, fontWeight: 500, fontSize: 48, color: color.tinta }}
+            style={{ width: 100, textAlign: "center", fontFamily: fuente, fontWeight: 700, fontSize: 48, color: color.exclusion }}
           >
             {letra}
           </div>
@@ -50,16 +49,15 @@ const Histograma: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
   );
 };
 
-// Escena 4: el primer hallazgo.
+// Escena 4: las respuestas correctas quedan repartidas de forma desigual.
 export const Sesgo: React.FC = () => (
   <Escena>
-    <Rotulo>Hallazgo 1</Rotulo>
     <Fila gap={110} alinear="center">
       <div style={{ flex: 1 }}>
-        <Titular tamano={96}>
-          Las respuestas correctas suelen quedar repartidas de forma sesgada.
+        <Titular tamano={88}>
+          Las respuestas correctas suelen quedar repartidas de forma desigual entre las letras.
         </Titular>
-        <Texto inicio={120} tamano={66} tinta={color.acento}>
+        <Texto inicio={130} tamano={64}>
           Eso puede dar pistas para acertar.
         </Texto>
       </div>
@@ -81,17 +79,13 @@ const Numeros: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
     position: "absolute",
     left: 0,
     top: 0,
-    fontFamily: mono,
-    fontWeight: 500,
-    fontSize: 40,
-    letterSpacing: "0.14em",
-    textTransform: "uppercase",
+    margin: 0,
   };
   return (
     <div style={{ marginTop: 56 }}>
       <div style={{ position: "relative", height: 56 }}>
-        <div style={{ ...rotulo, color: color.gris, opacity: tramo(frame, inicio - 20, inicio, 1, 0) }}>Como aparecen</div>
-        <div style={{ ...rotulo, color: color.acento, opacity: tramo(frame, inicio + 30, inicio + 50) }}>En orden numérico</div>
+        <Rotulo style={{ ...rotulo, opacity: tramo(frame, inicio - 20, inicio, 1, 0) }}>Como aparecen</Rotulo>
+        <Rotulo style={{ ...rotulo, opacity: tramo(frame, inicio + 30, inicio + 50) }}>En orden creciente</Rotulo>
       </div>
       <div style={{ display: "flex", gap: PASO - 120, marginTop: 20 }}>
         {["A", "B", "C", "D"].map((letra, i) => (
@@ -114,11 +108,9 @@ const Numeros: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                backgroundColor: color.hoja,
-                border: `3px solid ${color.linea}`,
-                borderRadius: 22,
-                fontFamily: serif,
-                fontWeight: 500,
+                borderTop: `3px solid ${color.exclusion}`,
+                fontFamily: fuente,
+                fontWeight: 800,
                 fontSize: 80,
                 color: color.tinta,
                 ...entrada(frame, 10 + i * 5, 14),
@@ -133,14 +125,13 @@ const Numeros: React.FC<{ readonly inicio: number }> = ({ inicio }) => {
   );
 };
 
-// Escena 5: el segundo hallazgo.
+// Escena 5: las alternativas no siempre siguen un orden lógico.
 export const Orden: React.FC = () => (
   <Escena>
-    <Rotulo>Hallazgo 2</Rotulo>
-    <Titular tamano={104}>Las alternativas no siempre siguen un orden lógico,</Titular>
-    <Texto inicio={30} tamano={60}>
-      aunque se presten para ello, como cuando son números.
-    </Texto>
+    <Titular tamano={88}>
+      Las alternativas no siempre siguen un orden lógico, aunque se presten para ello, como
+      cuando son números.
+    </Titular>
     <Numeros inicio={130} />
   </Escena>
 );

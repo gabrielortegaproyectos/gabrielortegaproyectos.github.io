@@ -1,222 +1,127 @@
 import type React from "react";
+import { useCurrentFrame } from "remotion";
+import { Burbuja } from "../Burbuja";
+import { DURACION, suave, tramo } from "../comun/animar";
 import {
-  AbsoluteFill,
-  Easing,
-  interpolate,
-  Sequence,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { color, margen, mono, sans, serif } from "../theme";
+  Aparecer,
+  Detalle,
+  Encabezado,
+  Escena,
+  Fila,
+  Parte,
+  Tarjeta,
+  Titular,
+} from "../comun/piezas";
+import { Pregunta } from "../comun/Pregunta";
+import { color } from "../theme";
 
 const LETRAS = ["A", "B", "C", "D"] as const;
+const ANCHO_BARRA = 104;
+const SEPARACION = 36;
 
-type ReglaProps = {
-  readonly nombre: string;
-  readonly texto: string;
+/** Cuántas veces queda la respuesta correcta en cada letra con una regla. Es un esquema. */
+const Histograma: React.FC<{
   readonly alturas: readonly number[];
   readonly inicio: number;
-};
-
-// Tarjeta de una regla, con el histograma de dónde queda la respuesta correcta.
-const Regla: React.FC<ReglaProps> = ({ nombre, texto, alturas, inicio }) => {
+}> = ({ alturas, inicio }) => {
   const frame = useCurrentFrame();
-
   return (
-    <div
-      style={{
-        flex: 1,
-        backgroundColor: color.hoja,
-        border: `3px solid ${color.linea}`,
-        borderRadius: 32,
-        padding: 50,
-        opacity: interpolate(frame, [inicio, inicio + 18], [0, 1], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        }),
-        translate: interpolate(
-          frame,
-          [inicio, inicio + 18],
-          ["0px 30px", "0px 0px"],
-          {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          },
-        ),
-      }}
-    >
-      <div
-        style={{
-          fontFamily: serif,
-          fontWeight: 500,
-          fontSize: 112,
-          lineHeight: 1.05,
-          color: color.tinta,
-        }}
-      >
-        {nombre}
-      </div>
+    <div style={{ marginTop: 36 }}>
       <div
         style={{
           display: "flex",
           alignItems: "flex-end",
-          gap: 34,
-          height: 230,
-          marginTop: 30,
-          borderBottom: `4px solid ${color.tinta}`,
+          gap: SEPARACION,
+          height: 210,
+          borderBottom: `3px solid ${color.exclusion}`,
         }}
       >
         {alturas.map((altura, i) => (
           <div
             key={LETRAS[i]}
             style={{
-              width: 110,
-              height: altura,
-              borderRadius: "10px 10px 0 0",
+              width: ANCHO_BARRA,
+              height:
+                altura *
+                tramo(frame, inicio + i * 3, inicio + i * 3 + DURACION.lenta, 0, 1, suave),
               backgroundColor: color.suave,
-              transformOrigin: "50% 100%",
-              scale: `1 ${interpolate(
-                frame,
-                [inicio + 16 + i * 5, inicio + 40 + i * 5],
-                [0, 1],
-                {
-                  extrapolateLeft: "clamp",
-                  extrapolateRight: "clamp",
-                  easing: Easing.bezier(0.16, 1, 0.3, 1),
-                },
-              )}`,
             }}
           />
         ))}
       </div>
-      <div style={{ display: "flex", gap: 34, marginTop: 12 }}>
+      <div style={{ display: "flex", gap: SEPARACION, marginTop: 10 }}>
         {LETRAS.map((letra) => (
           <div
             key={letra}
-            style={{
-              width: 110,
-              textAlign: "center",
-              fontFamily: mono,
-              fontWeight: 500,
-              fontSize: 44,
-              color: color.tinta,
-            }}
+            style={{ width: ANCHO_BARRA, display: "flex", justifyContent: "center" }}
           >
-            {letra}
+            <Burbuja letra={letra} tamano={84} />
           </div>
         ))}
       </div>
-      <p
-        style={{
-          fontFamily: sans,
-          fontSize: 60,
-          lineHeight: 1.22,
-          color: color.gris,
-          margin: "30px 0 0",
-        }}
-      >
-        {texto}
-      </p>
     </div>
   );
 };
 
-// Escena 2: las dos reglas habituales para ubicar la respuesta correcta.
-export const Reglas: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
+const Regla: React.FC<{
+  readonly nombre: string;
+  readonly texto: string;
+  readonly alturas: readonly number[];
+  readonly inicio: number;
+}> = ({ nombre, texto, alturas, inicio }) => (
+  <Tarjeta inicio={inicio}>
+    <Encabezado tamano={68}>{nombre}</Encabezado>
+    <Histograma alturas={alturas} inicio={inicio + DURACION.estandar} />
+    <Detalle tamano={50} style={{ marginTop: 24 }}>
+      {texto}
+    </Detalle>
+  </Tarjeta>
+);
 
+// Escena 2: quién ubica la respuesta correcta y las dos reglas habituales.
+export const Reglas: React.FC = () => {
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: color.papel,
-        padding: `${margen.y}px ${margen.x}px`,
-      }}
-    >
-      <Sequence
-        name="Quién decide"
-        durationInFrames={100}
-        premountFor={fps}
-      >
-        <AbsoluteFill
-          style={{
-            padding: `${margen.y}px ${margen.x}px`,
-            justifyContent: "center",
-            opacity: interpolate(frame, [0, 20, 86, 100], [0, 1, 1, 0], {
-              extrapolateLeft: "clamp",
-              extrapolateRight: "clamp",
-            }),
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: serif,
-              fontWeight: 500,
-              fontSize: 128,
-              lineHeight: 1.08,
-              letterSpacing: "-0.01em",
-              color: color.tinta,
-              margin: 0,
-              maxWidth: 1500,
-            }}
-          >
-            Quien construye una prueba decide dónde va la respuesta correcta.
-          </h2>
-        </AbsoluteFill>
-      </Sequence>
-      <Sequence
-        name="Dos reglas"
-        from={100}
-        durationInFrames={200}
-        premountFor={fps}
-      >
-        <DosReglas />
-      </Sequence>
-    </AbsoluteFill>
+    <Escena>
+      <Parte nombre="Quién decide" duracion={195}>
+        <Fila gap={110} alinear="center">
+          <Titular tamano={84} ancho={900} style={{ flex: 1 }}>
+            Quien construye una prueba decide en qué letra queda cada respuesta
+            correcta.
+          </Titular>
+          <Aparecer inicio={30}>
+            <MarcaClave />
+          </Aparecer>
+        </Fila>
+      </Parte>
+      <Parte nombre="Dos reglas" desde={195} duracion={345} ultima>
+        <Titular tamano={88}>Hay dos reglas habituales.</Titular>
+        <Fila gap={60} style={{ marginTop: 50 }}>
+          <Regla
+            nombre="Balancear"
+            texto="Cada letra es la correcta un número parecido de veces."
+            alturas={[150, 150, 150, 150]}
+            inicio={30}
+          />
+          <Regla
+            nombre="Aleatorizar"
+            texto="La posición se sortea."
+            alturas={[105, 185, 85, 200]}
+            inicio={90}
+          />
+        </Fila>
+      </Parte>
+    </Escena>
   );
 };
 
-const DosReglas: React.FC = () => {
+/** Una pregunta esquemática en la que se marca la alternativa correcta. */
+const MarcaClave: React.FC = () => {
   const frame = useCurrentFrame();
-
   return (
-    <AbsoluteFill
-      style={{
-        padding: `${margen.y - 20}px ${margen.x}px`,
-        justifyContent: "center",
-      }}
-    >
-      <div
-        style={{
-          fontFamily: mono,
-          fontWeight: 500,
-          fontSize: 40,
-          letterSpacing: "0.14em",
-          color: color.gris,
-          marginBottom: 36,
-          opacity: interpolate(frame, [0, 15], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-        }}
-      >
-        DOS REGLAS HABITUALES
-      </div>
-      <div style={{ display: "flex", gap: 60 }}>
-        <Regla
-          nombre="Balancear"
-          texto="Cada letra es correcta casi las mismas veces."
-          alturas={[160, 160, 160, 160]}
-          inicio={8}
-        />
-        <Regla
-          nombre="Aleatorizar"
-          texto="La posición de la respuesta correcta se sortea."
-          alturas={[115, 200, 95, 225]}
-          inicio={70}
-        />
-      </div>
-    </AbsoluteFill>
+    <Pregunta
+      ancho={520}
+      marcada={1}
+      progresoMarca={tramo(frame, 60, 60 + DURACION.lenta, 0, 1, suave)}
+    />
   );
 };

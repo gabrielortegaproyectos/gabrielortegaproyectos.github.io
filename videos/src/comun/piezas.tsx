@@ -6,8 +6,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { color, margen, mono, sans, serif } from "../theme";
-import { entrada, FIJO, rebote, tramo } from "./animar";
+import { color, fuente, margen } from "../theme";
+import { DURACION, entrada, FIJO, tramo } from "./animar";
 
 type Hijos = {
   readonly children?: React.ReactNode;
@@ -22,17 +22,45 @@ type TextoProps = Aparece & {
 
 const relleno = `${margen.y}px ${margen.x}px`;
 
-/** Fondo de papel con la zona segura. */
+/** Marcas de sincronismo del borde izquierdo y regla superior, como en una hoja de lectura óptica. */
+export const Hoja: React.FC = () => (
+  <AbsoluteFill style={{ pointerEvents: "none" }}>
+    <div
+      style={{
+        position: "absolute",
+        left: 60,
+        top: 112,
+        bottom: 112,
+        width: 30,
+        background: `repeating-linear-gradient(to bottom, ${color.tinta} 0 10px, transparent 10px 54px)`,
+      }}
+    />
+    <div
+      style={{
+        position: "absolute",
+        left: margen.x,
+        right: 120,
+        top: 96,
+        borderTop: `3px solid ${color.exclusion}`,
+      }}
+    />
+  </AbsoluteFill>
+);
+
+/** Fondo blanco con las marcas de la hoja y la zona segura. */
 export const Escena: React.FC<Hijos> = ({ children, style }) => (
-  <AbsoluteFill
-    style={{
-      backgroundColor: color.papel,
-      padding: relleno,
-      justifyContent: "center",
-      ...style,
-    }}
-  >
-    {children}
+  <AbsoluteFill style={{ backgroundColor: color.papel }}>
+    <Hoja />
+    <AbsoluteFill
+      style={{
+        padding: relleno,
+        justifyContent: "center",
+        fontFamily: fuente,
+        ...style,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
   </AbsoluteFill>
 );
 
@@ -40,11 +68,11 @@ type ParteProps = Hijos & {
   readonly nombre: string;
   readonly desde?: number;
   readonly duracion: number;
-  /** La última parte de una escena no se desvanece: de eso se encarga la transición. */
+  /** La última parte de una escena no se va: de eso se encarga la transición. */
   readonly ultima?: boolean;
 };
 
-/** Un tramo de una escena que entra y sale con un fundido. */
+/** Un tramo de una escena. Lo de adentro se revela solo; al terminar, el tramo se desvanece. */
 export const Parte: React.FC<ParteProps> = ({
   nombre,
   desde = 0,
@@ -72,31 +100,37 @@ const Capa: React.FC<
   Hijos & { readonly duracion: number; readonly ultima: boolean }
 > = ({ duracion, ultima, children, style }) => {
   const frame = useCurrentFrame();
+  const salida = DURACION.estandar;
   const opacity = ultima
-    ? tramo(frame, 0, 18)
-    : interpolate(frame, [0, 18, duracion - 14, duracion], [0, 1, 1, 0], FIJO);
+    ? 1
+    : interpolate(frame, [duracion - salida, duracion], [1, 0], FIJO);
   return (
     <AbsoluteFill
-      style={{ padding: relleno, justifyContent: "center", opacity, ...style }}
+      style={{
+        padding: relleno,
+        justifyContent: "center",
+        fontFamily: fuente,
+        opacity,
+        ...style,
+      }}
     >
       {children}
     </AbsoluteFill>
   );
 };
 
+/** Etiqueta breve impresa en tinta de exclusión. Solo para nombrar ejes o grupos, no para anunciar secciones. */
 export const Rotulo: React.FC<Aparece> = ({ children, inicio = 0, style }) => {
   const frame = useCurrentFrame();
   return (
     <div
       style={{
-        fontFamily: mono,
-        fontWeight: 500,
-        fontSize: 40,
-        letterSpacing: "0.14em",
-        textTransform: "uppercase",
-        color: color.gris,
-        marginBottom: 36,
-        opacity: tramo(frame, inicio, inicio + 15),
+        fontFamily: fuente,
+        fontWeight: 700,
+        fontSize: 42,
+        color: color.exclusion,
+        marginBottom: 32,
+        ...entrada(frame, inicio),
         ...style,
       }}
     >
@@ -108,24 +142,25 @@ export const Rotulo: React.FC<Aparece> = ({ children, inicio = 0, style }) => {
 export const Titular: React.FC<TextoProps> = ({
   children,
   inicio = 0,
-  tamano = 112,
+  tamano = 96,
   tinta = color.tinta,
-  ancho = 1580,
+  ancho = 1560,
   style,
 }) => {
   const frame = useCurrentFrame();
   return (
     <h2
       style={{
-        fontFamily: serif,
-        fontWeight: 500,
+        fontFamily: fuente,
+        fontWeight: 800,
         fontSize: tamano,
-        lineHeight: 1.08,
+        lineHeight: 1.1,
         letterSpacing: "-0.01em",
         color: tinta,
         margin: 0,
         maxWidth: ancho,
-        ...entrada(frame, inicio, 22),
+        textWrap: "pretty",
+        ...entrada(frame, inicio, DURACION.lenta),
         ...style,
       }}
     >
@@ -137,22 +172,24 @@ export const Titular: React.FC<TextoProps> = ({
 export const Texto: React.FC<TextoProps> = ({
   children,
   inicio = 0,
-  tamano = 60,
-  tinta = color.gris,
-  ancho = 1580,
+  tamano = 58,
+  tinta = color.tinta,
+  ancho = 1560,
   style,
 }) => {
   const frame = useCurrentFrame();
   return (
     <p
       style={{
-        fontFamily: sans,
+        fontFamily: fuente,
+        fontWeight: 400,
         fontSize: tamano,
-        lineHeight: 1.25,
+        lineHeight: 1.3,
         color: tinta,
-        margin: "30px 0 0",
+        margin: "32px 0 0",
         maxWidth: ancho,
-        ...entrada(frame, inicio),
+        textWrap: "pretty",
+        ...entrada(frame, inicio, DURACION.lenta),
         ...style,
       }}
     >
@@ -165,6 +202,7 @@ type TarjetaProps = Aparece & {
   readonly estado?: "normal" | "resaltada" | "apagada";
 };
 
+/** Bloque bajo una regla de exclusión. Resaltado: fondo rosado claro, como la fila bajo el cursor en el sitio. */
 export const Tarjeta: React.FC<TarjetaProps> = ({
   children,
   inicio = 0,
@@ -172,21 +210,16 @@ export const Tarjeta: React.FC<TarjetaProps> = ({
   style,
 }) => {
   const frame = useCurrentFrame();
-  const aparicion = entrada(frame, inicio);
   return (
     <div
       style={{
         flex: 1,
-        backgroundColor: color.hoja,
-        border:
-          estado === "resaltada"
-            ? `4px solid ${color.acento}`
-            : `3px solid ${color.linea}`,
-        borderRadius: 32,
-        padding: 44,
-        ...aparicion,
-        opacity:
-          (aparicion.opacity as number) * (estado === "apagada" ? 0.45 : 1),
+        borderTop: `3px solid ${color.exclusion}`,
+        backgroundColor:
+          estado === "resaltada" ? color.exclusionClara : "transparent",
+        padding: "36px 36px 40px",
+        opacity: estado === "apagada" ? 0.4 : 1,
+        ...entrada(frame, inicio),
         ...style,
       }}
     >
@@ -195,10 +228,11 @@ export const Tarjeta: React.FC<TarjetaProps> = ({
   );
 };
 
+/** Dato breve destacado: negro sobre rosado claro, sin bordes redondeados. */
 export const Pastilla: React.FC<Aparece & { readonly tamano?: number }> = ({
   children,
   inicio = 0,
-  tamano = 64,
+  tamano = 60,
   style,
 }) => {
   const frame = useCurrentFrame();
@@ -208,15 +242,13 @@ export const Pastilla: React.FC<Aparece & { readonly tamano?: number }> = ({
         display: "inline-block",
         flexShrink: 0,
         whiteSpace: "nowrap",
-        fontFamily: sans,
-        fontWeight: 500,
+        fontFamily: fuente,
+        fontWeight: 700,
         fontSize: tamano,
-        color: color.acento,
-        backgroundColor: color.acentoSuave,
-        borderRadius: 999,
-        padding: `${Math.round(tamano * 0.3)}px ${Math.round(tamano * 0.7)}px`,
-        opacity: tramo(frame, inicio, inicio + 14),
-        scale: tramo(frame, inicio, inicio + 14, 0.92, 1, rebote),
+        color: color.tinta,
+        backgroundColor: color.exclusionClara,
+        padding: `${Math.round(tamano * 0.2)}px ${Math.round(tamano * 0.4)}px`,
+        ...entrada(frame, inicio),
         ...style,
       }}
     >
@@ -231,27 +263,28 @@ type CifraProps = {
   readonly inicio?: number;
 };
 
-/** Un número grande con su explicación, en una tarjeta. */
+/** Un número grande con su explicación. */
 export const Cifra: React.FC<CifraProps> = ({ numero, etiqueta, inicio = 0 }) => (
   <Tarjeta inicio={inicio}>
     <div
       style={{
-        fontFamily: serif,
-        fontWeight: 500,
-        fontSize: 150,
+        fontFamily: fuente,
+        fontWeight: 800,
+        fontSize: 140,
         lineHeight: 1,
-        color: color.acento,
+        letterSpacing: "-0.02em",
+        color: color.tinta,
       }}
     >
       {numero}
     </div>
     <div
       style={{
-        fontFamily: sans,
-        fontSize: 50,
-        lineHeight: 1.22,
-        color: color.tinta,
-        marginTop: 22,
+        fontFamily: fuente,
+        fontSize: 48,
+        lineHeight: 1.25,
+        color: color.gris,
+        marginTop: 20,
       }}
     >
       {etiqueta}
@@ -261,7 +294,7 @@ export const Cifra: React.FC<CifraProps> = ({ numero, etiqueta, inicio = 0 }) =>
 
 /** Aviso al pie cuando un gráfico es un esquema y no muestra datos. */
 export const Nota: React.FC<Aparece> = ({
-  children = "Esquema ilustrativo",
+  children = "Esquema ilustrativo, no son datos del estudio.",
   inicio = 0,
   style,
 }) => {
@@ -270,15 +303,12 @@ export const Nota: React.FC<Aparece> = ({
     <div
       style={{
         position: "absolute",
-        right: margen.x,
-        bottom: 64,
-        fontFamily: mono,
-        fontWeight: 500,
+        left: margen.x,
+        bottom: 60,
+        fontFamily: fuente,
         fontSize: 32,
-        letterSpacing: "0.1em",
-        textTransform: "uppercase",
         color: color.gris,
-        opacity: 0.85 * tramo(frame, inicio, inicio + 15),
+        opacity: tramo(frame, inicio, inicio + DURACION.estandar),
         ...style,
       }}
     >
@@ -296,24 +326,24 @@ export const Fila: React.FC<
   </div>
 );
 
-/** Envuelve cualquier pieza para que aparezca desde abajo. */
+/** Envuelve cualquier pieza para que se revele de izquierda a derecha. */
 export const Aparecer: React.FC<Aparece> = ({ children, inicio = 0, style }) => {
   const frame = useCurrentFrame();
   return <div style={{ ...entrada(frame, inicio), ...style }}>{children}</div>;
 };
 
-/** Título dentro de una tarjeta. */
+/** Título dentro de un bloque. */
 export const Encabezado: React.FC<Hijos & { readonly tamano?: number }> = ({
   children,
-  tamano = 64,
+  tamano = 60,
   style,
 }) => (
   <div
     style={{
-      fontFamily: serif,
-      fontWeight: 500,
+      fontFamily: fuente,
+      fontWeight: 700,
       fontSize: tamano,
-      lineHeight: 1.08,
+      lineHeight: 1.12,
       color: color.tinta,
       ...style,
     }}
@@ -322,19 +352,19 @@ export const Encabezado: React.FC<Hijos & { readonly tamano?: number }> = ({
   </div>
 );
 
-/** Texto secundario dentro de una tarjeta. */
+/** Texto secundario dentro de un bloque. */
 export const Detalle: React.FC<Hijos & { readonly tamano?: number }> = ({
   children,
-  tamano = 48,
+  tamano = 46,
   style,
 }) => (
   <div
     style={{
-      fontFamily: sans,
+      fontFamily: fuente,
       fontSize: tamano,
-      lineHeight: 1.25,
+      lineHeight: 1.3,
       color: color.gris,
-      marginTop: 26,
+      marginTop: 22,
       ...style,
     }}
   >
