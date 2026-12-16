@@ -65,7 +65,16 @@ h1 { font-size: 68px; line-height: 1.02; font-weight: 800; letter-spacing: -.015
 .g-marca { fill: var(--grafito); filter: url(#lapiz); opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center;
   animation: marcar .24s var(--curva) forwards; animation-delay: calc(250ms + var(--c) * 35ms); }
 @keyframes marcar { to { opacity: .93; transform: scale(1); } }
-.grilla-nombre figcaption { margin: 10px 0 0; color: var(--gris); font-size: 15px; max-width: 30ch; }
+.grilla { cursor: crosshair; touch-action: manipulation; }
+.grilla.jugando { touch-action: none; }
+.g-marca.nueva { animation-delay: 0s; }
+.g-fantasma { fill: var(--exclusion-claro); pointer-events: none; }
+.g-serpiente ellipse { fill: var(--grafito); opacity: .93; }
+.g-serpiente ellipse:first-child { filter: url(#lapiz); }
+.g-serpiente.se-va { opacity: 0; transition: opacity .3s var(--curva); }
+.soltar { margin: 12px 0 0; background: none; border: 0; padding: 0; font: inherit; font-size: 15px; color: var(--gris);
+  cursor: pointer; text-decoration: underline 2px var(--exclusion); text-underline-offset: 4px; }
+.soltar:hover { color: var(--tinta); }
 
 section { margin-top: 96px; scroll-margin-top: 24px; }
 h2 { font-size: 30px; line-height: 1.2; font-weight: 700; margin: 0 0 8px; color: var(--exclusion); }
