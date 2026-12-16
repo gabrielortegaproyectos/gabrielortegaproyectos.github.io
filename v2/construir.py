@@ -60,9 +60,12 @@ def grilla_nombre(nombre="GABRIEL ORTEGA"):
             y = arriba + f * fila + fila / 2
             burbujas.append(f'<use href="#g{f}" x="{x:g}" y="{y:g}"/>')
             if b == letra:
-                marcas.append(f'<ellipse class="g-marca" cx="{x:g}" cy="{y:g}" rx="8.6" ry="7.2" style="--c:{c}"/>')
+                marcas.append(f'<ellipse class="g-marca" cx="{x:g}" cy="{y:g}" rx="8.6" ry="7.2" style="--c:{c}" '
+                              f'data-c="{c}" data-f="{f}"/>')
     return (f'<svg class="grilla" viewBox="0 0 {ancho:g} {alto:g}" width="{ancho * 1.06:g}" height="{alto * 1.06:g}" role="img" '
-            f'aria-label="El nombre {nombre} marcado en la grilla de letras de una hoja de respuestas">'
+            f'data-col="{col:g}" data-fila="{fila:g}" data-arriba="{arriba:g}" data-columnas="{len(nombre)}" data-filas="{len(abc)}" '
+            f'aria-label="El nombre {nombre} marcado en la grilla de letras de una hoja de respuestas. '
+            f'Se puede marcar con el mouse y soltar una serpiente que se come las marcas.">'
             f'<defs>{defs}</defs>{"".join(casillas)}{"".join(burbujas)}<g class="g-marcas">{"".join(marcas)}</g></svg>')
 
 
@@ -264,7 +267,7 @@ class Sitio:
     </div>
     <figure class="grilla-nombre">
       {grilla_nombre()}
-      <figcaption>El nombre, marcado como en una hoja de respuestas.</figcaption>
+      <button class="soltar" type="button" data-serpiente>Soltar la serpiente</button>
     </figure>
   </div>
 

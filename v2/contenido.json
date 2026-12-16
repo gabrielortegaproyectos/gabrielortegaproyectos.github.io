@@ -4,7 +4,7 @@
     "nombre": "Gabriel Ortega Hernández",
     "rol": "Ingeniero civil matemático, en psicometría y evaluación educacional",
     "lema": "Soy ingeniero civil matemático de la Universidad de Chile. Investigo cómo se responden las pruebas de selección múltiple y cómo estimar la dificultad de una pregunta antes de aplicarla.",
-    "descripcion": "Soy ingeniero civil matemático de la Universidad de Chile. Investigo la posición de las alternativas en las pruebas de selección múltiple y la estimación automática de la dificultad de las preguntas.",
+    "descripcion": "Soy ingeniero civil matemático de la Universidad de Chile. Investigo la posición de las alternativas en las pruebas de selección múltiple y la estimación de la dificultad de las preguntas con inteligencia artificial.",
     "actualizado": "diciembre de 2026",
     "enlaces": [
       {
@@ -19,7 +19,8 @@
   },
   "sobre": [
     "También soy magíster en Matemáticas Aplicadas de la Universidad de Chile. Desde 2019 trabajo en el <a class=\"subrayado\" href=\"https://www.ciae.uchile.cl/\">Centro de Investigación Avanzada en Educación</a> (CIAE), en proyectos sobre cómo se construyen las pruebas de selección múltiple.",
-    "Quiero que el puntaje de una prueba refleje lo que una persona sabe. Por eso estudio dónde queda la respuesta correcta, cómo se disponen las alternativas en la página y cómo anticipar la dificultad de una pregunta. Trabajo con simulación, teoría de respuesta al ítem, inferencia bayesiana y aprendizaje automático."
+    "Lograr que una prueba refleje lo que una persona sabe es un proceso complejo. La redacción de una pregunta, el lugar donde queda la respuesta correcta o la forma en que se disponen las alternativas pueden cambiar el resultado por razones ajenas a su conocimiento. Estudio esos efectos con simulación, teoría de respuesta al ítem e inferencia bayesiana.",
+    "Hoy hay herramientas que permiten mejorar la calidad de las evaluaciones, y la inteligencia artificial es una de ellas. Entreno modelos de lenguaje que estiman la dificultad de una pregunta a partir de su texto, antes de aplicarla, y uso esas estimaciones como información previa para calibrar las preguntas con modelos bayesianos."
   ],
   "lineas": [
     {
