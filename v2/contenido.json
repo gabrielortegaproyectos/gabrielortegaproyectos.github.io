@@ -163,8 +163,8 @@
       "video": {
         "archivo": "dificultad-con-solo-leer-la-pregunta.mp4",
         "poster": "dificultad-con-solo-leer-la-pregunta.jpg",
-        "duracion": "PT1M4S",
-        "duracion_texto": "1 min 4 s",
+        "duracion": "PT1M38S",
+        "duracion_texto": "1 min 38 s",
         "transcripcion": [
           "Para saber qué tan difícil es una pregunta, hay que probarla antes con estudiantes.",
           "Esa prueba piloto toma tiempo y cuesta dinero. Por eso se estudian modelos que estiman la dificultad leyendo el texto de la pregunta. Los estudios anteriores no coinciden en si les sirve leer también los distractores, que son las alternativas incorrectas.",
@@ -270,8 +270,8 @@
       "video": {
         "archivo": "columna-o-cuadricula.mp4",
         "poster": "columna-o-cuadricula.jpg",
-        "duracion": "PT1M1S",
-        "duracion_texto": "1 min 1 s",
+        "duracion": "PT1M19S",
+        "duracion_texto": "1 min 19 s",
         "transcripcion": [
           "Las alternativas de una pregunta se pueden poner en columna o en cuadrícula.",
           "Muchos manuales piden ponerlas en columna. La evidencia que respalda esa regla es escasa y viene solo de preguntas con alternativas de texto.",
