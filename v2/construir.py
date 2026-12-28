@@ -62,11 +62,21 @@ def grilla_nombre(nombre="GABRIEL ORTEGA"):
             if b == letra:
                 marcas.append(f'<ellipse class="g-marca" cx="{x:g}" cy="{y:g}" rx="8.6" ry="7.2" style="--c:{c}" '
                               f'data-c="{c}" data-f="{f}"/>')
+    # El botón del juego va sobre la casilla vacía entre el nombre y el apellido.
+    x = nombre.index(" ") * col + col / 2 + 1 - 10
+    pos = f"left:{x / ancho:.3%};top:{2 / alto:.3%};width:{20 / ancho:.3%};height:{26 / alto:.3%}"
+    jugar = (f'<button class="jugar" type="button" data-jugar aria-label="Jugar" aria-expanded="false" aria-controls="juegos" '
+             f'style="{pos}"><svg viewBox="0 0 20 26" aria-hidden="true"><path class="iniciar" d="M6.5 7.5 15.5 13 6.5 18.5Z"/>'
+             '<path class="detener" d="M6 8.5h8v9H6Z"/></svg></button>'
+             f'<div class="juegos" id="juegos" hidden style="left:{(x + 10) / ancho:.3%};top:{31 / alto:.3%}">'
+             '<button type="button" data-juego="serpiente">Serpiente</button>'
+             '<button type="button" data-juego="bolitas">Bolitas</button></div>'
+             '<p class="marcador" aria-live="polite"></p>')
     return (f'<svg class="grilla" viewBox="0 0 {ancho:g} {alto:g}" width="{ancho * 1.06:g}" height="{alto * 1.06:g}" role="img" '
             f'data-col="{col:g}" data-fila="{fila:g}" data-arriba="{arriba:g}" data-columnas="{len(nombre)}" data-filas="{len(abc)}" '
             f'aria-label="El nombre {nombre} marcado en la grilla de letras de una hoja de respuestas. '
-            f'Se puede marcar con el mouse y soltar una serpiente que se come las marcas.">'
-            f'<defs>{defs}</defs>{"".join(casillas)}{"".join(burbujas)}<g class="g-marcas">{"".join(marcas)}</g></svg>')
+            f'Las burbujas se pueden marcar con el mouse.">'
+            f'<defs>{defs}</defs>{"".join(casillas)}{"".join(burbujas)}<g class="g-marcas">{"".join(marcas)}</g></svg>{jugar}')
 
 
 def apellidos(autores):
@@ -267,7 +277,6 @@ class Sitio:
     </div>
     <figure class="grilla-nombre">
       {grilla_nombre()}
-      <button class="soltar" type="button" data-serpiente>Soltar la serpiente</button>
     </figure>
   </div>
 
