@@ -95,8 +95,13 @@
       }
     }
   ],
-  "trayectoria_nota": "Revisor para <i>Frontiers in Psychology</i> y <i>Frontiers in Education</i> (2026). El CV completo, con docencia y otros cargos, está en PDF.",
+  "trayectoria_nota": "En 2026 fui revisor de <i>Frontiers in Psychology</i> y <i>Frontiers in Education</i>, y revisé resúmenes para la conferencia anual SSSR 2027 de la Society for the Scientific Study of Reading, en Santiago. El CV completo, con docencia y otros cargos, está en PDF.",
   "charlas": [
+    {
+      "anio": "2026",
+      "titulo": "Using External Item-Difficulty Predictions as Informative Priors for More Sample-Efficient Rasch Calibration",
+      "evento": "AEA-Europe, Roma (exposición a cargo de Abelino Jiménez)"
+    },
     {
       "anio": "2025",
       "titulo": "Incorporating structural elements in Automated Question-Difficulty Estimation models can improve model accuracy and efficiency",
